@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Math sheet | LLM From Zero</title>
+    <meta name="description" content="Every key formula in the course.">
+    <meta name="theme-color" content="#070a13">
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body data-root="">
+    <main>
+        <section class="view plain" id="math">
+            <h1 tabindex="-1">Math sheet</h1>
+            <p class="lead">Every key formula in the course. <span class="in">Blue</span> goes in, <span
+                    class="wt">amber</span> is learned, <span class="out">green</span> comes out.</p>
+            <h2>The basics</h2>
+            <h3>Sum</h3>
+            <p class="math">Σ <var>x</var><sub><var>i</var></sub> = <var>x</var><sub>1</sub> + <var>x</var><sub>2</sub>
+                + <var>x</var><sub>3</sub> + …</p>
+            <p>Add up everything in the list. <a data-lesson="7" href="parts/part-2.html#lesson-7">Lesson 7</a></p>
+            <h3>Dot product</h3>
+            <p class="math"><span class="in"><b>a</b></span> · <span class="wt"><b>b</b></span> = Σ <span
+                    class="in"><var>a</var></span><sub><var>i</var></sub> <span
+                    class="wt"><var>b</var></span><sub><var>i</var></sub></p>
+            <p>Multiply matching numbers, then add. <a data-lesson="9" href="parts/part-2.html#lesson-9">Lesson 9</a>
+            </p>
+            <h3>Matrix times vector</h3>
+            <p class="math"><span class="out"><b>y</b></span> = <span class="wt"><var>W</var></span> <span
+                    class="in"><b>x</b></span></p>
+            <p>One dot product for each row. <a data-lesson="10" href="parts/part-2.html#lesson-10">Lesson 10</a></p>
+            <h2>Neural networks</h2>
+            <h3>Neuron</h3>
+            <p class="math"><span class="out"><var>y</var></span> = ReLU(<span class="wt"><b>w</b></span> · <span
+                    class="in"><b>x</b></span> + <span class="wt"><var>b</var></span>)</p>
+            <p>Weigh the inputs, add the bias, apply the bend. <a data-lesson="11"
+                    href="parts/part-3.html#lesson-11">Lesson 11</a></p>
+            <h3>ReLU</h3>
+            <p class="math">ReLU(<var>x</var>) = max(0, <var>x</var>)</p>
+            <p>Negatives become 0. <a data-lesson="12" href="parts/part-3.html#lesson-12">Lesson 12</a></p>
+            <h3>Mean squared error</h3>
+            <p class="math"><var>L</var> = <span class="frac"><span>1</span><span><var>n</var></span></span> Σ (<span
+                    class="out"><var>ŷ</var></span><sub><var>i</var></sub> −
+                <var>y</var><sub><var>i</var></sub>)<sup>2</sup></p>
+            <p>The average of the squared mistakes. <a data-lesson="14" href="parts/part-3.html#lesson-14">Lesson 14</a>
+            </p>
+            <h3>Gradient descent</h3>
+            <p class="math"><span class="wt"><var>w</var></span> ← <span class="wt"><var>w</var></span> − <var>η</var> ×
+                <span class="frac"><span>dL</span><span>dw</span></span></p>
+            <p>Move each weight a small step downhill. <a data-lesson="15" href="parts/part-3.html#lesson-15">Lesson
+                    15</a></p>
+            <h3>Chain rule</h3>
+            <p class="math"><span class="frac"><span>dL</span><span>dw</span></span> = <span
+                    class="frac"><span>dL</span><span>dy</span></span> × <span
+                    class="frac"><span>dy</span><span>dw</span></span></p>
+            <p>Effects along a chain multiply. <a data-lesson="16" href="parts/part-3.html#lesson-16">Lesson 16</a></p>
+            <h2>Language as numbers</h2>
+            <h3>Embedding</h3>
+            <p class="math"><span class="in"><b>x</b></span> = <span class="wt"><var>E</var></span>[id]</p>
+            <p>The token’s ID picks its row. <a data-lesson="22" href="parts/part-4.html#lesson-22">Lesson 22</a></p>
+            <h3>Cosine similarity</h3>
+            <p class="math">cos(<var>θ</var>) = <span class="frac"><span><span class="in"><b>a</b></span> · <span
+                            class="wt"><b>b</b></span></span><span>|<b>a</b>| |<b>b</b>|</span></span></p>
+            <p>Compare direction, ignore length. <a data-lesson="23" href="parts/part-4.html#lesson-23">Lesson 23</a>
+            </p>
+            <h3>Positions</h3>
+            <p class="math"><span class="out"><b>x</b></span><sub><var>t</var></sub> = <span
+                    class="in"><var>E</var></span>[id<sub><var>t</var></sub>] + <span
+                    class="wt"><var>P</var></span>[<var>t</var>]</p>
+            <p>Add where the word stands. <a data-lesson="24" href="parts/part-4.html#lesson-24">Lesson 24</a></p>
+            <h2>Attention and the Transformer</h2>
+            <h3>Softmax</h3>
+            <p class="math">softmax(<var>z</var>)<sub><var>i</var></sub> = <span
+                    class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub></sup></span><span>Σ
+                        <var>e</var><sup><var>z</var><sub><var>j</var></sub></sup></span></span></p>
+            <p>Turn scores into shares that add up to 1. <a data-lesson="25" href="parts/part-5.html#lesson-25">Lesson
+                    25</a></p>
+            <h3>Query, Key, Value</h3>
+            <p class="math"><span class="out"><b>q</b></span> = <span
+                    class="wt"><var>W</var><sub><var>Q</var></sub></span><span class="in"><b>x</b></span>, <span
+                    class="out"><b>k</b></span> = <span class="wt"><var>W</var><sub><var>K</var></sub></span><span
+                    class="in"><b>x</b></span>, <span class="out"><b>v</b></span> = <span
+                    class="wt"><var>W</var><sub><var>V</var></sub></span><span class="in"><b>x</b></span></p>
+            <p>One vector, three roles. <a data-lesson="28" href="parts/part-5.html#lesson-28">Lesson 28</a></p>
+            <h3>Attention</h3>
+            <p class="math">Attention(<var>Q</var>, <var>K</var>, <var>V</var>) = softmax(<span
+                    class="frac"><span>QK<sup><var>T</var></sup></span><span>√<span
+                            class="root"><var>d</var><sub><var>k</var></sub></span></span></span>) <var>V</var></p>
+            <p>Match, shrink, share, blend. <a data-lesson="29" href="parts/part-5.html#lesson-29">Lesson 29</a></p>
+            <h3>Feed-forward</h3>
+            <p class="math">FFN(<span class="in"><b>x</b></span>) = <span class="wt"><var>W</var><sub>2</sub></span>
+                ReLU(<span class="wt"><var>W</var><sub>1</sub></span><span class="in"><b>x</b></span> + <span
+                    class="wt"><b>b</b><sub>1</sub></span>) + <span class="wt"><b>b</b><sub>2</sub></span></p>
+            <p>Widen, bend, squeeze. <a data-lesson="33" href="parts/part-6.html#lesson-33">Lesson 33</a></p>
+            <h3>Layer normalization</h3>
+            <p class="math"><span class="wt">γ</span> <span class="frac"><span><span class="in"><b>x</b></span> −
+                        μ</span><span>σ</span></span> + <span class="wt">β</span></p>
+            <p>Average 0, typical size 1, then a learned stretch and shift. <a data-lesson="35"
+                    href="parts/part-6.html#lesson-35">Lesson 35</a></p>
+            <h3>One block</h3>
+            <p class="math"><b>x</b> ← <b>x</b> + Attention(Norm(<b>x</b>)), then <b>x</b> ← <b>x</b> +
+                FFN(Norm(<b>x</b>))</p>
+            <p>Share, then think. Always add. <a data-lesson="36" href="parts/part-6.html#lesson-36">Lesson 36</a></p>
+            <h2>Writing and training</h2>
+            <h3>Temperature</h3>
+            <p class="math"><var>P</var><sub><var>i</var></sub> = <span
+                    class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub> / <span
+                                class="wt"><var>T</var></span></sup></span><span>Σ
+                        <var>e</var><sup><var>z</var><sub><var>j</var></sub> / <span
+                                class="wt"><var>T</var></span></sup></span></span></p>
+            <p>Low is safe, high is bold. <a data-lesson="42" href="parts/part-7.html#lesson-42">Lesson 42</a></p>
+            <h3>Cross-entropy</h3>
+            <p class="math"><var>L</var> = −<span class="frac"><span>1</span><span><var>n</var></span></span> Σ ln(<span
+                    class="out"><var>p</var></span><sub><var>i</var></sub>)</p>
+            <p>Punish low chances on the right word. <a data-lesson="46" href="parts/part-8.html#lesson-46">Lesson
+                    46</a></p>
+            <h3>Perplexity</h3>
+            <p class="math"><var>e</var><sup><var>L</var></sup></p>
+            <p>How many words it was hesitating between. <a data-lesson="46" href="parts/part-8.html#lesson-46">Lesson
+                    46</a></p>
+            <h3>Model size</h3>
+            <p class="math">weights ≈ 12 × <var>N</var> × <var>d</var><sup>2</sup> + <var>V</var> × <var>d</var></p>
+            <p>A good estimate for classic designs. <a data-lesson="47" href="parts/part-8.html#lesson-47">Lesson 47</a>
+            </p>
+            <h3>Preference</h3>
+            <p class="math"><var>P</var>(<var>A</var> wins) = <span class="frac"><span>1</span><span>1 +
+                        <var>e</var><sup>−(<var>r</var><sub><var>A</var></sub> −
+                            <var>r</var><sub><var>B</var></sub>)</sup></span></span></p>
+            <p>Which answer will people choose? <a data-lesson="49" href="parts/part-8.html#lesson-49">Lesson 49</a></p>
+            <h3>Counting model</h3>
+            <p class="math"><var>P</var>(<var>c</var> | <var>a</var>, <var>b</var>) = <span
+                    class="frac"><span>count(<var>a</var>, <var>b</var>, <var>c</var>)</span><span>count(<var>a</var>,
+                        <var>b</var>)</span></span></p>
+            <p>The simplest language model there is. <a data-lesson="57" href="parts/part-10.html#lesson-57">Lesson
+                    57</a></p>
+        </section>
+    </main>
+    <script src="js/course.js"></script>
+    <script src="js/glossary.js"></script>
+    <script src="js/lib.js"></script>
+    <script src="js/app.js"></script>
+</body>
+
+</html>
