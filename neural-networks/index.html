@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3: Neural networks | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root="../">
+<main>
+<section class="lesson" id="lesson-11">
+<h1>One neuron</h1>
+<p class="lead">A neuron weighs up its inputs and gives one number back. It is a dot product with one extra number added.</p>
+<h2>The problem</h2>
+<p>Our taxi model used only distance. But taxis also charge for time stuck in traffic. We need a calculation that takes several inputs and gives each one its own importance.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A neuron takes several numbers, decides how much each one matters, adds them up and shifts the result a little.</dd></div>
+<div><dt>In one technical line</dt><dd>An artificial neuron computes an affine function w·x + b of its inputs, normally followed by a nonlinear activation.</dd></div>
+<div><dt>In real life</dt><dd>A bank’s first look at a loan. Income counts in your favor (a positive weight), debts count against you (a negative weight), and there is a starting score (the bias). One neuron is exactly that kind of weighted score.</dd></div>
+</dl>
+<h2>The idea</h2>
+<ul>
+<li>Each input has a <b class="wt">weight</b>: how much does this input matter?</li>
+<li>One <b class="wt">bias</b> is added at the end: what is the answer before any input counts? For the taxi, it is the starting price.</li>
+</ul>
+<h2>Try it</h2>
+<div class="try" data-widget="neuron"><p>Change a weight and watch its line get thicker or thinner. What happens at 0?</p></div>
+<h2>With small numbers</h2>
+<p>A 5 km trip that takes 10 minutes:</p>
+<p class="math"><span class="in">5</span> × <span class="wt">2</span> + <span class="in">10</span> × <span class="wt">0.5</span> + <span class="wt">3</span> = 10 + 5 + 3 = <b class="out">18</b></p>
+<h2>The math</h2>
+<p class="math"><span class="out"><var>y</var></span> = <b class="wt">w</b> · <b class="in">x</b> + <span class="wt"><var>b</var></span></p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the inputs, here [5, 10]</dd><dt><b>w</b></dt><dd>the weights, here [2, 0.5]</dd><dt>·</dt><dd>the dot product from Lesson 9</dd><dt><var>b</var></dt><dd>the bias, here 3</dd></dl>
+<p>The name comes from brain cells, which inspired the idea in the 1940s. Don’t take it too literally. This is multiplication and addition, and real brain cells are far more complicated.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def neuron(x, w, b):
+    return sum(xi * wi for xi, wi in zip(x, w)) + b
+
+print(neuron([5, 10], [2, 0.5], 3))   # 18.0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Anything times 0 is 0, so that input can’t affect the answer."><p>A neuron has learned a weight of 0 for one input. What does that mean?</p><button>The input is broken</button><button>That input matters the most</button><button>The neuron ignores that input</button></div>
+</section>
+
+<section class="lesson" id="lesson-12">
+<h1>Activation functions</h1>
+<p class="lead">Neurons on their own can only draw straight lines. An activation function adds a bend, and bends make everything else possible.</p>
+<h2>The problem</h2>
+<p>You would think stacking neurons makes a smarter model. Watch what happens. The first neuron does 2<var>x</var> + 1. The second takes that result, multiplies by 3, and subtracts 2:</p>
+<p class="math">3 × (2<var>x</var> + 1) − 2 = 6<var>x</var> + 1</p>
+<p>Two neurons, and we ended up with something one neuron could do. Stack a hundred and you still get one straight line. But the world is full of curves.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>After adding up, the neuron applies a simple rule, such as “below zero counts as zero”. Without it, a big network could do no more than a small one.</dd></div>
+<div><dt>In one technical line</dt><dd>A nonlinear activation is applied elementwise so that stacked linear layers don’t collapse into a single linear map.</dd></div>
+<div><dt>In real life</dt><dd>Income tax in many countries has a bend. Below a certain income you pay nothing, and above it you pay a share of what is over the line. That graph, flat and then rising, is the shape of ReLU.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p>After each neuron’s sum, apply a small rule that is <em>not</em> a straight line. The most famous is <strong>ReLU</strong>: if the number is negative, make it 0. Otherwise leave it alone.</p>
+<p class="like">It is like a doorbell. Below a certain push, nothing happens. Above it, the bell rings.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="activation"><p>Choose a function and slide the input. Compare each one with “None”.</p></div>
+<h2>With small numbers</h2>
+<div class="scroll"><table>
+<tr><th>Neuron’s sum</th><th>After ReLU</th></tr>
+<tr><td>4</td><td class="out">4</td></tr><tr><td>0.5</td><td class="out">0.5</td></tr><tr><td>−3</td><td class="out">0</td></tr></table></div>
+<p>One bend looks like very little. But many bends, placed in different spots, can trace almost any shape.</p>
+<h2>The math</h2>
+<p class="math">ReLU(<var>x</var>) = max(0, <var>x</var>)</p>
+<dl class="symbols"><dt>max(0, <var>x</var>)</dt><dd>whichever is bigger, 0 or <var>x</var></dd></dl>
+<p>So the full neuron is: <span class="out"><var>y</var></span> = ReLU(<b class="wt">w</b> · <b class="in">x</b> + <span class="wt"><var>b</var></span>). LLMs often use smoother relatives of ReLU, such as GELU.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def relu(x):
+    return max(0, x)
+
+print(relu(4), relu(0.5), relu(-3))   # 4 0.5 0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. Without the bends, all those layers collapse into one straight-line calculation."><p>What would happen to a 100-layer network with no activation functions?</p><button>It could do no more than a single layer</button><button>It would be 100 times smarter</button><button>It would only accept positive numbers</button></div>
+</section>
+
+<section class="lesson" id="lesson-13">
+<h1>Layers and deep learning</h1>
+<p class="lead">Put neurons side by side and you have a layer. Feed one layer into the next and you have a neural network.</p>
+<h2>The problem</h2>
+<p>Many staircases have two switches for one light, one at each end. The light is on when <em>exactly one</em> switch is up. It sounds simple, but a single neuron cannot do it, whatever its weights. (Try: each switch must push the answer up on its own, yet both together must bring it back down.)</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Neurons side by side make a layer. The next layer works on what the first one found, so simple clues become bigger ones.</dd></div>
+<div><dt>In one technical line</dt><dd>A feed-forward network composes parameterized nonlinear layers; its depth lets it build hierarchical features, and at least one hidden layer is needed for functions such as XOR.</dd></div>
+<div><dt>In real life</dt><dd>When your phone recognizes a face, early layers react to edges, later ones to eyes and noses, and the last ones to a whole face. Nobody told them to. It is what turned out to work.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="stairs"><p>This network can. Flip the switches and follow the numbers from left to right.</p></div>
+<h2>The idea</h2>
+<p>The middle neurons each notice something different. Neuron 1 notices “at least one switch is up”. Neuron 2 notices “both are up”. The last neuron combines the two clues: <em>at least one, but not both</em>.</p>
+<p>That is what layers are for. <strong>Early layers spot simple things. Later layers combine them into bigger ones.</strong> A layer between the input and the output is called a <strong>hidden layer</strong>. Use many of them and you are doing <button class="term" data-t="Deep learning">deep learning</button>.</p>
+<h2>Counting the parameters</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Weights</th><th>Biases</th><th>Total</th></tr>
+<tr><td>Hidden layer (2 neurons, 2 inputs each)</td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td>Output (1 neuron, 2 inputs)</td><td>2</td><td>1</td><td>3</td></tr>
+<tr><td><b>Whole network</b></td><td>6</td><td>3</td><td class="wt"><b>9</b></td></tr></table></div>
+<p>When someone says a model has 7 billion parameters, they have done this same count.</p>
+<h2>The math</h2>
+<p class="math"><b>h</b> = ReLU(<span class="wt"><var>W</var><sub>1</sub></span> <b class="in">x</b> + <b class="wt">b</b><sub class="wt">1</sub>)<br><b class="out">y</b> = <span class="wt"><var>W</var><sub>2</sub></span> <b>h</b> + <b class="wt">b</b><sub class="wt">2</sub></p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the inputs (the two switches)</dd><dt><var>W</var><sub>1</sub>, <var>W</var><sub>2</sub></dt><dd>the weight matrix of each layer, one row per neuron</dd><dt><b>h</b></dt><dd>what the hidden layer gives</dd><dt><b>y</b></dt><dd>the final output (the light)</dd></dl>
+<p>Going from input to output like this is called a <strong>forward pass</strong>.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+W1 = np.array([[1, 1], [1, 1]]);  b1 = np.array([0, -1])
+W2 = np.array([1, -2]);           b2 = 0
+
+for x in ([0,0], [0,1], [1,0], [1,1]):
+    h = np.maximum(0, W1 @ np.array(x) + b1)
+    y = W2 @ h + b2
+    print(x, "light:", y)     # 0, 1, 1, 0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Each layer works on the results of the one before it."><p>What does the second layer of a network receive as input?</p><button>The original input again</button><button>The results of the first layer</button><button>The correct answer</button></div>
+</section>
+
+<section class="lesson" id="lesson-14">
+<h1>Loss: measuring mistakes</h1>
+<p class="lead">Before a model can improve, it needs one number that says how wrong it is. That number is the loss.</p>
+<h2>The problem</h2>
+<p>For the staircase light, someone picked the weights by hand. That is impossible for a real network. We want the computer to find them, so first we must tell it what “better” means.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Compare every guess with the truth, square the mistakes and take the average. The smaller the number, the better the model.</dd></div>
+<div><dt>In one technical line</dt><dd>The loss is a scalar function of the parameters that quantifies prediction error; for regression it is commonly the mean squared error.</dd></div>
+<div><dt>In real life</dt><dd>A pizza place promises 30 minutes. Being 2 minutes late three times is fine. Being 45 minutes late once loses a customer. Squaring works like that customer: small misses hardly count, and a big one counts a lot.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="loss"><p>The blue dots are the taxi receipts from Lesson 4. The amber line is the model. Shrink the red mistakes.</p></div>
+<h2>The idea</h2>
+<ol><li>For each example, find the mistake: guess minus real answer.</li><li>Square it, which means multiply it by itself.</li><li>Take the average.</li></ol>
+<p>Why square? For two reasons. A guess that is 2 too low and one that is 2 too high should not cancel out, and squaring makes both positive. It also makes big mistakes count much more than small ones:</p>
+<div class="scroll"><table><tr><th>Mistakes</th><th>Added up</th><th>Average of squares</th></tr>
+<tr><td>2 and 2</td><td>4</td><td>(4 + 4) ÷ 2 = <b>4</b></td></tr><tr><td>0 and 4</td><td>4</td><td>(0 + 16) ÷ 2 = <b>8</b></td></tr></table></div>
+<h2>The math</h2>
+<p class="math"><var>L</var> = <span class="frac"><span>1</span><span><var>n</var></span></span> Σ (<span class="out"><var>ŷ</var><sub><var>i</var></sub></span> − <var>y</var><sub><var>i</var></sub>)<sup>2</sup></p>
+<dl class="symbols"><dt><var>L</var></dt><dd>the loss</dd><dt><var>ŷ</var><sub><var>i</var></sub></dt><dd>“y hat”, the model’s guess for example <var>i</var></dd><dt><var>y</var><sub><var>i</var></sub></dt><dd>the real answer for example <var>i</var></dd><dt><var>n</var></dt><dd>how many examples there are</dd></dl>
+<p>This one is called <strong>mean squared error</strong>. It suits predicting an amount. LLMs choose between words, so they use a different loss, called cross-entropy. The goal is the same: lower is better. You will meet it in Part 8.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km    = [1, 2, 3, 4]
+price = [5, 7, 9, 11]
+
+def loss(w, b):
+    return sum((w*x + b - y)**2 for x, y in zip(km, price)) / len(km)
+
+print(loss(1.5, 3))   # 1.875
+print(loss(2, 3))     # 0.0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes: (1 + 9) ÷ 2 = 5."><p>A model’s two mistakes are −1 and 3. What is the mean squared error?</p><button>1</button><button>5</button><button>10</button></div>
+</section>
+
+<section class="lesson" id="lesson-15">
+<h1>Gradient descent</h1>
+<p class="lead">To lower the loss, feel which way is downhill and take a small step. Repeat until the ground is flat.</p>
+<h2>The problem</h2>
+<p>The loss tells us <em>how wrong</em> we are, not <em>which way</em> to turn each weight. Trying every setting would take longer than the age of the universe. We need a hint about direction.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Find out which direction makes the mistake smaller, take a small step that way, and repeat.</dd></div>
+<div><dt>In one technical line</dt><dd>Gradient descent iteratively updates parameters in the direction of the negative gradient of the loss, with a step size set by the learning rate.</dd></div>
+<div><dt>In real life</dt><dd>You are in a hotel shower with a tap you don’t know. Too cold? Turn it a little and wait. Too hot? Turn it back by less. Big turns make you jump between ice and fire: that is a learning rate that is too high.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p class="like">You are on a hill in thick fog and want to reach the bottom. You can’t see it, but you can feel the slope under your feet. So you step downhill, feel again, and step again.</p>
+<p>The height of the hill is the <button class="term" data-t="Loss">loss</button>. Your position is the weight. The slope answers this question: <strong>if I raise this weight a tiny bit, how fast does the loss go up or down?</strong></p>
+<ul><li>Slope is positive: raising the weight makes things worse, so lower it.</li><li>Slope is negative: raising the weight helps, so raise it.</li><li>Slope is close to 0: you are at a flat spot, usually near a low point.</li></ul>
+<h2>Try it</h2>
+<div class="try" data-widget="descent"><p>This is the taxi model again, with the starting price already set to 3. Take steps to find the best price per km. Then try learning rates of 0.1 and 0.14.</p></div>
+<h2>With small numbers</h2>
+<p>The weight is 4, the slope there is 30, and the learning rate is 0.02:</p>
+<p class="math"><span class="wt">4</span> − 0.02 × 30 = 4 − 0.6 = <b class="wt">3.4</b></p>
+<p>The loss drops from 30 to 14.7. One step, half the loss.</p>
+<h2>The math</h2>
+<p class="math"><span class="wt"><var>w</var></span> ← <span class="wt"><var>w</var></span> − <var>η</var> × <span class="frac"><span>d<var>L</var></span><span>d<var>w</var></span></span></p>
+<dl class="symbols"><dt>←</dt><dd>“becomes”: replace the old value with the new one</dd><dt><var>η</var></dt><dd>“eta”, the learning rate: how big a step to take</dd><dt>d<var>L</var>/d<var>w</var></dt><dd>the slope: how <var>L</var> changes when <var>w</var> changes. Its proper name is the <strong>derivative</strong></dd></dl>
+<p>The minus sign is there because the slope points <em>uphill</em>, and we want to go down. With many weights there is one slope for each, and the full list of slopes is called the <strong>gradient</strong>.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km, price = [1, 2, 3, 4], [5, 7, 9, 11]
+w, learning_rate = 4.0, 0.02
+
+def loss(w):
+    return sum((w*x + 3 - y)**2 for x, y in zip(km, price)) / 4
+
+for step in range(20):
+    nudge = 0.0001                       # measure the slope directly
+    slope = (loss(w + nudge) - loss(w - nudge)) / (2 * nudge)
+    w = w - learning_rate * slope
+
+print(round(w, 3))    # 2.002, very close to 2</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The slope is negative, so raising the weight lowers the loss: 1 − 0.1 × (−5) = 1.5."><p>A weight is 1, its slope is −5, and the learning rate is 0.1. What is the new weight?</p><button>1.5</button><button>0.5</button><button>−4</button></div>
+</section>
+
+<section class="lesson" id="lesson-16">
+<h1>Backpropagation</h1>
+<p class="lead">A network has many weights, and all of them share the blame. Backpropagation works out each one’s share by going backward from the mistake.</p>
+<h2>The problem</h2>
+<p>Gradient descent needs a slope for every weight. We could nudge each weight, run the whole network, and see what changes. With a billion weights, that is a billion runs for a single step. There has to be a faster way.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Start at the mistake and walk back through the network, asking at each step, “how much of this was you?”</dd></div>
+<div><dt>In one technical line</dt><dd>Backpropagation applies the chain rule in reverse through the computation graph to obtain the gradient of the loss with respect to all parameters in one backward pass.</dd></div>
+<div><dt>In real life</dt><dd>Your parcel arrives 4 days late. The shop checks backward: the courier took 1 day too long, the depot 3 days, packing was on time. Now everyone knows how much to fix. Nobody had to send 100 test parcels.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p>If a first gear turns a second gear 3 times as fast, and the second turns a third 2 times as fast, then the first turns the third 3 × 2 = 6 times as fast. <strong>Effects along a chain multiply.</strong></p>
+<p>A network is a chain like that. So start at the end, where the mistake is, and walk backward. At each step, multiply by that step’s effect. One trip back gives you the slope for <em>every</em> weight.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="backprop"><p>Here is a tiny network with two weights and no activation function. We want the output to be 5. Go forward, then backward.</p></div>
+<h2>With small numbers</h2>
+<p>These are the first-round numbers from the demo.</p>
+<div class="scroll"><table>
+<tr><th>Going forward</th><th>Going backward</th></tr>
+<tr><td>middle = 2 × 3 = 6</td><td class="bad">output: 2 × (3 − 5) = −4</td></tr>
+<tr><td>output = 6 × 0.5 = 3</td><td class="bad">weight 2: −4 × 6 = −24</td></tr>
+<tr><td>loss = (3 − 5)² = 4</td><td class="bad">middle: −4 × 0.5 = −2</td></tr>
+<tr><td></td><td class="bad">weight 1: −2 × 2 = −4</td></tr></table></div>
+<p>Both weights have negative slopes, so both should go up. Weight 2 has the steeper slope, so it moves more. (Where does the “2 ×” come from? It is the slope of a square: the slope of <var>e</var><sup>2</sup> is 2<var>e</var>.)</p>
+<h2>The math</h2>
+<p class="math"><span class="frac"><span>d<var>L</var></span><span>d<var>w</var><sub>1</sub></span></span> = <span class="frac"><span>d<var>L</var></span><span>d<var>y</var></span></span> × <span class="frac"><span>d<var>y</var></span><span>d<var>h</var></span></span> × <span class="frac"><span>d<var>h</var></span><span>d<var>w</var><sub>1</sub></span></span> = −4 × 0.5 × 2 = −4</p>
+<dl class="symbols"><dt>d<var>L</var>/d<var>y</var></dt><dd>how the loss changes with the output</dd><dt>d<var>y</var>/d<var>h</var></dt><dd>how the output changes with the middle value</dd><dt>d<var>h</var>/d<var>w</var><sub>1</sub></dt><dd>how the middle value changes with weight 1</dd></dl>
+<p>This is the <strong>chain rule</strong>, the gear idea written in symbols. In practice you never do it by hand. Tools like PyTorch do it for you.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>x, target = 2, 5
+w1, w2 = 3.0, 0.5
+
+for step in range(5):
+    h = x * w1                    # forward
+    y = h * w2
+    loss = (y - target) ** 2
+
+    dy  = 2 * (y - target)        # backward
+    dw2 = dy * h
+    dh  = dy * w2
+    dw1 = dh * x
+
+    w1 -= 0.01 * dw1              # update
+    w2 -= 0.01 * dw2
+    print(round(loss, 4))         # 4.0, 0.2508, 0.0114, ...</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Backpropagation only finds the slopes. Gradient descent then uses them to move the weights."><p>What does backpropagation give you?</p><button>The right answer for each example</button><button>New training data</button><button>The slope of the loss for every weight</button></div>
+</section>
+
+<section class="lesson" id="lesson-17">
+<h1>The training loop and overfitting</h1>
+<p class="lead">You now have every piece of training. The last danger is a model that memorizes and doesn’t learn.</p>
+<h2>The whole loop</h2>
+<ol>
+<li><b>Forward pass.</b> Make guesses for a few examples. <span class="dim">Lesson 13</span></li>
+<li><b>Loss.</b> Measure how wrong they are. <span class="dim">Lesson 14</span></li>
+<li><b>Backward pass.</b> Find the slope for every weight. <span class="dim">Lesson 16</span></li>
+<li><b>Update.</b> Move each weight a small step downhill. <span class="dim">Lesson 15</span></li>
+<li>Go back to step 1.</li></ol>
+<p>That’s it. LLMs are trained with this same loop, on vastly more data. Two words you will hear: a <button class="term" data-t="Batch">batch</button> is the handful of examples used for one update, and an <button class="term" data-t="Epoch">epoch</button> is one full pass through all the examples.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Guess, measure, trace back, adjust, and repeat many times. Then test on examples the model has never seen, to be sure it learned and didn’t just memorize.</dd></div>
+<div><dt>In one technical line</dt><dd>Training runs mini-batch gradient descent over many epochs while a held-out validation set is monitored for overfitting.</dd></div>
+<div><dt>In real life</dt><dd>Someone practicing for the driving test on one route knows every sign on it. On the day, the examiner turns left and they are lost. Practicing on many different routes is what makes a driver.</dd></div>
+</dl>
+<h2>The problem</h2>
+<p>Suppose a student memorizes every answer from past exams. They score 100% on those papers and fail the real one. Models can do this too. It is called <strong>overfitting</strong>.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="overfit"><p>The model trains only on the blue dots. The green rings are new examples it never sees. Give it more weights and watch both numbers.</p></div>
+<h2>The idea</h2>
+<div class="scroll"><table><tr><th></th><th>Loss on training examples</th><th>Loss on new examples</th></tr>
+<tr><td>Too simple (underfitting)</td><td class="bad">High</td><td class="bad">High</td></tr>
+<tr><td>About right</td><td class="out">Low</td><td class="out">Low</td></tr>
+<tr><td>Memorized (overfitting)</td><td class="out">Very low</td><td class="bad">High again</td></tr></table></div>
+<p>So we always hold some examples back and test on those. If the loss on new examples starts to rise while the training loss keeps falling, the model has begun to memorize.</p>
+<p>The best cure is usually more examples, because a pattern is easier to learn than millions of separate answers. That is one reason LLMs are trained on so much text.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km, price = [1, 2, 3, 4], [5, 7, 9, 11]
+w, b = 0.0, 0.0
+
+for epoch in range(2000):
+    guesses = [w*x + b for x in km]                       # 1. forward
+    errors  = [g - y for g, y in zip(guesses, price)]     # 2. mistakes
+    dw = sum(2*e*x for e, x in zip(errors, km)) / 4       # 3. slopes
+    db = sum(2*e for e in errors) / 4
+    w -= 0.05 * dw                                        # 4. update
+    b -= 0.05 * db
+
+print(round(w, 2), round(b, 2))    # 2.0 3.0
+print(round(w*10 + b, 2))          # 23.0, a trip it never saw</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Great on what it has seen, poor on what it hasn’t: that is memorizing."><p>Training loss is 0.01. Loss on new examples is 9. What happened?</p><button>The model is too simple</button><button>The model overfitted</button><button>Training went perfectly</button></div>
+</section>
+
+<section class="lesson" id="review-3">
+<h1>Part 3 review</h1>
+<p class="lead">You started with multiplication. You now know how a neural network learns.</p>
+<div class="check" data-a="0" data-why="Yes: 2 × 3 + 1 × (−4) + 5 = 6 − 4 + 5 = 7."><p>1. A neuron has inputs [2, 1], weights [3, −4] and bias 5. What is its sum?</p><button>7</button><button>2</button><button>15</button></div>
+<div class="check" data-a="2" data-why="Right. ReLU turns negatives into 0."><p>2. What is ReLU(−6)?</p><button>6</button><button>−6</button><button>0</button></div>
+<div class="check" data-a="1" data-why="Yes. Bends between the layers are what make depth useful."><p>3. Why do we put activation functions between layers?</p><button>To make training cheaper</button><button>So the network can learn more than straight lines</button><button>To turn words into numbers</button></div>
+<div class="check" data-a="1" data-why="Yes. The steps are so big that it leaps over the bottom."><p>4. The loss keeps getting bigger with every step. What is the likely cause?</p><button>The learning rate is too low</button><button>The learning rate is too high</button><button>There are too many examples</button></div>
+<div class="check" data-a="0" data-why="Exactly. Forward, loss, backward, update."><p>5. What is the right order for one round of training?</p><button>Forward pass, loss, backpropagation, update</button><button>Loss, update, forward pass, backpropagation</button><button>Backpropagation, forward pass, update, loss</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2>
+<ul class="can"><li>What weights, biases and activation functions do</li><li>Why networks have layers</li><li>What a loss is and why lower is better</li><li>How gradient descent and backpropagation work together</li><li>What overfitting is and how to spot it</li></ul>
+<h2>Next</h2>
+<p>Everything so far used numbers we already had. Part 4 answers the next question: how do you turn a sentence into numbers a network can learn from?</p>
+</section>
+</main>
+<script src="../js/course.js"></script>
+<script src="../js/glossary.js"></script>
+<script src="../js/lib.js"></script>
+<script src="../js/widgets/part-3.js"></script>
+<script src="../js/app.js"></script>
+</body>
+</html>
