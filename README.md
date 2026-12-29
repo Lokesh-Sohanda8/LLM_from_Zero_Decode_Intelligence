@@ -1,19 +1,13 @@
-<!--
-  BEFORE YOU PUBLISH: replace every  https://YOUR-LINK-HERE  with your site address,
-  for example  https://lokesh-sohanda8.github.io/your-repo-name
-  Use find and replace. Leave no slash at the end.
--->
-
 <p align="center">
-  <a href="https://YOUR-LINK-HERE"><img src="assets/readme/banner.svg" width="100%" alt="LLM, From Zero. An animated network reads 'the cat' and predicts the next word."></a>
+  <a href="https://YOUR-LINK-HERE"><img src="readme-files/assets/readme/banner.svg" width="100%" alt="LLM, From Zero. An animated network reads 'the cat' and predicts the next word."></a>
 </p>
 
 <p align="center">
-  <a href="https://YOUR-LINK-HERE"><img src="assets/readme/open-the-course.svg" width="260" alt="Open the course"></a>
+  <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/><img src="readme-files/assets/readme/open-the-course.svg" width="260" alt="Open the course"></a>
 </p>
 
 <p align="center">
-  <b>Live site:</b> <a href="https://YOUR-LINK-HERE">https://YOUR-LINK-HERE</a>
+  <b>Live site:</b> <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/>LLM-FROM-ZERO-V2</a>
 </p>
 
 <p align="center">
@@ -51,9 +45,9 @@ These are recordings of the real lessons.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-2.html#lesson-9"><img src="assets/readme/dot-product.gif" alt="Dragging an arrow changes the dot product"></a></td>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-3.html#lesson-15"><img src="assets/readme/gradient-descent.gif" alt="A ball steps down a curve to the lowest loss"></a></td>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-10.html#lesson-58"><img src="assets/readme/tiny-gpt.gif" alt="A tiny GPT writes a story letter by letter"></a></td>
+<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-2.html#lesson-9"><img src="readme-files/assets/readme/dot-product.gif" alt="Dragging an arrow changes the dot product"></a></td>
+<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-3.html#lesson-15"><img src="readme-files/assets/readme/gradient-descent.gif" alt="A ball steps down a curve to the lowest loss"></a></td>
+<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-10.html#lesson-58"><img src="readme-files/assets/readme/tiny-gpt.gif" alt="A tiny GPT writes a story letter by letter"></a></td>
 </tr>
 <tr>
 <td valign="top"><b>Lesson 9.</b> Drag two arrows and watch their match score change.</td>
@@ -70,15 +64,14 @@ Click a card to open that part.
 No math or coding needed at the start.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-1.html"><img src="assets/readme/part-1.svg" width="24%" alt="Part 1: Start here"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-2.html"><img src="assets/readme/part-2.svg" width="24%" alt="Part 2: The math you need first"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-3.html"><img src="assets/readme/part-3.svg" width="24%" alt="Part 3: Neural networks"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-4.html"><img src="assets/readme/part-4.svg" width="24%" alt="Part 4: Turning language into numbers"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-1.html"><img src="readme-files/assets/readme/part-1.svg" width="24%" alt="Part 1: Start here"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-2.html"><img src="readme-files/assets/readme/part-2.svg" width="24%" alt="Part 2: The math you need first"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-3.html"><img src="readme-files/assets/readme/part-3.svg" width="24%" alt="Part 3: Neural networks"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-4.html"><img src="readme-files/assets/readme/part-4.svg" width="24%" alt="Part 4: Turning language into numbers"></a>
 </p>
 
 <details>
 <summary><b>See all 24 lessons in this level</b></summary>
-<br>
 
 **Part 1: Start here**<br>
 What a chatbot does, and the few ideas everything else rests on. No math, no code.
@@ -126,14 +119,13 @@ Tokens, embeddings and word order.
 How an LLM really works.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-5.html"><img src="assets/readme/part-5.svg" width="32%" alt="Part 5: Attention"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-6.html"><img src="assets/readme/part-6.svg" width="32%" alt="Part 6: The Transformer"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-7.html"><img src="assets/readme/part-7.svg" width="32%" alt="Part 7: Generating text"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-5.html"><img src="readme-files/assets/readme/part-5.svg" width="32%" alt="Part 5: Attention"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-6.html"><img src="readme-files/assets/readme/part-6.svg" width="32%" alt="Part 6: The Transformer"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-7.html"><img src="readme-files/assets/readme/part-7.svg" width="32%" alt="Part 7: Generating text"></a>
 </p>
 
 <details>
 <summary><b>See all 20 lessons in this level</b></summary>
-<br>
 
 **Part 5: Attention**<br>
 How words in a sentence share information.
@@ -173,14 +165,13 @@ How a model writes, one token at a time.
 Train, use and build one.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-8.html"><img src="assets/readme/part-8.svg" width="32%" alt="Part 8: Training an LLM"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-9.html"><img src="assets/readme/part-9.svg" width="32%" alt="Part 9: Using LLMs"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-10.html"><img src="assets/readme/part-10.svg" width="32%" alt="Part 10: Build one"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-8.html"><img src="readme-files/assets/readme/part-8.svg" width="32%" alt="Part 8: Training an LLM"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-9.html"><img src="readme-files/assets/readme/part-9.svg" width="32%" alt="Part 9: Using LLMs"></a>
+<a href="https://YOUR-LINK-HERE/parts/part-10.html"><img src="readme-files/assets/readme/part-10.svg" width="32%" alt="Part 10: Build one"></a>
 </p>
 
 <details>
 <summary><b>See all 15 lessons in this level</b></summary>
-<br>
 
 **Part 8: Training an LLM**<br>
 From raw text to a helpful assistant.
@@ -246,7 +237,6 @@ Nothing to install and nothing to build. Download this repository and open `inde
 
 <details>
 <summary><b>Put your own copy online</b></summary>
-<br>
 
 **GitHub Pages:** fork this repository, then go to <kbd>Settings</kbd> → <kbd>Pages</kbd>, choose **Deploy from a branch**, and select **main** and **/ (root)**.
 
@@ -256,7 +246,6 @@ Nothing to install and nothing to build. Download this repository and open `inde
 
 <details>
 <summary><b>How the code is organized</b></summary>
-<br>
 
 | File | What it does |
 |---|---|
@@ -276,7 +265,6 @@ Nothing to install and nothing to build. Download this repository and open `inde
 
 <details>
 <summary><b>Change or add a lesson</b></summary>
-<br>
 
 Open `parts/part-N.html` and find `<section class="lesson" id="lesson-NN">`. You only write the content. The header, icons, "On this page" list and Next button are added by `js/app.js`.
 
@@ -292,7 +280,7 @@ Please keep the colors: blue goes in, amber is learned, green comes out, red is 
 </p>
 
 <p align="center">
-  <a href="https://YOUR-LINK-HERE"><img src="assets/readme/open-the-course.svg" width="220" alt="Open the course"></a>
+  <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/><img src="readme-files/assets/readme/open-the-course.svg" width="220" alt="Open the course"></a>
 </p>
 
-<p align="center"><sub>Fonts: Space Grotesk, Inter and JetBrains Mono, under the SIL Open Font License.</sub></p>
+<p align="center"><sub>Made With ❤️ & Purpose</sub></p>
