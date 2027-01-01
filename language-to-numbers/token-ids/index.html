@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token IDs | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-21">
+<h1>Token IDs</h1>
+<p class="lead">Each token has a number, like a locker number. It tells the model where to look, and nothing else.</p>
+<h2>The problem</h2>
+<p>We have pieces of text. A <button class="term" data-t="Neural network">neural network</button> needs numbers. The simplest fix is to give every piece its own number and never change it.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The tokenizer keeps one long numbered list of all its pieces. To encode text, swap each piece for its number. To read the model’s answer, swap the numbers back.</dd></div>
+<div><dt>In one technical line</dt><dd>A token ID is an integer index into a fixed vocabulary; it is categorical, so its size and order carry no meaning.</dd></div>
+<div><dt>In real life</dt><dd>It works like a barcode in a supermarket. The till reads 5012345678900 and looks up “strawberry jam, 340 g”. The number isn’t sweet or red, and the jar with the next number might be shampoo. It only works because every till uses the same list.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="tokenIds"><p>Type a short message. This toy has a tiny vocabulary: some common words, plus every letter for the rest.</p></div>
+<h2>With small numbers</h2>
+<div class="scroll"><table><tr><th>Text</th><th>Pieces</th><th>IDs</th></tr><tr><td>the cat sat</td><td>the, cat, sat</td><td>whatever numbers the list gives them</td></tr><tr><td>the cat sat (again)</td><td>the, cat, sat</td><td>exactly the same numbers</td></tr><tr><td>the cats sat</td><td>the, cat, <strong>s</strong>, sat</td><td>one more piece, so one more number</td></tr></table></div>
+<p>Same text in, same IDs out. The list is fixed before training starts and shipped with the model. Use the wrong list and the model reads nonsense.</p>
+<h2>Don’t do math on IDs</h2>
+<p>If cat is 7 and dog is 14, a dog is not two cats. If we fed the raw numbers into a network, it would think exactly that. So the ID is used for one job only: finding a row in a table. That table is the next lesson.</p>
+<h2>Special tokens</h2>
+<p>Some entries in the list aren’t text at all. They mark things like “the text ends here” or “the user is speaking now”. When a chatbot stops writing, it is because the model picked the <em>end</em> token.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>vocab = ["&lt;end&gt;", "cat", "dog", "on", "sat", "the", "mat"]
+to_id = {token: i for i, token in enumerate(vocab)}
+
+ids = [to_id[t] for t in "the cat sat on the mat".split()]
+print(ids)                               # [5, 1, 4, 3, 5, 6]
+print(" ".join(vocab[i] for i in ids))   # the cat sat on the mat</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Right. IDs are labels. Meaning comes from the embedding, which is next."><p>“cat” has ID 1 and “dog” has ID 2 in the code above. What does that tell you about cats and dogs?</p><button>They are similar animals</button><button>Nothing. The numbers are only places in a list</button><button>A dog counts double</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

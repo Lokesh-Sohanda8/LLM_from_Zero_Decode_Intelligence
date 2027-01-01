@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Query, Key and Value | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-28">
+<h1>Query, Key and Value</h1>
+<p class="lead">Each word plays three roles: it asks a question, it wears a label, and it has something to say.</p>
+<h2>The problem</h2>
+<p>Think of the word “it”. What it is <em>looking for</em> is a noun. What it <em>is</em> is a pronoun. Those are different things. If one vector has to do both jobs, “it” would mostly match other pronouns, which is no help at all.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Give each word three vectors. The <strong>Query</strong> says what I am looking for. The <strong>Key</strong> says what I have to offer. The <strong>Value</strong> is what I hand over if you choose me.</dd></div>
+<div><dt>In one technical line</dt><dd>Each token embedding is projected by three learned matrices into a query, a key and a value; attention weights come from query–key dot products and are applied to the values.</dd></div>
+<div><dt>In real life</dt><dd>Search on YouTube. What you type is the query. Each video’s title and tags are its key. The video you watch is the value. You match on the <em>title</em>, but what you get is the <em>video</em>. In attention, you get a blend of the best matches and not just one.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="qkv"><p>Choose what the asking word is looking for. See which word answers.</p></div>
+<h2>Where the three vectors come from</h2>
+<p>From one embedding and three <button class="term" data-t="Matrix">matrices</button>, the same trick as in Lesson 10:</p>
+<p class="math"><span class="out"><b>q</b></span> = <span class="wt"><var>W</var><sub><var>Q</var></sub></span><span class="in"><b>x</b></span>    <span class="out"><b>k</b></span> = <span class="wt"><var>W</var><sub><var>K</var></sub></span><span class="in"><b>x</b></span>    <span class="out"><b>v</b></span> = <span class="wt"><var>W</var><sub><var>V</var></sub></span><span class="in"><b>x</b></span></p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the word’s vector</dd><dt><var>W</var><sub><var>Q</var></sub>, <var>W</var><sub><var>K</var></sub>, <var>W</var><sub><var>V</var></sub></dt><dd>three learned matrices, shared by all the words</dd><dt><b>q</b>, <b>k</b>, <b>v</b></dt><dd>its query, key and value</dd></dl>
+<p>The three matrices are weights. They start random, and training shapes them until useful questions get useful answers.</p>
+<h2>With small numbers</h2>
+<p>“It” is looking for an animal: its query is [2, 0], meaning [animal, place]. The keys are cat [3, 0] and mat [0, 3].</p>
+<ul><li>it · cat = 2 × 3 + 0 × 0 = <b class="out">6</b></li><li>it · mat = 2 × 0 + 0 × 3 = <b class="out">0</b></li></ul>
+<p>The cat wins, so “it” takes in almost only the cat’s value.</p>
+<div class="scroll"><table><tr><th>Role</th><th>It answers</th><th>At a library</th></tr><tr><td>Query</td><td>What am I looking for?</td><td>The question you bring</td></tr><tr><td>Key</td><td>What am I about?</td><td>The label on the spine</td></tr><tr><td>Value</td><td>What do I tell you?</td><td>The text inside the book</td></tr></table></div>
+<p>In a real model, nobody labels the numbers “animal” and “place”. The model finds its own questions, and many of them are hard to put into words.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+x = np.array([1.0, 2.0])
+W_Q = np.array([[2, 0], [0, 0]])
+W_K = np.array([[0, 1], [1, 0]])
+W_V = np.array([[1, 1], [0, 1]])
+
+print("query", W_Q @ x)    # [2. 0.]
+print("key  ", W_K @ x)    # [2. 1.]
+print("value", W_V @ x)    # [3. 2.]</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The query is matched with the keys. The values are only used afterward, in the blend."><p>Which two vectors are compared to decide how much attention to pay?</p><button>Query and Value</button><button>Query and Key</button><button>Key and Value</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

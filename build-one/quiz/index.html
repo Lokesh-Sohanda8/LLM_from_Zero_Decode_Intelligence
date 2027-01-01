@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 10 review | LLM From Zero</title>
+<meta name="description" content="Write a tiny GPT and understand every line.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-10">
+<h1>Part 10 review</h1>
+<p class="lead">The last five questions of the course.</p>
+<div class="check" data-a="1" data-why="Yes. That is what embeddings add."><p>1. What does the counting model lack?</p><button>A vocabulary</button><button>Any idea that words can be similar</button><button>Randomness</button></div>
+<div class="check" data-a="0" data-why="Right. It learned that link by itself."><p>2. Why does the tiny GPT write “she” after “the girl was tired so”?</p><button>Attention lets it look back at “girl”</button><button>Someone wrote a rule for it</button><button>“She” is always the most common word</button></div>
+<div class="check" data-a="2" data-why="Yes. That is backpropagation for the whole model, in one line."><p>3. Which line belongs to the training loop?</p><button>Add the new token to the text</button><button>Cut the text into tokens</button><button>loss.backward()</button></div>
+<div class="check" data-a="1" data-why="Yes. First language, then behavior, then preferences."><p>4. Put these in order.</p><button>Alignment, pretraining, fine-tuning</button><button>Pretraining, fine-tuning, alignment</button><button>Fine-tuning, alignment, pretraining</button></div>
+<div class="check" data-a="0" data-why="Well said. You can explain it now."><p>5. A friend says, “The AI looked up the answer in its database.” What do you say?</p><button>“It predicts text from patterns in its weights. It only looks things up if an app gives it a search tool.”</button><button>“Yes, that’s how it works.”</button><button>“It has no idea what it says, so never use it.”</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2><ul class="can"><li>How to build a next-word predictor from nothing</li><li>How a complete GPT fits in about 50 lines</li><li>What separates a tiny model from a large one</li><li>Where to go from here</li></ul>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/tiny-gpt.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-10.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

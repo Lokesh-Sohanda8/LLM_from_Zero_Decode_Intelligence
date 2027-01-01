@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The attention formula | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-29">
+<h1>The attention formula</h1>
+<p class="lead">The most famous formula in modern AI is four small steps you already know.</p>
+<h2>The problem</h2>
+<p>Doing attention word by word would be slow. Pack all the queries into one matrix, all the keys into another and all the values into a third, and the whole thing becomes one line. That line looks scary. It isn’t.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Match every question with every label. Shrink the scores a little. Turn them into percentages. Use the percentages to mix the answers.</dd></div>
+<div><dt>In one technical line</dt><dd>Scaled dot-product attention computes softmax(QKᵀ/√dₖ)V: query–key similarities, scaled by the square root of the key dimension, normalized per query and applied to the values.</dd></div>
+<div><dt>In real life</dt><dd>Four judges score every singer in a contest (match). You put all the scores on one sensible scale (shrink). You turn them into shares of the prize (softmax). Then you pay out the prize by those shares (blend).</dd></div>
+</dl>
+<h2>The math</h2>
+<p class="math">Attention(<span class="in"><var>Q</var></span>, <span class="in"><var>K</var></span>, <span class="in"><var>V</var></span>) = softmax(<span class="frac"><span><span class="in"><var>Q</var></span><span class="in"><var>K</var></span><sup><var>T</var></sup></span><span>√<span class="root"><var>d</var><sub><var>k</var></sub></span></span></span>) <span class="in"><var>V</var></span></p>
+<dl class="symbols"><dt><var>Q</var>, <var>K</var>, <var>V</var></dt><dd>all the queries, keys and values, one row per word</dd><dt><var>K</var><sup><var>T</var></sup></dt><dd><em>K</em> turned on its side, so that rows meet columns</dd><dt>QK<sup><var>T</var></sup></dt><dd>a grid with the dot product of every query with every key</dd><dt><var>d</var><sub><var>k</var></sub></dt><dd>how many numbers are in each key</dd><dt>√<span class="root"><var>d</var><sub><var>k</var></sub></span></dt><dd>the square root of that, used to shrink the scores</dd></dl>
+<p>Read it from the inside out:</p>
+<ol><li>QK<sup><var>T</var></sup>: every question meets every label. This is <strong>step 1, match</strong>.</li><li>÷ √<span class="root"><var>d</var><sub><var>k</var></sub></span>: <strong>step 2, shrink</strong>.</li><li>softmax: <strong>step 3, turn into percentages</strong>.</li><li>× <var>V</var>: <strong>step 4, blend</strong>.</li></ol>
+<h2>Why shrink the scores?</h2>
+<p>A dot product adds up many small products. With longer vectors, the total tends to get bigger, just because there is more to add. Softmax then turns those big gaps into “100% for one word and nothing for the rest”. The other words get no say, and learning stalls, because the slopes become almost flat. Dividing by the square root of the length brings the scores back to a normal size.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="scaling"><p>Make the vectors longer. Compare the attention with and without shrinking.</p></div>
+<h2>With small numbers</h2>
+<p>With <var>d</var><sub><var>k</var></sub> = 64, divide by √64 = 8. Scores of 16, 8 and 0 become 2, 1 and 0. That gives 67%, 24% and 9%, the same as in Lesson 25. Without the division, the first word would take 99.97%.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+def attention(Q, K, V):
+    scores  = Q @ K.T                                   # 1. match
+    scores  = scores / np.sqrt(K.shape[1])              # 2. shrink
+    weights = np.exp(scores)
+    weights = weights / weights.sum(axis=1, keepdims=True)   # 3. percentages
+    return weights @ V                                  # 4. blend
+
+rng = np.random.default_rng(0)
+Q, K, V = (rng.normal(size=(5, 64)) for _ in range(3))
+print(attention(Q, K, V).shape)      # (5, 64): five words in, five words out</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Every word’s query meets every word’s key."><p>A sentence has 5 words. How big is the grid of scores QK<sup><var>T</var></sup>?</p><button>5 numbers</button><button>10 numbers</button><button>5 by 5, so 25 numbers</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

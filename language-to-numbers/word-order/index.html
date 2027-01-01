@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word order and position | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-24">
+<h1>Word order and position</h1>
+<p class="lead">A Transformer sees all the words at once, like tiles spilled on a table. We have to stamp each one with its place.</p>
+<h2>The problem</h2>
+<p>“Dog bites man” is an ordinary day. “Man bites dog” is news. The words are the same, so their <button class="term" data-t="Embedding">embeddings</button> are the same. An RNN read words one after another, so it knew the order. A Transformer looks at all of them together, and without help the two sentences look identical to it.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Give every position its own pattern of numbers. Add the pattern for place 1 to the first word, the pattern for place 2 to the second, and so on. Now “dog in first place” and “dog in third place” are different vectors.</dd></div>
+<div><dt>In one technical line</dt><dd>Attention is permutation-invariant, so positional information must be injected, either by adding a position vector to each embedding or by rotating queries and keys by an angle that depends on position (RoPE).</dd></div>
+<div><dt>In real life</dt><dd>Think of the pages of a printed report dropped on the floor. Without page numbers you have every word and no report. Page numbers don’t change what a page says. They tell you where it belongs.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="wordOrder"><p>Swap the words around. Can the model tell the sentences apart?</p></div>
+<h2>With small numbers</h2>
+<p>Say dog = [3, 2], and the patterns are place 1 = [0.1, 0] and place 3 = [0.3, 0].</p>
+<p class="math"><span class="in">[3, 2]</span> + <span class="wt">[0.1, 0]</span> = <span class="out">[3.1, 2]</span>  and  <span class="in">[3, 2]</span> + <span class="wt">[0.3, 0]</span> = <span class="out">[3.3, 2]</span></p>
+<p>It is the same word with a slightly different vector. The meaning is still mostly “dog”, with a hint of <em>where</em> mixed in.</p>
+<h2>Three ways to do it</h2>
+<div class="scroll"><table><tr><th>Method</th><th>Idea</th><th>Used by</th></tr><tr><td>Wave patterns</td><td>Fixed mix of slow and fast waves, like clock hands</td><td>The original 2017 Transformer</td></tr><tr><td>Learned positions</td><td>One learned row for each place, like a second embedding table</td><td>GPT-2</td></tr><tr><td>Rotation (RoPE)</td><td>Turn the vectors by an angle that grows with position</td><td>Llama and many recent models</td></tr></table></div>
+<p>Rotation has a neat advantage: what matters is <em>how far apart</em> two words are, not their exact place. “Three words before” means the same at the start of a book as at the end.</p>
+<h2>The math</h2>
+<p class="math"><span class="out"><b>x</b></span><sub><var>t</var></sub> = <span class="in"><var>E</var></span>[id<sub><var>t</var></sub>] + <span class="wt"><var>P</var></span>[<var>t</var>]</p>
+<dl class="symbols"><dt><var>E</var>[id<sub><var>t</var></sub>]</dt><dd>the embedding of the token in place <em>t</em></dd><dt><var>P</var>[<var>t</var>]</dt><dd>the pattern for place <em>t</em></dd><dt><b>x</b><sub><var>t</var></sub></dt><dd>what goes into the Transformer</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>E = {"dog": [3, 2], "bites": [0, -2], "man": [1, 3]}
+
+def add_positions(sentence):
+    return [[E[w][0] + 0.1 * (t + 1), E[w][1]]
+            for t, w in enumerate(sentence.split())]
+
+a, b = "dog bites man", "man bites dog"
+same_bag = sorted(E[w] for w in a.split()) == sorted(E[w] for w in b.split())
+print(same_bag)                                                # True: no order
+print(sorted(add_positions(a)) == sorted(add_positions(b)))    # False: order matters</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Without it, a sentence is just an unordered pile of words."><p>Why does a Transformer need position information?</p><button>To make the text shorter</button><button>Because it looks at all the tokens at once and has no built-in sense of order</button><button>Because token IDs are too large</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

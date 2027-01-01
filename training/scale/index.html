@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data, parameters and scale | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-47">
+<h1>Data, parameters and scale</h1>
+<p class="lead">Three things grow together: the data a model reads, the weights it holds, and the computing power it takes.</p>
+<h2>The problem</h2>
+<p>GPT-2 could write a nice paragraph and then wander off. GPT-3 had more than a hundred times as many weights and could suddenly translate, summarize and write simple code. The basic design was nearly the same. So how big do you go, and what does it cost?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A bigger model can remember finer patterns. But it needs more text to learn from and more computers to run on. Grow only one of the three and most of it is wasted.</dd></div>
+<div><dt>In one technical line</dt><dd>Scaling laws show loss falling smoothly and predictably as a power law in parameters, data and compute, with an optimal balance between model size and number of training tokens.</dd></div>
+<div><dt>In real life</dt><dd>Training for a marathon. Better shoes, more hours or better food each help a little. For a real jump you need all three, and every extra minute you shave off costs more than the last one.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="scale"><p>Build your own model. How many weights does it have, and will it fit on a laptop?</p></div>
+<h2>The numbers for one real model</h2>
+<p>Meta published the figures for Llama 3.1 405B, its largest model of 2024:</p>
+<div class="scroll"><table><tr><th>What</th><th>How much</th></tr><tr><td>Weights</td><td>405 billion</td></tr><tr><td>Training text</td><td>Over 15 trillion tokens</td></tr><tr><td>Chips</td><td>More than 16,000 (Nvidia H100)</td></tr><tr><td>Computing time</td><td>About 30.8 million chip-hours</td></tr></table></div>
+<p>One chip working alone would need about 3,500 years.</p>
+<h2>Where does the text come from?</h2>
+<p>Mostly web pages, plus books, code, encyclopedias and scientific papers. Much of the work is cleaning: removing copies, spam, broken pages and harmful content. Good text matters more than sheer quantity. Which text may be used, and whether authors should be asked or paid, is being argued in courts and parliaments in many countries.</p>
+<h2>How much text per weight?</h2>
+<p>A 2022 study by DeepMind, known as <strong>Chinchilla</strong>, found that many models had been too big for the text they had read. Its rule of thumb was about <strong>20 tokens for each weight</strong>. Today, many smaller models get far more than that, because a small model is cheaper for everyone who uses it afterward.</p>
+<h2>With small numbers</h2>
+<p>A model with 7 billion weights:</p>
+<ul><li>needs, by that rule, 20 × 7 billion = <b class="out">140 billion</b> tokens</li><li>takes 7 billion × 2 bytes = <b class="out">14 GB</b> of memory</li><li>takes about 3.5 GB if each weight is rounded to half a byte. This is called <strong>quantization</strong>, and it is how people run models at home.</li></ul>
+<h2>The math</h2>
+<p class="math">weights ≈ 12 × <var>N</var> × <var>d</var><sup>2</sup> + <var>V</var> × <var>d</var></p>
+<dl class="symbols"><dt><var>N</var></dt><dd>blocks</dd><dt><var>d</var></dt><dd>numbers in each vector</dd><dt><var>V</var></dt><dd>tokens in the vocabulary</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def weights(blocks, d, vocab):
+    return 12 * blocks * d**2 + vocab * d
+
+n = weights(12, 768, 50257)
+print(f"{n / 1e6:.0f} million weights")             # 124 million, GPT-2 small
+print(f"{n * 2 / 1e9:.2f} GB at 2 bytes each")      # 0.25 GB
+print(f"{20 * n / 1e9:.1f} billion tokens to read") # 2.5 billion</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. Size and data have to grow together."><p>What did the Chinchilla study suggest?</p><button>Many models were too large for the amount of text they had read</button><button>Models should be as large as possible</button><button>Data doesn’t matter</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

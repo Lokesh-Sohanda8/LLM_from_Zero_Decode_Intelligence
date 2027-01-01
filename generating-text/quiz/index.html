@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 7 review | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-7">
+<h1>Part 7 review</h1>
+<p class="lead">You now know what happens between pressing Enter and seeing the answer appear.</p>
+<div class="check" data-a="0" data-why="Yes. Choosing is a separate step."><p>1. What does the model produce at each step?</p><button>A chance for every token in its vocabulary</button><button>One finished sentence</button><button>A search result</button></div>
+<div class="check" data-a="2" data-why="Right."><p>2. What does “autoregressive” mean?</p><button>It learns while you chat</button><button>It checks its own facts</button><button>Its own output becomes part of its next input</button></div>
+<div class="check" data-a="1" data-why="Yes. It flattens the chances."><p>3. What does a high temperature do?</p><button>Makes the model faster</button><button>Makes unlikely words more likely to be picked</button><button>Makes answers more accurate</button></div>
+<div class="check" data-a="0" data-why="Yes, all of it together."><p>4. What counts toward the context window?</p><button>Instructions, chat history, documents and the answer</button><button>Only your last message</button><button>Only the answer</button></div>
+<div class="check" data-a="1" data-why="Exactly. The causal mask guarantees it."><p>5. Why is it safe to reuse old Keys and Values?</p><button>They are very small</button><button>Earlier words can’t see later ones, so they never change</button><button>They are random</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2><ul class="can"><li>Why a model gives chances and not certainties</li><li>How one token at a time becomes a full answer</li><li>What temperature, top-k and top-p do</li><li>Why a long chat can lose its beginning</li><li>Why the first word takes the longest</li></ul>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

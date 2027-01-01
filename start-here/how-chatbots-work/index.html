@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What happens when you message a chatbot | LLM From Zero</title>
+<meta name="description" content="What a chatbot does, and the few ideas everything else rests on. No math, no code.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-1">
+<h1>What happens when you message a chatbot</h1>
+<p class="lead">It guesses the next word. Then it does that again, and again, until the answer is finished.</p>
+<h2>The question</h2>
+<p>You type a message to ChatGPT or Claude. A few seconds later, a clear answer appears. Is it looking the answer up? Is someone typing?</p>
+<p>Neither. Behind the chat box is a <button class="term" data-t="Large language model (LLM)">large language model</button>, or LLM. It was built to do one job: look at the text so far and work out what is likely to come next.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>It reads your message, guesses the most fitting next word, adds it, and guesses again. After a few hundred guesses you have an answer.</dd></div>
+<div><dt>In one technical line</dt><dd>An LLM is a neural network that, given a sequence of tokens, outputs a probability distribution over the next token and generates text by repeated sampling.</dd></div>
+<div><dt>In real life</dt><dd>Type “See you” on your phone and it offers “soon”, “later” and “tomorrow”. ChatGPT does the same job. The difference is how much it has read and how much of your text it takes into account.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="nextWord"><p>This toy has read just ten short sentences. Click a word to add it, or let the toy choose.</p></div>
+<h2>The idea</h2>
+<p>You just did what an LLM does:</p>
+<ol>
+<li>Look at the text so far.</li>
+<li>Give every possible next word a chance, such as 57% or 29%.</li>
+<li>Pick one and add it to the text.</li>
+<li>Go back to step 1.</li>
+</ol>
+<p class="like">Think of a friend who finishes your sentences. They don’t read your mind. They have heard you talk so often that they can guess well.</p>
+<h2>How a real LLM is different</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Our toy</th><th>A real LLM</th></tr>
+<tr><td>Has read</td><td>10 sentences</td><td>A large share of the public internet, plus many books</td></tr>
+<tr><td>Looks back at</td><td>The last 2 words</td><td>Many thousands of words</td></tr>
+<tr><td>Finds its chances by</td><td>Counting</td><td>A long calculation with billions of numbers</td></tr>
+</table></div>
+<p>That last row is what this course explains: what the calculation is, and where the billions of numbers come from.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. A long answer is just this one step repeated many times. (Some chatbots can also search the web, but the model still writes its answer this way.)">
+<p>How does an LLM write a long answer?</p>
+<button>It finds a finished answer in a database</button><button>It picks the next piece of text, adds it, and repeats</button><button>It writes all the words at the same moment</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-1.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Backpropagation | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-16">
+<h1>Backpropagation</h1>
+<p class="lead">A network has many weights, and all of them share the blame. Backpropagation works out each one’s share by going backward from the mistake.</p>
+<h2>The problem</h2>
+<p>Gradient descent needs a slope for every weight. We could nudge each weight, run the whole network, and see what changes. With a billion weights, that is a billion runs for a single step. There has to be a faster way.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Start at the mistake and walk back through the network, asking at each step, “how much of this was you?”</dd></div>
+<div><dt>In one technical line</dt><dd>Backpropagation applies the chain rule in reverse through the computation graph to obtain the gradient of the loss with respect to all parameters in one backward pass.</dd></div>
+<div><dt>In real life</dt><dd>Your parcel arrives 4 days late. The shop checks backward: the courier took 1 day too long, the depot 3 days, packing was on time. Now everyone knows how much to fix. Nobody had to send 100 test parcels.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p>If a first gear turns a second gear 3 times as fast, and the second turns a third 2 times as fast, then the first turns the third 3 × 2 = 6 times as fast. <strong>Effects along a chain multiply.</strong></p>
+<p>A network is a chain like that. So start at the end, where the mistake is, and walk backward. At each step, multiply by that step’s effect. One trip back gives you the slope for <em>every</em> weight.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="backprop"><p>Here is a tiny network with two weights and no activation function. We want the output to be 5. Go forward, then backward.</p></div>
+<h2>With small numbers</h2>
+<p>These are the first-round numbers from the demo.</p>
+<div class="scroll"><table>
+<tr><th>Going forward</th><th>Going backward</th></tr>
+<tr><td>middle = 2 × 3 = 6</td><td class="bad">output: 2 × (3 − 5) = −4</td></tr>
+<tr><td>output = 6 × 0.5 = 3</td><td class="bad">weight 2: −4 × 6 = −24</td></tr>
+<tr><td>loss = (3 − 5)² = 4</td><td class="bad">middle: −4 × 0.5 = −2</td></tr>
+<tr><td></td><td class="bad">weight 1: −2 × 2 = −4</td></tr></table></div>
+<p>Both weights have negative slopes, so both should go up. Weight 2 has the steeper slope, so it moves more. (Where does the “2 ×” come from? It is the slope of a square: the slope of <var>e</var><sup>2</sup> is 2<var>e</var>.)</p>
+<h2>The math</h2>
+<p class="math"><span class="frac"><span>d<var>L</var></span><span>d<var>w</var><sub>1</sub></span></span> = <span class="frac"><span>d<var>L</var></span><span>d<var>y</var></span></span> × <span class="frac"><span>d<var>y</var></span><span>d<var>h</var></span></span> × <span class="frac"><span>d<var>h</var></span><span>d<var>w</var><sub>1</sub></span></span> = −4 × 0.5 × 2 = −4</p>
+<dl class="symbols"><dt>d<var>L</var>/d<var>y</var></dt><dd>how the loss changes with the output</dd><dt>d<var>y</var>/d<var>h</var></dt><dd>how the output changes with the middle value</dd><dt>d<var>h</var>/d<var>w</var><sub>1</sub></dt><dd>how the middle value changes with weight 1</dd></dl>
+<p>This is the <strong>chain rule</strong>, the gear idea written in symbols. In practice you never do it by hand. Tools like PyTorch do it for you.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>x, target = 2, 5
+w1, w2 = 3.0, 0.5
+
+for step in range(5):
+    h = x * w1                    # forward
+    y = h * w2
+    loss = (y - target) ** 2
+
+    dy  = 2 * (y - target)        # backward
+    dw2 = dy * h
+    dh  = dy * w2
+    dw1 = dh * x
+
+    w1 -= 0.01 * dw1              # update
+    w2 -= 0.01 * dw2
+    print(round(loss, 4))         # 4.0, 0.2508, 0.0114, ...</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Backpropagation only finds the slopes. Gradient descent then uses them to move the weights."><p>What does backpropagation give you?</p><button>The right answer for each example</button><button>New training data</button><button>The slope of the loss for every weight</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

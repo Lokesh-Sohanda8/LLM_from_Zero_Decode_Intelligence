@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-attention | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-27">
+<h1>Self-attention</h1>
+<p class="lead">In self-attention, every word becomes a blend of itself and the words around it. The more a word matters, the more of it goes into the blend.</p>
+<h2>The problem</h2>
+<p>We decided that words should look at each other. But what does “look at” mean in numbers? We have one <button class="term" data-t="Vector">vector</button> for each word. We need new vectors that include the context.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Compare your word with every word in the sentence. Turn the match scores into percentages. Then mix all the vectors in those percentages. The mix is your word’s new vector.</dd></div>
+<div><dt>In one technical line</dt><dd>In self-attention, each output vector is a softmax-weighted sum of the input vectors, with weights given by the dot products between tokens of the same sequence.</dd></div>
+<div><dt>In real life</dt><dd>Before choosing a restaurant, you ask five friends. You trust Asha’s taste a lot (60%) and the others a little (10% each). Your opinion becomes a blend, mostly Asha’s. For a different question, such as which laptop to buy, the same five friends would get different weights.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="selfAttention"><p>Start with “bank”, which sits exactly between nature and money. Give it a neighbor and watch it move.</p></div>
+<h2>With small numbers</h2>
+<p>Each vector is [nature, money]. River = [3, 0] and bank = [1.5, 1.5].</p>
+<ol><li><strong>Scores</strong>, using the <button class="term" data-t="Dot product">dot product</button>. Bank with river: 1.5 × 3 + 1.5 × 0 = 4.5. Bank with itself: 1.5 × 1.5 + 1.5 × 1.5 = 4.5.</li><li><strong>Weights</strong>, using <button class="term" data-t="Softmax">softmax</button>. The scores are equal, so 50% and 50%.</li><li><strong>Blend.</strong> 0.5 × [3, 0] + 0.5 × [1.5, 1.5] = <b class="out">[2.25, 0.75]</b>.</li></ol>
+<p>“Bank” has moved toward nature. It now means a river bank, and nobody had to write a rule.</p>
+<h2>The math</h2>
+<p class="math"><span class="out"><b>y</b></span><sub><var>i</var></sub> = Σ <span class="wt"><var>α</var></span><sub>ij</sub> <span class="in"><b>x</b></span><sub><var>j</var></sub></p>
+<dl class="symbols"><dt><b>x</b><sub><var>j</var></sub></dt><dd>the vector of word <em>j</em></dd><dt><var>α</var><sub>ij</sub></dt><dd>“alpha”, how much word <em>i</em> attends to word <em>j</em></dd><dt><b>y</b><sub><var>i</var></sub></dt><dd>the new vector for word <em>i</em></dd></dl>
+<p>It is called <strong>self</strong>-attention because the words come from the same sentence. Every word does this at the same time.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+words = ["river", "bank"]
+X = np.array([[3, 0], [1.5, 1.5]])
+
+scores = X @ X.T
+weights = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)
+Y = weights @ X
+
+print(Y[1])      # [2.25 0.75], bank has moved toward nature</code></pre></details>
+<h2>What is missing</h2>
+<p>In this simple version, each word uses one vector for everything: for asking, for being compared and for being mixed. The next lesson gives each job its own vector.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The blend follows the weights."><p>“Bank” attends 90% to “loan” and 10% to itself. What does its new vector look like?</p><button>Exactly like “bank” before</button><button>Mostly like “loan”, with a little “bank”</button><button>The average of all words in the language</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

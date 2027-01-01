@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vectors: lists of numbers | LLM From Zero</title>
+<meta name="description" content="Four small ideas: reading symbols, vectors, dot products and matrices.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-8">
+<h1>Vectors: lists of numbers</h1>
+<p class="lead">A vector is an ordered list of numbers. It lets a computer describe a thing, and see which things are alike.</p>
+<h2>The problem</h2>
+<p>In Lesson 2, the numbers for “cat” only described its letters. We want numbers that describe a <em>cat</em>. One number is not enough, so we use several.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Describe a thing with a list of numbers, always in the same order. Things with similar lists are similar.</dd></div>
+<div><dt>In one technical line</dt><dd>A vector is an ordered tuple of real numbers, which can be read as a point or a direction in n-dimensional space.</dd></div>
+<div><dt>In real life</dt><dd>A paint shop stores colors as three numbers: red, green, blue. Orange is [255, 165, 0]. Two oranges have nearly the same three numbers, and that is how an app can find “a color like this one”.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p>Let’s score three things on two questions: how <em>playful</em> is it, and how likely are you to <em>find it at home</em>?</p>
+<div class="scroll"><table>
+<tr><th></th><th>Playful</th><th>Found at home</th><th>As a vector</th></tr>
+<tr><td>cat</td><td>2</td><td>3</td><td class="in">[2, 3]</td></tr>
+<tr><td>dog</td><td>3</td><td>2</td><td class="in">[3, 2]</td></tr>
+<tr><td>car</td><td>−2</td><td>1</td><td class="in">[−2, 1]</td></tr>
+</table></div>
+<p>We made these scores up, but they already do something useful. Two numbers can be a place on a map, and on this map the cat and the dog are neighbors.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="vector"><p>Drag the blue point around the map.</p></div>
+<h2>Why this matters for LLMs</h2>
+<p>An LLM turns every piece of text into a vector. There are two differences from ours:</p>
+<ul><li>The list is much longer. The smallest GPT-2 used 768 numbers for each one, and bigger models use thousands.</li><li>Nobody chooses the questions. The model finds its own numbers during training, and they rarely have neat names like “playful”.</li></ul>
+<p>You can’t picture a map with 768 directions. Nobody can. But “close together means similar” still works there.</p>
+<h2>The math</h2>
+<p class="math"><b>a</b> = [<var>a</var><sub>1</sub>, <var>a</var><sub>2</sub>]</p>
+<dl class="symbols"><dt><b>a</b></dt><dd>the whole vector (often in bold)</dd><dt><var>a</var><sub>1</sub></dt><dd>its first number</dd><dt><var>a</var><sub>2</sub></dt><dd>its second number</dd></dl>
+<p>Order matters: [2, 3] and [3, 2] are different vectors. How many numbers a vector has is called its <strong>dimension</strong>. Ours have dimension 2.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>cat = [2, 3]
+dog = [3, 2]
+print(cat[0])     # 2, because Python counts from 0
+print(len(cat))   # 2, the dimension</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. [3, 3] is one step from both the cat and the dog, and far from the car."><p>A new word has the vector [3, 3] on our map. What is it most likely to be?</p><button>truck</button><button>bicycle</button><button>puppy</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-2.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

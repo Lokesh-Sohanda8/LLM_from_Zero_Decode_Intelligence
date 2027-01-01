@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The context window | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-43">
+<h1>The context window</h1>
+<p class="lead">The context window is everything the model can see at once. What is outside it doesn’t exist for the model.</p>
+<h2>The problem</h2>
+<p>You have been chatting for an hour. In the first minute you mentioned that you are allergic to nuts. Now you ask for a cookie recipe, and it has almonds in it. How can a model that writes so well forget something so important?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The model has no memory of its own. Each time, it reads the whole conversation again. There is a limit to how much fits, and if the chat gets longer than that, something has to be left out.</dd></div>
+<div><dt>In one technical line</dt><dd>The context window is the maximum number of tokens the model can attend to in one forward pass, including the prompt, any documents, the chat history and the output it generates.</dd></div>
+<div><dt>In real life</dt><dd>Your desk. You can work with whatever lies on it. When it is full, a paper has to come off before a new one goes on. A bigger desk helps, but it doesn’t make you read everything on it with equal care.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="contextWindow"><p>Make the window smaller. Can the model still answer the last question?</p></div>
+<h2>How big are they?</h2>
+<div class="scroll"><table><tr><th>Model</th><th>Window, in tokens</th><th>Roughly</th></tr><tr><td>GPT-2 (2019)</td><td>1,024</td><td>1 or 2 pages</td></tr><tr><td>GPT-3 (2020)</td><td>2,048</td><td>3 pages</td></tr><tr><td>Llama 3.1 (2024)</td><td>128,000</td><td>A novel</td></tr><tr><td>Many leading models (2026)</td><td>About 1 million</td><td>Several novels</td></tr></table></div>
+<h2>Bigger isn’t free</h2>
+<ul><li><strong>Cost.</strong> In plain attention, every token looks at every earlier one. Double the text and the grid of scores gets four times as big.</li><li><strong>Attention spreads thin.</strong> Models can miss a detail buried in the middle of a very long text. This has been called “lost in the middle”. Put the important things at the start or the end.</li><li><strong>Apps cut corners.</strong> Many chat apps shorten or summarize old messages to save space, sometimes before the window is full.</li></ul>
+<h2>With small numbers</h2>
+<p>A window of 1,000 tokens has to hold everything:</p>
+<p class="math">200 <span class="in">instructions</span> + 600 <span class="in">chat so far</span> + 200 <span class="out">answer</span> = 1,000</p>
+<p>One more long message and something has to go.</p>
+<h2>The math</h2>
+<p class="math">cells in the attention grid = <var>n</var> × <var>n</var></p>
+<dl class="symbols"><dt><var>n</var></dt><dd>the number of tokens</dd></dl>
+<p>1,000 tokens make 1 million cells. 100,000 tokens make 10 billion. (With masking, about half of them are used.)</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def fit(messages, window):
+    """Keep the newest messages that fit, as a simple chat app does."""
+    kept, used = [], 0
+    for m in reversed(messages):
+        size = len(m.split())
+        if used + size &gt; window:
+            break
+        kept.insert(0, m); used += size
+    return kept
+
+chat = ["I am allergic to nuts", "Tell me a joke", "Another one please", "Give me a cookie recipe"]
+print(fit(chat, window=12))     # the allergy is gone</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. If the text isn’t in the context, the model can’t know it."><p>A chatbot forgets something from the start of a very long chat. What is the most likely reason?</p><button>It is bored</button><button>That part no longer fits in what the model is given to read</button><button>Its weights changed</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

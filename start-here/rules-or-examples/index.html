@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rules or examples? | LLM From Zero</title>
+<meta name="description" content="What a chatbot does, and the few ideas everything else rests on. No math, no code.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-3">
+<h1>Rules or examples?</h1>
+<p class="lead">Some problems are too messy for rules. So instead of writing the rule, we show examples and let the computer find it.</p>
+<h2>The problem</h2>
+<p>Some rules are easy to write: “if the balance is below zero, show a warning.” Now try to write the rules for spotting a cat in a photo. Pointed ears? Some cats have folded ones. Four legs? Not if it is curled up. You would never finish.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>In ordinary programming, a person writes the rule. In machine learning, a person collects examples and the computer works out the rule.</dd></div>
+<div><dt>In one technical line</dt><dd>Supervised machine learning fits a function to labeled input–output pairs so that it generalizes to new inputs.</dd></div>
+<div><dt>In real life</dt><dd>Early spam filters had rules like “block mail that says FREE MONEY”. Spammers wrote FR3E M0NEY and got through. Today’s filters learn from millions of emails that people marked as spam, so they pick up new tricks from new examples.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="learnRule"><p>Click a temperature to switch it between “hot” and “not hot”. Teach the machine <em>your</em> idea of hot.</p></div>
+<h2>The idea</h2>
+<p>You never told the machine where “hot” begins. You gave examples, and it found the dividing line that fits them best. That is <button class="term" data-t="Machine learning">machine learning</button>.</p>
+<div class="scroll"><table>
+<tr><th></th><th>You give</th><th>The computer gives back</th></tr>
+<tr><td>Ordinary programming</td><td>Rules and data</td><td>Answers</td></tr>
+<tr><td>Machine learning</td><td>Data and answers</td><td>The rule</td></tr>
+</table></div>
+<p class="like">It is how children learn “dog”. Nobody hands them a definition. They see many dogs, hear the word, and work it out.</p>
+<p>Notice what happens if you mark 6° as hot and 38° as not hot. The machine does its best and still gets some wrong. <strong>A model can only be as good as its examples.</strong></p>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The examples carry the pattern, and the computer finds a rule that fits them.">
+<p>In machine learning, where does the rule come from?</p>
+<button>The computer finds it from examples</button><button>A programmer writes it</button><button>It is copied from another program</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-1.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

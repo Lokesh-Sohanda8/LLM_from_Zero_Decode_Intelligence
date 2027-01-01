@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Before Transformers | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-19">
+<h1>Before Transformers</h1>
+<p class="lead">People tried to predict the next word long before LLMs. Seeing where those tries failed shows you why the Transformer was such a big deal.</p>
+<h2>The problem</h2>
+<p>Read this: “The <strong>cat</strong> that the neighbors adopted last winter ___ asleep.” You say “was”, because a cat is one animal. To get there, you had to remember a word from six words back and ignore “neighbors”, which is closer. Older methods struggled with exactly that.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The first method counted which words follow which. It only looks at the last few words, so it forgets fast. The second method, the RNN, reads one word at a time and carries a summary along, but old details fade from the summary.</dd></div>
+<div><dt>In one technical line</dt><dd>N-gram models estimate P(next word | last <em>n</em> − 1 words) from counts; recurrent neural networks compress the whole past into one fixed-size hidden state, updated one step at a time.</dd></div>
+<div><dt>In real life</dt><dd>Old phone keyboards counted. Tap the middle suggestion over and over and you get something like “I am going to be there in the morning and I am going to be”. Each pair of words is fine. The sentence goes nowhere, because the phone has forgotten how it started.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="memory"><p>Can each method still “see” the word <strong>cat</strong> when it has to choose “was” or “were”?</p></div>
+<h2>How each one works</h2>
+<p><strong>Counting (n-grams).</strong> Read a lot of text and count. After “the cat”, which word came next, and how often? That is the toy from Lesson 1. Its weak spot: looking further back needs far more text, because long phrases almost never repeat. With 10,000 words there are 10,000 × 10,000 × 10,000 = one trillion possible three-word phrases.</p>
+<p><strong>RNNs (recurrent neural networks).</strong> Keep one <button class="term" data-t="Vector">vector</button> as a memory. For each new word, mix the word into the memory and throw the word away. There is no fixed limit, but everything has to fit into the same small list of numbers, so early words get washed out.</p>
+<p class="like">The RNN is the whispering game. By the time the message has passed through twenty people, the start is a blur. A Transformer puts everyone in one room, where anyone can ask anyone directly.</p>
+<h2>The math</h2>
+<p class="math"><b>h</b><sub><var>t</var></sub> = <var>f</var>(<span class="wt"><var>W</var></span><b>h</b><sub><var>t</var>-1</sub> + <span class="wt"><var>U</var></span><span class="in"><b>x</b></span><sub><var>t</var></sub>)</p>
+<dl class="symbols"><dt><b>h</b><sub><var>t</var></sub></dt><dd>the memory after word number <em>t</em></dd><dt><b>h</b><sub><var>t</var>-1</sub></dt><dd>the memory just before it</dd><dt><b>x</b><sub><var>t</var></sub></dt><dd>the vector for word number <em>t</em></dd><dt><var>W</var>, <var>U</var></dt><dd>learned matrices</dd><dt><var>f</var></dt><dd>an activation function from Lesson 12</dd></dl>
+<p>Read it as: new memory = a mix of the old memory and the new word.</p>
+<h2>Why Transformers won</h2>
+<ul><li><strong>Direct access.</strong> Any word can look at any earlier word, however far back.</li><li><strong>Speed.</strong> An RNN has to finish word 1 before word 2. A Transformer handles all the words of a training text at the same time, which suits modern chips.</li></ul>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def rnn_memory(words_ago, keep=0.8):
+    # If each step keeps 80% of the memory, how much of a word is left?
+    return keep ** words_ago
+
+for n in (1, 5, 10, 20):
+    print(n, "words ago:", round(rnn_memory(n), 3))   # 0.8, 0.328, 0.107, 0.012</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. If the important word is outside its window, the model can’t use it."><p>A model that counts looks at the last 2 words only. What will it get wrong?</p><button>Common short phrases</button><button>Spelling</button><button>Anything that depends on a word further back</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

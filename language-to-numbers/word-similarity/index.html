@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Similarity between words | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-23">
+<h1>Similarity between words</h1>
+<p class="lead">To see whether two words are alike, compare the direction of their vectors and not their length.</p>
+<h2>The problem</h2>
+<p>The <button class="term" data-t="Dot product">dot product</button> from Lesson 9 scores how well two vectors match. It had one catch: longer vectors get bigger scores, whatever they mean. If we only want to know “do these mean similar things?”, length gets in the way.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Look only at which way the two arrows point. Same way: very similar. At a right angle: unrelated. Opposite ways: opposed. Then turn that into a score between −1 and 1.</dd></div>
+<div><dt>In one technical line</dt><dd>Cosine similarity is the dot product of two vectors divided by the product of their lengths, which equals the cosine of the angle between them.</dd></div>
+<div><dt>In real life</dt><dd>Search a photo app for “beach” and it finds pictures nobody tagged. Your word and every photo have been turned into vectors, and the app shows the photos whose vectors point most nearly the same way as your word. Search that works by meaning is built on this one score.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="cosine"><p>Drag the arrows. Then make one longer and see which score changes.</p></div>
+<h2>With small numbers</h2>
+<p>Cat is [2, 3] and dog is [3, 2]. Their dot product is 12.</p>
+<ol><li>Length of cat: √(2² + 3²) = √13 ≈ 3.61. Length of dog: the same.</li><li>Divide: 12 ÷ (3.61 × 3.61) = 12 ÷ 13 ≈ <b class="out">0.92</b>.</li></ol>
+<p>For cat and car, [−2, 1], it is −1 ÷ (3.61 × 2.24) ≈ <b class="bad">−0.12</b>. Cat and dog nearly agree. Cat and car have almost nothing to do with each other.</p>
+<h2>The math</h2>
+<p class="math">cos(<var>θ</var>) = <span class="frac"><span><span class="in"><b>a</b></span> · <span class="wt"><b>b</b></span></span><span>|<b>a</b>| |<b>b</b>|</span></span></p>
+<dl class="symbols"><dt><b>a</b> · <b>b</b></dt><dd>the dot product</dd><dt>|<b>a</b>|</dt><dd>the length of <em>a</em>: square each number, add, take the square root</dd><dt><var>θ</var></dt><dd>“theta”, the angle between the two arrows</dd></dl>
+<h2>Directions can mean something</h2>
+<p>In many trained embeddings, the step from “man” to “woman” is similar to the step from “king” to “queen”. So king − man + woman lands near queen. It is a famous example and it doesn’t always work so neatly, but it shows that directions in this space carry meaning. They also pick up unfair patterns from the text, such as linking certain jobs with men or women.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import sqrt
+
+def cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    length = lambda v: sqrt(sum(x * x for x in v))
+    return dot / (length(a) * length(b))
+
+cat, dog, car = [2, 3], [3, 2], [-2, 1]
+print(round(cosine(cat, dog), 2))         # 0.92
+print(round(cosine(cat, car), 2))         # -0.12
+print(round(cosine([4, 6], dog), 2))      # 0.92, twice as long, same score</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. Cosine looks only at direction. Their lengths could be very different."><p>Two vectors have a cosine similarity of 0.98. What do you know?</p><button>They point in almost the same direction</button><button>They have the same length</button><button>One is 98% of the other</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

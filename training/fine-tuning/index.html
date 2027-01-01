@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fine-tuning | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-48">
+<h1>Fine-tuning</h1>
+<p class="lead">Fresh from training, a model continues text. Fine-tuning teaches it to answer.</p>
+<h2>The problem</h2>
+<p>Ask a freshly trained model “What is the capital of France?” It may reply “What is the capital of Germany? What is the capital of Spain?” It isn’t being silly. On the web, a question like that often sits in a list of questions, so more questions are the likely continuation.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>First the model reads almost everything (<strong>pretraining</strong>). Then we show it thousands of good conversations, a question and a good answer each time, and let it keep learning. It picks up the habit of answering.</dd></div>
+<div><dt>In one technical line</dt><dd>Supervised fine-tuning continues gradient descent from pretrained weights on curated prompt–response pairs, usually with a smaller learning rate and the loss computed only on the response tokens.</dd></div>
+<div><dt>In real life</dt><dd>A new hire at a bank finished school long ago. She can read, write and calculate. In her first weeks she learns <em>how this bank does things</em>: how to greet customers, which form to use. Nobody teaches her to read again.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="fineTune"><p>Ask the same question before and after. Then see how a trick called LoRA makes this cheap.</p></div>
+<h2>Two stages compared</h2>
+<div class="scroll"><table><tr><th></th><th>Pretraining</th><th>Fine-tuning</th></tr><tr><td>Text</td><td>Trillions of tokens, all kinds</td><td>Thousands to millions of chosen examples</td></tr><tr><td>Goal</td><td>Language, facts, patterns</td><td>Behavior: answer, follow instructions, use a format</td></tr><tr><td>Time</td><td>Weeks or months</td><td>Hours to days</td></tr><tr><td>Loss</td><td>Next token</td><td>Next token, only on the answer part</td></tr></table></div>
+<p>It is the same loop with different text.</p>
+<h2>When should you fine-tune?</h2>
+<p>Good reasons: a fixed style or format, a special task you repeat thousands of times, or a small model that should copy what a large one does. A poor reason is adding facts that change. For those, use RAG (Lesson 53). Try a better prompt first (Lesson 51), because it is free and takes minutes.</p>
+<h2>With small numbers</h2>
+<p><strong>LoRA</strong> freezes the big matrix and trains two thin ones beside it. Take a matrix of 4,096 × 4,096:</p>
+<ul><li>All of it: 4,096 × 4,096 = 16.8 million weights</li><li>LoRA with rank 8: 4,096 × 8 + 8 × 4,096 = <b class="out">65,536</b> weights, or about 0.4%</li></ul>
+<h2>The math</h2>
+<p class="math"><span class="wt"><var>W</var></span><sub>new</sub> = <span class="in"><var>W</var></span> + <span class="wt"><var>A</var></span><span class="wt"><var>B</var></span></p>
+<dl class="symbols"><dt><var>W</var></dt><dd>the original matrix, frozen</dd><dt><var>A</var>, <var>B</var></dt><dd>two thin matrices, for example 4,096 × 8 and 8 × 4,096. Only these are trained</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def lora(d, rank):
+    full, small = d * d, 2 * d * rank
+    return small, 100 * small / full
+
+print(lora(4096, 8))     # (65536, 0.390625): 65,536 weights, 0.39% of the full matrix</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The knowledge is mostly there already. Fine-tuning shapes how it is used."><p>What does fine-tuning mostly change?</p><button>The model’s vocabulary</button><button>How the model behaves, starting from what it already knows</button><button>The number of blocks</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

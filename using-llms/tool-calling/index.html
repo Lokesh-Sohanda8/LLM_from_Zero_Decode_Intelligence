@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tool calling | LLM From Zero</title>
+<meta name="description" content="Prompts, limits, RAG, tools and agents.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-54">
+<h1>Tool calling</h1>
+<p class="lead">A model can only write text. So we let it write a request, and an ordinary program does the work.</p>
+<h2>The problem</h2>
+<p>“What is 4,817 × 236?” “What’s the weather in Madrid right now?” “Book me a table for 7.” The first needs exact arithmetic, the second needs live data, and the third needs an action. Predicting likely text gives you none of these.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Tell the model which tools exist. When it needs one, it writes a short, structured note: use this tool, with these details. Your app does the job and gives back the result. The model turns it into an answer.</dd></div>
+<div><dt>In one technical line</dt><dd>In function calling, the model emits a structured call that matches a declared schema; the host application validates and executes it and returns the output to the context as a new message.</dd></div>
+<div><dt>In real life</dt><dd>A manager who calls the warehouse. She doesn’t walk over and count boxes. She asks, “How many of item 4417?” Someone looks and says “38”, and she tells the customer. The manager never touched a box, and the model never touches a tool.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="toolCall"><p>Change the numbers. The app’s result is calculated for real.</p></div>
+<h2>Who does what?</h2>
+<div class="scroll"><table><tr><th>Step</th><th>Who</th><th>What</th></tr><tr><td>1</td><td>You</td><td>“What is 4,817 × 236?”</td></tr><tr><td>2</td><td>Model</td><td>Writes: calculator(4817 * 236)</td></tr><tr><td>3</td><td><strong>App</strong></td><td>Runs it and gets 1,136,812</td></tr><tr><td>4</td><td>Model</td><td>“4,817 × 236 is 1,136,812.”</td></tr></table></div>
+<p>Step 3 is the one people get wrong: the <strong>app</strong> runs the tool. So the app can also refuse, ask you first, or set limits. That matters a lot when a tool can send emails or spend money.</p>
+<h2>How does a model learn this?</h2>
+<p>Through fine-tuning (Lesson 48), with many examples of when to call a tool and how to write the call. To the model, a tool call is still only text, one token after another.</p>
+<h2>Connecting many tools</h2>
+<p>Every app used to describe its tools in its own way. Shared standards such as the <strong>Model Context Protocol</strong> (MCP) now let one tool work with many different AI apps, a bit like USB for plugs.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import json
+
+tools = {"multiply": lambda a, b: a * b}
+
+model_output = '{"tool": "multiply", "a": 4817, "b": 236}'     # text written by the model
+
+call = json.loads(model_output)
+if call["tool"] in tools:                                       # the app decides
+    result = tools[call["tool"]](call["a"], call["b"])
+    print(f"{result:,}")                                        # 1,136,812</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The model only writes the request."><p>Who actually runs the tool?</p><button>The language model</button><button>The application around the model</button><button>The user’s keyboard</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-9.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

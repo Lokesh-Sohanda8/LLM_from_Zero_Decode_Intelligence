@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models and their dials | LLM From Zero</title>
+<meta name="description" content="What a chatbot does, and the few ideas everything else rests on. No math, no code.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-4">
+<h1>Models and their dials</h1>
+<p class="lead">A model is a calculation with adjustable numbers inside. Set them well and it gives good answers.</p>
+<h2>The problem</h2>
+<p>You are in a new city and want to guess taxi prices. The driver won’t explain the pricing, but you have four receipts. Can you work it out?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A model is a calculation with some numbers left open. Training finds good values for those numbers, and then you can use it on new cases.</dd></div>
+<div><dt>In one technical line</dt><dd>A model is a parameterized function f(x; θ), where the parameters θ are set by fitting the function to data.</dd></div>
+<div><dt>In real life</dt><dd>When Google Maps says “18 minutes”, a model has combined distance, time of day and current traffic. How much each of those counts is a number learned from past trips, just like your price per km.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="dials"><p>Move the two dials until every guess matches the real price.</p></div>
+<h2>The idea</h2>
+<p>You built a <button class="term" data-t="Model">model</button>. It has a fixed shape:</p>
+<p class="math"><span class="out">price</span> = <span class="wt">price per km</span> × <span class="in">distance</span> + <span class="wt">starting price</span></p>
+<p>And it has two dials. The proper word for a dial is a <strong>parameter</strong>. This model has 2 parameters. Large LLMs have billions, and the idea is the same.</p>
+<h2>What the colors mean</h2>
+<p>From here to the end of the course:</p>
+<ul>
+<li><b class="in">Blue</b> is a number that goes in.</li>
+<li><b class="wt">Amber</b> is a number the model has learned.</li>
+<li><b class="out">Green</b> is what comes out.</li>
+</ul>
+<h2>With small numbers</h2>
+<p>With the dials at <span class="wt">2</span> and <span class="wt">3</span>, a <span class="in">5</span> km trip costs <span class="wt">2</span> × <span class="in">5</span> + <span class="wt">3</span> = <b class="out">13</b>. There was no receipt for 5 km. The model can answer anyway, because it holds the pattern and not just the receipts.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Exactly. More parameters let a model hold more complicated patterns, but each one is still just a number.">
+<p>People say a model “has 7 billion parameters”. What are they counting?</p>
+<button>The sentences it has read</button><button>The adjustable numbers inside it</button><button>The questions it can answer</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-1.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to read math symbols | LLM From Zero</title>
+<meta name="description" content="Four small ideas: reading symbols, vectors, dot products and matrices.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-7">
+<h1>How to read math symbols</h1>
+<p class="lead">Math symbols are shorthand. Once you can say one out loud, it stops being scary.</p>
+<h2>Why this matters</h2>
+<p>Sooner or later, every explanation of LLMs shows a formula. Most people stop reading there. But if you can add and multiply, you can already do the math. The only new thing is the handwriting.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Each symbol is a short way of writing a word or a sentence. Learn to say it out loud, and you can read it.</dd></div>
+<div><dt>In one technical line</dt><dd>Mathematical notation is a compact formal language: subscripts index elements, superscripts denote powers, and Σ denotes a sum over an index.</dd></div>
+<div><dt>In real life</dt><dd>Your supermarket receipt is a Σ. Each line is one <var>x</var><sub><var>i</var></sub>, and the total at the bottom is Σ <var>x</var><sub><var>i</var></sub>. You have been doing this your whole life without the Greek letter.</dd></div>
+</dl>
+<h2>The symbols we will use</h2>
+<div class="scroll"><table>
+<tr><th>You see</th><th>You say</th><th>Example</th></tr>
+<tr><td><var>x</var></td><td>“x”, a name for some number</td><td>If <var>x</var> = 5, then <var>x</var> + 1 = 6</td></tr>
+<tr><td><var>x</var><sub>2</sub></td><td>“x two”, the second number in a list</td><td>In 4, 7, 9, <var>x</var><sub>2</sub> is 7</td></tr>
+<tr><td><var>x</var><sup>2</sup></td><td>“x squared”, x times itself</td><td>3<sup>2</sup> = 3 × 3 = 9</td></tr>
+<tr><td><var>wx</var></td><td>“w times x”. No sign means multiply</td><td>If <var>w</var> = 2 and <var>x</var> = 5, it is 10</td></tr>
+<tr><td><var>f</var>(<var>x</var>)</td><td>“f of x”. Put x in a machine called f</td><td>If <var>f</var> doubles, <var>f</var>(4) = 8</td></tr>
+<tr><td>Σ</td><td>“the sum of”. Add them all up</td><td>See below</td></tr>
+</table></div>
+<p>Watch the small numbers: one placed <em>low</em> (<var>x</var><sub>2</sub>) is a position in a list. One placed <em>high</em> (<var>x</var><sup>2</sup>) means multiply by itself.</p>
+<h2>The big one: Σ</h2>
+<p class="math">Σ<sub> <var>i</var>=1</sub><sup>4</sup> <var>x</var><sub><var>i</var></sub></p>
+<p>Say it as: “Start with <var>i</var> at 1. Go up to 4. Each time, add <var>x</var><sub><var>i</var></sub> to the total.” It is a loop, written in one symbol.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="sigma"><p>Walk through the sum one step at a time.</p></div>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>x = [2, 5, 1, 4]
+total = 0
+for number in x:
+    total = total + number
+print(total)      # 12
+print(sum(x))     # 12, the short way</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes: 3 + 1 + 6 = 10."><p>The list is <var>x</var> = 3, 1, 6. What is Σ <var>x</var><sub><var>i</var></sub>?</p><button>18</button><button>10</button><button>6</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-2.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

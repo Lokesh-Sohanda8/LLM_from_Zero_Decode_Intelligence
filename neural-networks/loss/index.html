@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loss: measuring mistakes | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-14">
+<h1>Loss: measuring mistakes</h1>
+<p class="lead">Before a model can improve, it needs one number that says how wrong it is. That number is the loss.</p>
+<h2>The problem</h2>
+<p>For the staircase light, someone picked the weights by hand. That is impossible for a real network. We want the computer to find them, so first we must tell it what “better” means.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Compare every guess with the truth, square the mistakes and take the average. The smaller the number, the better the model.</dd></div>
+<div><dt>In one technical line</dt><dd>The loss is a scalar function of the parameters that quantifies prediction error; for regression it is commonly the mean squared error.</dd></div>
+<div><dt>In real life</dt><dd>A pizza place promises 30 minutes. Being 2 minutes late three times is fine. Being 45 minutes late once loses a customer. Squaring works like that customer: small misses hardly count, and a big one counts a lot.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="loss"><p>The blue dots are the taxi receipts from Lesson 4. The amber line is the model. Shrink the red mistakes.</p></div>
+<h2>The idea</h2>
+<ol><li>For each example, find the mistake: guess minus real answer.</li><li>Square it, which means multiply it by itself.</li><li>Take the average.</li></ol>
+<p>Why square? For two reasons. A guess that is 2 too low and one that is 2 too high should not cancel out, and squaring makes both positive. It also makes big mistakes count much more than small ones:</p>
+<div class="scroll"><table><tr><th>Mistakes</th><th>Added up</th><th>Average of squares</th></tr>
+<tr><td>2 and 2</td><td>4</td><td>(4 + 4) ÷ 2 = <b>4</b></td></tr><tr><td>0 and 4</td><td>4</td><td>(0 + 16) ÷ 2 = <b>8</b></td></tr></table></div>
+<h2>The math</h2>
+<p class="math"><var>L</var> = <span class="frac"><span>1</span><span><var>n</var></span></span> Σ (<span class="out"><var>ŷ</var><sub><var>i</var></sub></span> − <var>y</var><sub><var>i</var></sub>)<sup>2</sup></p>
+<dl class="symbols"><dt><var>L</var></dt><dd>the loss</dd><dt><var>ŷ</var><sub><var>i</var></sub></dt><dd>“y hat”, the model’s guess for example <var>i</var></dd><dt><var>y</var><sub><var>i</var></sub></dt><dd>the real answer for example <var>i</var></dd><dt><var>n</var></dt><dd>how many examples there are</dd></dl>
+<p>This one is called <strong>mean squared error</strong>. It suits predicting an amount. LLMs choose between words, so they use a different loss, called cross-entropy. The goal is the same: lower is better. You will meet it in Part 8.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km    = [1, 2, 3, 4]
+price = [5, 7, 9, 11]
+
+def loss(w, b):
+    return sum((w*x + b - y)**2 for x, y in zip(km, price)) / len(km)
+
+print(loss(1.5, 3))   # 1.875
+print(loss(2, 3))     # 0.0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes: (1 + 9) ÷ 2 = 5."><p>A model’s two mistakes are −1 and 3. What is the mean squared error?</p><button>1</button><button>5</button><button>10</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

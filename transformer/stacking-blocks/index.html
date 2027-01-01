@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stacking blocks | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-37">
+<h1>Stacking blocks</h1>
+<p class="lead">A block’s output has the same shape as its input. So you can plug one into the next, as many times as you like.</p>
+<h2>The problem</h2>
+<p>One block lets each word gather information once. But some things take several steps. To understand “The key to the cabinets that my uncle built is lost”, you have to link words, then link the results, then link those.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Stack many copies of the same kind of block. Each has its own weights. The first ones notice simple things, and later ones build on what the earlier ones wrote down.</dd></div>
+<div><dt>In one technical line</dt><dd>A Transformer is N structurally identical blocks with separate parameters applied in sequence, so each layer operates on the contextual representations produced by the one before.</dd></div>
+<div><dt>In real life</dt><dd>Water treatment. The first tank catches leaves and stones, the next takes out sand, then fine dirt, then germs. Each tank works on what the last one passed along, and the order can’t be swapped.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="stack"><p>Compare the sizes of some real models.</p></div>
+<h2>What happens at different depths</h2>
+<p>Studies that look inside models find a rough pattern:</p>
+<ul><li><strong>Early blocks</strong> deal with spelling pieces, word types and neighboring words.</li><li><strong>Middle blocks</strong> deal with who did what, and bring in facts.</li><li><strong>Late blocks</strong> turn all that into a choice of the next word.</li></ul>
+<p>It is a tendency and not a strict rule. The work is spread out, and much of it is still not understood.</p>
+<h2>The math</h2>
+<p class="math"><b>x</b><sub>0</sub> → Block<sub>1</sub> → <b>x</b><sub>1</sub> → Block<sub>2</sub> → ... → Block<sub><var>N</var></sub> → <b>x</b><sub><var>N</var></sub></p>
+<dl class="symbols"><dt><b>x</b><sub>0</sub></dt><dd>embeddings plus positions</dd><dt><var>N</var></dt><dd>the number of blocks</dd><dt><b>x</b><sub><var>N</var></sub></dt><dd>the final vectors, rich with context</dd></dl>
+<p>A handy estimate for a classic design: the number of weights is about 12 × <var>N</var> × <var>d</var><sup>2</sup>, where <var>d</var> is the length of each vector.</p>
+<h2>A newer idea: experts</h2>
+<p>Some large models are <strong>mixtures of experts</strong>. In each block they have many feed-forward networks, and a small router picks just a few for each word. The model can store a lot while using only a part of itself at a time.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def rough_size(blocks, d):
+    return 12 * blocks * d**2
+
+print(f"GPT-2 small: {rough_size(12, 768) / 1e6:.0f} million")     # 85 million (plus embeddings)
+print(f"GPT-3:       {rough_size(96, 12288) / 1e9:.0f} billion")   # 174 billion (175 in reality)</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Same shape, different contents."><p>Do all the blocks in a stack share the same weights?</p><button>Yes, they are exact copies</button><button>Only the first two do</button><button>No. They have the same design, but each learns its own weights</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

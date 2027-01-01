@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 6 review | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-6">
+<h1>Part 6 review</h1>
+<p class="lead">You have now seen a complete GPT-style model from end to end. Very few users of these tools ever have.</p>
+<div class="check" data-a="0" data-why="Yes. Share first, then think."><p>1. What is the job of the feed-forward network?</p><button>To process each word on its own after attention</button><button>To mix words together</button><button>To choose the next word</button></div>
+<div class="check" data-a="1" data-why="Right. Add to it, don’t replace it."><p>2. Why add a layer’s output to its input?</p><button>To make the vectors longer</button><button>So the original is kept and training signals can travel through deep stacks</button><button>To hide later words</button></div>
+<div class="check" data-a="2" data-why="Yes."><p>3. What does layer normalization change?</p><button>The order of the numbers</button><button>How many numbers there are</button><button>Their scale: average 0, typical size 1</button></div>
+<div class="check" data-a="1" data-why="Yes. It writes from left to right."><p>4. Which kind of Transformer is behind most chatbots?</p><button>Encoder</button><button>Decoder</button><button>Neither</button></div>
+<div class="check" data-a="0" data-why="Right. That gives a chance for every possible next token."><p>5. Which step comes last in the pipeline?</p><button>Softmax over the vocabulary</button><button>Tokenizing</button><button>Adding positions</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2><ul class="can"><li>What happens inside one Transformer block</li><li>Why deep networks need shortcuts and normalization</li><li>What stacking blocks achieves</li><li>The difference between BERT-style and GPT-style models</li><li>The shape of the data at every step</li><li>How to count the parameters of a real model</li></ul>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

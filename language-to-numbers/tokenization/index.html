@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tokenization | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-20">
+<h1>Tokenization</h1>
+<p class="lead">Before a model reads your text, a tokenizer cuts it into pieces. Common words stay whole, and rare words get split.</p>
+<h2>The problem</h2>
+<p>What should the pieces be? Whole words sound natural, but there are millions of them, plus names, typos and new slang. A word the model has never seen would be a blank. Single letters solve that, since there are only a few dozen, but then every sentence becomes very long and “c”, “a”, “t” carry no meaning.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Use something in between: pieces of words. Frequent words get their own piece, and unusual words are built from smaller pieces, like LEGO. Nothing is ever unknown.</dd></div>
+<div><dt>In one technical line</dt><dd>Byte-pair encoding (BPE) starts from single characters and repeatedly merges the most frequent adjacent pair until the vocabulary reaches a chosen size.</dd></div>
+<div><dt>In real life</dt><dd>When you use an AI service through its API, you pay per token, not per word. Common English words are usually one token each, while a long chemical name, or text in many other languages, breaks into several. The same message can cost more in one language than in another.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="bpe"><p>This tokenizer has read 18 words. Press the button and watch it discover its own pieces.</p></div>
+<h2>How the pieces are chosen</h2>
+<ol><li>Split every word into letters.</li><li>Count every pair of neighbors.</li><li>Glue the most common pair together, everywhere.</li><li>Repeat until you have as many pieces as you want.</li></ol>
+<p>Nobody told the tokenizer that “ing” is an English ending. It showed up because it is <em>frequent</em>. GPT-2 ended with 50,257 pieces, and Llama 3 has about 128,000.</p>
+<h2>With small numbers</h2>
+<p>Our text has play × 6, playing × 4, played × 3, sing × 2 and singing × 3.</p>
+<div class="scroll"><table><tr><th>Pair</th><th>Where it appears</th><th>Count</th></tr><tr><td>p + l</td><td>in every play, playing and played: 6 + 4 + 3</td><td><b class="out">13</b></td></tr><tr><td>i + n</td><td>playing 4, sing 2, singing twice each 6</td><td>12</td></tr><tr><td>s + i</td><td>sing 2, singing 3</td><td>5</td></tr></table></div>
+<p>So “pl” is glued first. A few steps later “play” and “ing” are whole pieces.</p>
+<h2>Things this explains</h2>
+<ul><li><strong>Counting letters.</strong> Models can stumble on “how many r’s are in strawberry?” because they see a few chunks, not letters.</li><li><strong>Spaces.</strong> In many tokenizers the space belongs to the piece, so “ cat” and “cat” are two different tokens.</li><li><strong>A rule of thumb.</strong> In English, one token is about three quarters of a word. 100 tokens is roughly 75 words.</li></ul>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from collections import Counter
+
+words = {"play": 6, "playing": 4, "played": 3, "sing": 2, "singing": 3}
+split = {w: list(w) for w in words}
+
+for step in range(5):
+    pairs = Counter()
+    for w, n in words.items():
+        for a, b in zip(split[w], split[w][1:]):
+            pairs[a + " " + b] += n
+    best = max(pairs, key=pairs.get)
+    a, b = best.split()
+    for w, s in split.items():
+        i = 0
+        while i &lt; len(s) - 1:
+            if s[i] == a and s[i + 1] == b:
+                s[i:i + 2] = [a + b]
+            i += 1
+    print(best, "-&gt;", a + b, pairs[best])
+
+print(split["playing"])     # ['play', 'ing']</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. In the worst case the word is spelled out in very small pieces, so nothing is ever unknown."><p>Why do tokenizers split rare words into smaller pieces?</p><button>So that any word can be written, even one never seen before</button><button>To make the text shorter</button><button>To remove spelling mistakes</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient descent | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-15">
+<h1>Gradient descent</h1>
+<p class="lead">To lower the loss, feel which way is downhill and take a small step. Repeat until the ground is flat.</p>
+<h2>The problem</h2>
+<p>The loss tells us <em>how wrong</em> we are, not <em>which way</em> to turn each weight. Trying every setting would take longer than the age of the universe. We need a hint about direction.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Find out which direction makes the mistake smaller, take a small step that way, and repeat.</dd></div>
+<div><dt>In one technical line</dt><dd>Gradient descent iteratively updates parameters in the direction of the negative gradient of the loss, with a step size set by the learning rate.</dd></div>
+<div><dt>In real life</dt><dd>You are in a hotel shower with a tap you don’t know. Too cold? Turn it a little and wait. Too hot? Turn it back by less. Big turns make you jump between ice and fire: that is a learning rate that is too high.</dd></div>
+</dl>
+<h2>The idea</h2>
+<p class="like">You are on a hill in thick fog and want to reach the bottom. You can’t see it, but you can feel the slope under your feet. So you step downhill, feel again, and step again.</p>
+<p>The height of the hill is the <button class="term" data-t="Loss">loss</button>. Your position is the weight. The slope answers this question: <strong>if I raise this weight a tiny bit, how fast does the loss go up or down?</strong></p>
+<ul><li>Slope is positive: raising the weight makes things worse, so lower it.</li><li>Slope is negative: raising the weight helps, so raise it.</li><li>Slope is close to 0: you are at a flat spot, usually near a low point.</li></ul>
+<h2>Try it</h2>
+<div class="try" data-widget="descent"><p>This is the taxi model again, with the starting price already set to 3. Take steps to find the best price per km. Then try learning rates of 0.1 and 0.14.</p></div>
+<h2>With small numbers</h2>
+<p>The weight is 4, the slope there is 30, and the learning rate is 0.02:</p>
+<p class="math"><span class="wt">4</span> − 0.02 × 30 = 4 − 0.6 = <b class="wt">3.4</b></p>
+<p>The loss drops from 30 to 14.7. One step, half the loss.</p>
+<h2>The math</h2>
+<p class="math"><span class="wt"><var>w</var></span> ← <span class="wt"><var>w</var></span> − <var>η</var> × <span class="frac"><span>d<var>L</var></span><span>d<var>w</var></span></span></p>
+<dl class="symbols"><dt>←</dt><dd>“becomes”: replace the old value with the new one</dd><dt><var>η</var></dt><dd>“eta”, the learning rate: how big a step to take</dd><dt>d<var>L</var>/d<var>w</var></dt><dd>the slope: how <var>L</var> changes when <var>w</var> changes. Its proper name is the <strong>derivative</strong></dd></dl>
+<p>The minus sign is there because the slope points <em>uphill</em>, and we want to go down. With many weights there is one slope for each, and the full list of slopes is called the <strong>gradient</strong>.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km, price = [1, 2, 3, 4], [5, 7, 9, 11]
+w, learning_rate = 4.0, 0.02
+
+def loss(w):
+    return sum((w*x + 3 - y)**2 for x, y in zip(km, price)) / 4
+
+for step in range(20):
+    nudge = 0.0001                       # measure the slope directly
+    slope = (loss(w + nudge) - loss(w - nudge)) / (2 * nudge)
+    w = w - learning_rate * slope
+
+print(round(w, 3))    # 2.002, very close to 2</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The slope is negative, so raising the weight lowers the loss: 1 − 0.1 × (−5) = 1.5."><p>A weight is 1, its slope is −5, and the learning rate is 0.1. What is the new weight?</p><button>1.5</button><button>0.5</button><button>−4</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

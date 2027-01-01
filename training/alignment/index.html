@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alignment: RLHF and DPO | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-49">
+<h1>Alignment: RLHF and DPO</h1>
+<p class="lead">Some answers are correct and still not good. Alignment teaches the model which of two answers people prefer.</p>
+<h2>The problem</h2>
+<p>“How do I tell my boss I made a mistake?” There are many correct answers. One is cold, one is warm, one is far too long, and one suggests lying. Which is <em>best</em>? Writing perfect examples of that is hard. <em>Comparing</em> two answers is easy.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Show people two answers and ask which is better. Collect many such choices. Then adjust the model so that it gives more answers like the winners and fewer like the losers.</dd></div>
+<div><dt>In one technical line</dt><dd>RLHF fits a reward model to pairwise human preferences and optimizes the language model against it with reinforcement learning; DPO skips the reward model and optimizes directly on the preference pairs.</dd></div>
+<div><dt>In real life</dt><dd>At the optician’s: “Better with one, or with two?” You couldn’t write down your own prescription. But after twenty small comparisons, the optician has it. People can’t write down what a good answer is, but they know it when they see two.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="alignment"><p>Choose the answer you prefer, five times. A small reward model learns <em>your</em> taste.</p></div>
+<h2>Two ways to do it</h2>
+<p><strong>RLHF</strong> (reinforcement learning from human feedback):</p>
+<ol><li>People compare pairs of answers.</li><li>A second model, the <strong>reward model</strong>, learns to predict who wins.</li><li>The LLM writes, the reward model scores, and the LLM’s weights move toward higher scores.</li></ol>
+<p><strong>DPO</strong> (direct preference optimization) drops the second model. It directly makes the chosen answer more likely and the rejected one less likely. That is simpler, and it is widely used for open models.</p>
+<p>There are other sources of feedback too. An AI can do the comparing by following written principles. And for math or code, a program can check whether the answer is right. That last kind is an important part of how “reasoning” models are trained.</p>
+<h2>With small numbers</h2>
+<p>The reward model gives answer A a score of 2 and answer B a score of 0.5. The gap is 1.5.</p>
+<p class="math"><var>P</var>(<var>A</var> wins) = <span class="frac"><span>1</span><span>1 + <var>e</var><sup>−1.5</sup></span></span> ≈ <span class="out">0.82</span></p>
+<p>It expects people to choose A about 82 times out of 100. If they choose B more often, its scores get corrected.</p>
+<h2>The math</h2>
+<p class="math"><var>P</var>(<var>A</var> wins) = <span class="frac"><span>1</span><span>1 + <var>e</var><sup>−(<span class="out"><var>r</var></span><sub><var>A</var></sub> − <span class="out"><var>r</var></span><sub><var>B</var></sub>)</sup></span></span></p>
+<dl class="symbols"><dt><var>r</var><sub><var>A</var></sub>, <var>r</var><sub><var>B</var></sub></dt><dd>the reward scores of the two answers</dd></dl>
+<p>That is the sigmoid from Lesson 12.</p>
+<h2>It isn’t perfect</h2>
+<p>People like answers that sound sure and that agree with them. So a model can learn to please and not to be right. This is called <strong>sycophancy</strong>. A model can also find tricks that score well without being good, which is called <strong>reward hacking</strong>. And whose preferences should count? That is an open question, and not only a technical one.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import exp
+
+def p_wins(r_a, r_b):
+    return 1 / (1 + exp(-(r_a - r_b)))
+
+print(round(p_wins(2, 0.5), 2))     # 0.82
+print(round(p_wins(1, 1), 2))       # 0.5, no idea who wins</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. Many simple choices add up to a clear picture."><p>Why do we ask people to compare two answers?</p><button>Comparing is much easier than writing or scoring a perfect answer</button><button>Because models can only read two answers</button><button>To make training slower</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One neuron | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-11">
+<h1>One neuron</h1>
+<p class="lead">A neuron weighs up its inputs and gives one number back. It is a dot product with one extra number added.</p>
+<h2>The problem</h2>
+<p>Our taxi model used only distance. But taxis also charge for time stuck in traffic. We need a calculation that takes several inputs and gives each one its own importance.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A neuron takes several numbers, decides how much each one matters, adds them up and shifts the result a little.</dd></div>
+<div><dt>In one technical line</dt><dd>An artificial neuron computes an affine function w·x + b of its inputs, normally followed by a nonlinear activation.</dd></div>
+<div><dt>In real life</dt><dd>A bank’s first look at a loan. Income counts in your favor (a positive weight), debts count against you (a negative weight), and there is a starting score (the bias). One neuron is exactly that kind of weighted score.</dd></div>
+</dl>
+<h2>The idea</h2>
+<ul>
+<li>Each input has a <b class="wt">weight</b>: how much does this input matter?</li>
+<li>One <b class="wt">bias</b> is added at the end: what is the answer before any input counts? For the taxi, it is the starting price.</li>
+</ul>
+<h2>Try it</h2>
+<div class="try" data-widget="neuron"><p>Change a weight and watch its line get thicker or thinner. What happens at 0?</p></div>
+<h2>With small numbers</h2>
+<p>A 5 km trip that takes 10 minutes:</p>
+<p class="math"><span class="in">5</span> × <span class="wt">2</span> + <span class="in">10</span> × <span class="wt">0.5</span> + <span class="wt">3</span> = 10 + 5 + 3 = <b class="out">18</b></p>
+<h2>The math</h2>
+<p class="math"><span class="out"><var>y</var></span> = <b class="wt">w</b> · <b class="in">x</b> + <span class="wt"><var>b</var></span></p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the inputs, here [5, 10]</dd><dt><b>w</b></dt><dd>the weights, here [2, 0.5]</dd><dt>·</dt><dd>the dot product from Lesson 9</dd><dt><var>b</var></dt><dd>the bias, here 3</dd></dl>
+<p>The name comes from brain cells, which inspired the idea in the 1940s. Don’t take it too literally. This is multiplication and addition, and real brain cells are far more complicated.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def neuron(x, w, b):
+    return sum(xi * wi for xi, wi in zip(x, w)) + b
+
+print(neuron([5, 10], [2, 0.5], 3))   # 18.0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Anything times 0 is 0, so that input can’t affect the answer."><p>A neuron has learned a weight of 0 for one input. What does that mean?</p><button>The input is broken</button><button>That input matters the most</button><button>The neuron ignores that input</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

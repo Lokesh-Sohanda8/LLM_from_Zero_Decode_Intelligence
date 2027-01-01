@@ -2057,3 +2057,126 @@ select {
     transition: none !important
   }
 }
+
+/* ---------- small navbar at the top right ---------- */
+.topnav {
+  position: fixed;
+  top: .9rem;
+  right: 1.2rem;
+  z-index: 25;
+  display: flex;
+  gap: .25rem;
+  padding: .3rem;
+  font-size: .86rem;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--line);
+  border-radius: 2rem;
+  box-shadow: var(--shade)
+}
+
+.topnav .hide,
+.connect summary {
+  position: static;
+  padding: .35rem 1rem;
+  border: 0;
+  border-radius: 2rem;
+  background: none;
+  font-size: inherit;
+  line-height: 1.6;
+  color: var(--dim);
+  cursor: pointer
+}
+
+.topnav .hide:hover {
+  color: var(--text);
+  background: var(--raised)
+}
+
+.connect summary {
+  list-style: none;
+  font-weight: 600;
+  color: var(--btn-text);
+  background: var(--in)
+}
+
+.connect summary::-webkit-details-marker {
+  display: none
+}
+
+.connect summary:hover {
+  filter: brightness(1.1)
+}
+
+.connect .menu {
+  position: absolute;
+  top: calc(100% + .7rem);
+  right: 0;
+  width: 19rem;
+  max-width: calc(100vw - 1.8rem);
+  padding: 1.1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 24px 60px rgb(0 0 0 / .55)
+}
+
+.connect .menu b {
+  font: 650 1.15rem var(--head)
+}
+
+.connect .menu p {
+  margin: .25rem 0 .8rem;
+  line-height: 1.5;
+  color: var(--dim)
+}
+
+.connect .menu a {
+  display: flex;
+  align-items: center;
+  gap: .9rem;
+  padding: .55rem;
+  border-radius: 12px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  text-decoration: none
+}
+
+.connect .menu a:hover {
+  background: var(--raised)
+}
+
+.connect .menu i {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 11px;
+  color: var(--c);
+  background: color-mix(in srgb, var(--c) 15%, transparent)
+}
+
+.connect .menu svg {
+  width: 1.2rem
+}
+
+.connect .menu small {
+  display: block;
+  font-weight: 400;
+  color: var(--dim)
+}
+
+@media(max-width:900px) {
+  .topnav {
+    top: .7rem;
+    right: .9rem
+  }
+}
+
+@media print {
+  .topnav {
+    display: none
+  }
+}

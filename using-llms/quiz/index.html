@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 9 review | LLM From Zero</title>
+<meta name="description" content="Prompts, limits, RAG, tools and agents.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-9">
+<h1>Part 9 review</h1>
+<p class="lead">You now understand both the engine and the car built around it.</p>
+<div class="check" data-a="1" data-why="Yes. Always try this first."><p>1. What is the quickest way to get better answers?</p><button>Train your own model</button><button>Write a clearer prompt, with context and an example</button><button>Raise the temperature</button></div>
+<div class="check" data-a="0" data-why="Right. There is no bad intention, just prediction."><p>2. Why does a model invent sources?</p><button>It writes what sounds likely, whether or not it is true</button><button>It wants to trick you</button><button>Its memory is full</button></div>
+<div class="check" data-a="2" data-why="Yes."><p>3. What does RAG add?</p><button>More weights</button><button>More attention heads</button><button>The right documents, placed in the prompt</button></div>
+<div class="check" data-a="1" data-why="Exactly. The app has the last word."><p>4. The model writes: send_email(to=”Sam”). Has the email been sent?</p><button>Yes</button><button>Not until the app carries it out</button><button>Only if the temperature is 0</button></div>
+<div class="check" data-a="0" data-why="Yes: 0.95 to the power of 20 is about 0.36."><p>5. A task has 20 steps, and each one works 95% of the time. How often does all of it work?</p><button>About 36%</button><button>95%</button><button>100%</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2><ul class="can"><li>What belongs in a good prompt</li><li>Why models hallucinate and what helps</li><li>How RAG answers from your own documents</li><li>Who does what in a tool call</li><li>How an agent loop works, and its risks</li><li>What is around the model in a real product</li></ul>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-9.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

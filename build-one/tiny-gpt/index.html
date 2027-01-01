@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A tiny GPT, line by line | LLM From Zero</title>
+<meta name="description" content="Write a tiny GPT and understand every line.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-58">
+<h1>A tiny GPT, line by line</h1>
+<p class="lead">This is a real GPT. It has 90,700 weights, it was trained for this lesson, and it runs right here in your browser.</p>
+<h2>The problem</h2>
+<p>You know every part: embeddings, attention, blocks, softmax, the loop. But do they really add up to something that writes? The best proof is to run one that is small enough to understand completely.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>It is the same machine as ChatGPT, shrunk a very long way. It reads letter by letter, looks back at most 64 letters, and knows only one kind of simple story.</dd></div>
+<div><dt>In one technical line</dt><dd>A 3-block, 4-head, 48-dimensional pre-norm decoder-only Transformer with learned positions and a 28-character vocabulary, trained with AdamW on next-character cross-entropy.</dd></div>
+<div><dt>In real life</dt><dd>Student pilots learn in a small two-seat plane. It won’t cross an ocean. But it has wings, an engine, a rudder and flaps, and they work for the same reasons as on a big jet.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="tinyGPT"><p>Type a beginning in small letters and press Write. Everything is calculated on your own device.</p></div>
+<p>Try “the girl was tired so” and “the dog was tired so”. It should choose <strong>she</strong> for the girl and <strong>it</strong> for the dog. To do that, it has to look back at a word from several steps before, and that is attention at work. The highlighted letters show where it looked.</p>
+<h2>The code, line by line</h2>
+<div class="try" data-widget="codeWalk"><p>Click any piece to see what it does and which lesson it comes from.</p></div>
+<h2>Counting its weights</h2>
+<div class="scroll"><table><tr><th>Part</th><th>How to count</th><th>Weights</th></tr><tr><td>Letters</td><td>28 × 48</td><td>1,344</td></tr><tr><td>Positions</td><td>64 × 48</td><td>3,072</td></tr><tr><td>3 blocks</td><td>3 × 28,272</td><td>84,816</td></tr><tr><td>Last normalization</td><td>2 × 48</td><td>96</td></tr><tr><td>Scores</td><td>48 × 28 + 28</td><td>1,372</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong><b class="wt">90,700</b></strong></td></tr></table></div>
+<p>GPT-3 has about two million times as many. The code would be nearly the same length.</p>
+<h2>How well did it learn?</h2>
+<p>Before training, its loss was 3.48, close to pure guessing between 28 characters (ln 28 = 3.33). After 3,000 batches it was <b class="out">0.25</b>. That took a few minutes on an ordinary computer.</p>
+<p>And what can’t it do? Almost everything. It has read nothing but short sentences about cats, dogs, kings and girls. Ask it about France and it will tell you about a cat. The difference between this and a large model is not the idea. It is the scale of Lesson 47.</p>
+<details class="code"><summary>The complete program, ready to run (needs PyTorch)</summary><pre><code>import torch, torch.nn as nn, torch.nn.functional as F
+
+text = "the cat sat on the mat. the dog slept on the sofa. the girl fed the cat. " * 200
+chars = sorted(set(text))
+to_id = {c: i for i, c in enumerate(chars)}
+data = torch.tensor([to_id[c] for c in text])
+
+vocab_size, d, n_heads, n_layers, context = len(chars), 48, 4, 3, 64
+
+class Block(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.norm1, self.norm2 = nn.LayerNorm(d), nn.LayerNorm(d)
+        self.qkv, self.mix = nn.Linear(d, 3 * d), nn.Linear(d, d)
+        self.up, self.down = nn.Linear(d, 4 * d), nn.Linear(4 * d, d)
+
+    def attention(self, x):
+        B, n, _ = x.shape
+        q, k, v = (t.view(B, n, n_heads, -1).transpose(1, 2) for t in self.qkv(x).chunk(3, dim=-1))
+        scores = q @ k.transpose(-2, -1) / (d // n_heads) ** 0.5
+        future = torch.triu(torch.ones(n, n, dtype=torch.bool), diagonal=1)
+        weights = F.softmax(scores.masked_fill(future, float("-inf")), dim=-1)
+        return self.mix((weights @ v).transpose(1, 2).reshape(B, n, d))
+
+    def forward(self, x):
+        x = x + self.attention(self.norm1(x))
+        return x + self.down(F.relu(self.up(self.norm2(x))))
+
+class TinyGPT(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.token_emb = nn.Embedding(vocab_size, d)
+        self.pos_emb = nn.Embedding(context, d)
+        self.blocks = nn.Sequential(*[Block() for _ in range(n_layers)])
+        self.norm, self.to_logits = nn.LayerNorm(d), nn.Linear(d, vocab_size)
+
+    def forward(self, ids):
+        x = self.token_emb(ids) + self.pos_emb(torch.arange(ids.shape[1]))
+        return self.to_logits(self.norm(self.blocks(x)))
+
+torch.manual_seed(0)
+model = TinyGPT()
+optimizer = torch.optim.AdamW(model.parameters(), lr=3e-3)
+
+for step in range(300):                                          # the training loop
+    start = torch.randint(len(data) - context - 1, (32,))
+    x = torch.stack([data[i:i + context] for i in start])
+    y = torch.stack([data[i + 1:i + context + 1] for i in start])
+    loss = F.cross_entropy(model(x).flatten(0, 1), y.flatten())
+    optimizer.zero_grad(); loss.backward(); optimizer.step()
+    if step % 100 == 0: print(step, round(loss.item(), 2))
+
+ids = [to_id[c] for c in "the "]                                 # the writing loop
+for _ in range(80):
+    logits = model(torch.tensor([ids[-context:]]))[0, -1]
+    ids.append(torch.multinomial(F.softmax(logits, dim=-1), 1).item())
+print("".join(chars[i] for i in ids))</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The design is the same family. The scale, and the fine-tuning afterward, make the difference."><p>What is the main difference between this tiny GPT and a large LLM?</p><button>The size of the model and the amount of text and computing power</button><button>Large models don’t use attention</button><button>Large models don’t predict the next token</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/tiny-gpt.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-10.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

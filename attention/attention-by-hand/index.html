@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Attention by hand | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-30">
+<h1>Attention by hand</h1>
+<p class="lead">Let’s do the whole thing with three words and numbers small enough for paper.</p>
+<h2>The problem</h2>
+<p>Reading a formula is one thing. Trust comes from watching the numbers go through it. Do this once and attention will never look like magic again.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>We take three words, give each a query, a key and a value, and follow the four steps from Lesson 29 for one word at a time.</dd></div>
+<div><dt>In one technical line</dt><dd>This is single-head scaled dot-product attention with d = 2 on a three-token sequence, without a causal mask.</dd></div>
+<div><dt>In real life</dt><dd>A shop owner who checks one receipt line by line can trust the till for the rest of the year. This lesson is that one receipt. A real LLM does the same sums, with thousands of numbers in each list and billions of times over.</dd></div>
+</dl>
+<h2>Our three words</h2>
+<p>The words are <strong>cat</strong>, <strong>sat</strong> and <strong>mat</strong>. We chose small numbers so the sums stay easy. In a real model the matrices from Lesson 28 would produce them.</p>
+<div class="scroll"><table><tr><th>Word</th><th>Query (I look for)</th><th>Key (I offer)</th><th>Value (I say)</th></tr><tr><td>cat</td><td>[0, 2]</td><td>[2, 0]</td><td>[1, 0]</td></tr><tr><td>sat</td><td>[2, 0]</td><td>[0, 1]</td><td>[0, 2]</td></tr><tr><td>mat</td><td>[2, 2]</td><td>[2, 1]</td><td>[1, 2]</td></tr></table></div>
+<h2>Try it</h2>
+<div class="try" data-widget="byHand"><p>Choose a word, then walk through the four steps.</p></div>
+<h2>The same thing on paper, for “mat”</h2>
+<p><strong>Match.</strong> Its query [2, 2] meets each key:</p>
+<ul><li>with cat: 2 × 2 + 2 × 0 = <b class="out">4</b></li><li>with sat: 2 × 0 + 2 × 1 = <b class="out">2</b></li><li>with mat: 2 × 2 + 2 × 1 = <b class="out">6</b></li></ul>
+<p>Next, <strong>shrink</strong>. The keys have 2 numbers, so divide by √2 ≈ 1.41. That gives 2.83, 1.41 and 4.24.</p>
+<p>Then <strong>softmax</strong>. <var>e</var> to those powers is 16.9, 4.1 and 69.6, with a total of 90.7. Divide, and the weights are <b class="wt">19%</b>, <b class="wt">5%</b> and <b class="wt">77%</b>. (They add up to 101 here only because of rounding.)</p>
+<p>Finally, <strong>blend</strong> the values:</p>
+<p class="math"><span class="wt">0.19</span> × [1, 0] + <span class="wt">0.05</span> × [0, 2] + <span class="wt">0.77</span> × [1, 2] ≈ <span class="out">[0.95, 1.63]</span></p>
+<p>That is the new vector for “mat”. It began as itself and now carries a bit of “cat” and a touch of “sat”.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+Q = np.array([[0, 2], [2, 0], [2, 2]])
+K = np.array([[2, 0], [0, 1], [2, 1]])
+V = np.array([[1, 0], [0, 2], [1, 2]])
+
+scores = Q @ K.T / np.sqrt(2)
+w = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)
+
+print(np.round(w, 2))        # last row: [0.19 0.05 0.77]
+print(np.round(w @ V, 2))    # last row: [0.95 1.63]</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes: 2 × 0 + 0 × 1 = 0. “Sat” isn’t looking for what “sat” offers, so it attends more to the others."><p>The query of “sat” is [2, 0] and the key of “sat” is [0, 1]. What is their match score?</p><button>0</button><button>2</button><button>3</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

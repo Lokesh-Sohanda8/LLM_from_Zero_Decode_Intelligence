@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why language is hard for computers | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-18">
+<h1>Why language is hard for computers</h1>
+<p class="lead">We speak in hints and shortcuts. Computers need things spelled out. That gap is what this whole part is about.</p>
+<h2>The problem</h2>
+<p>You already know from Lesson 2 that a computer stores “cat” as 99, 97, 116. Those numbers spell the word, and that is all they do. To answer a question, a machine has to deal with what words <em>mean</em>, and meaning refuses to sit still.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The same word can mean different things, and different words can mean the same thing. We sort it out from the words around it, without noticing. A computer notices nothing unless we give it a way to.</dd></div>
+<div><dt>In one technical line</dt><dd>Natural language is ambiguous and context-dependent, so there is no fixed one-to-one mapping from a string of characters to a meaning.</dd></div>
+<div><dt>In real life</dt><dd>You text a friend “that movie was sick”. Your friend reads praise. An old spam-style word filter reads illness. The letters are identical; only the context, a chat about a film, tells you which one it is.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="ambiguous"><p>Pick the meaning of “bank” in each sentence. Then see how a program with one fixed dictionary meaning would do.</p></div>
+<h2>What makes it hard</h2>
+<div class="scroll"><table><tr><th>The trouble</th><th>Example</th><th>What you need to know</th></tr><tr><td>One word, many meanings</td><td>“a <strong>light</strong> bag” and “turn on the <strong>light</strong>”</td><td>The words nearby</td></tr><tr><td>Many words, one meaning</td><td>“purchase”, “buy”, “pick up”</td><td>That they are alike</td></tr><tr><td>Pointing words</td><td>“Priya called Sara because <strong>she</strong> was late”</td><td>Who “she” is</td></tr><tr><td>Order</td><td>“dog bites man” and “man bites dog”</td><td>Which word came first</td></tr><tr><td>New words</td><td>“rizz”, “ghosting”</td><td>That language keeps changing</td></tr></table></div>
+<p>The field that works on all of this is called <button class="term" data-t="Natural language processing (NLP)">natural language processing</button>. It is older than deep learning. In the 1950s and 60s people wrote grammar rules by hand. The rules worked in the lab and broke on real sentences.</p>
+<h2>The plan for this part</h2>
+<p>Each problem above gets its own tool:</p>
+<ul><li><strong>Tokens</strong> split any text, even new words, into known pieces (Lessons 20 and 21).</li><li><strong>Embeddings</strong> put words with similar meanings close together (Lessons 22 and 23).</li><li><strong>Positions</strong> keep track of the order (Lesson 24).</li><li><strong>Attention</strong> uses the nearby words to settle the meaning. It is so important that it gets all of Part 5.</li></ul>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The other words in the sentence decide it. A list of meanings can’t."><p>Why can’t a simple dictionary tell a computer what “bank” means in a sentence?</p><button>Dictionaries are too large to store</button><button>The word has several meanings, and only the context shows which one fits</button><button>Computers can’t look things up</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layers and deep learning | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-13">
+<h1>Layers and deep learning</h1>
+<p class="lead">Put neurons side by side and you have a layer. Feed one layer into the next and you have a neural network.</p>
+<h2>The problem</h2>
+<p>Many staircases have two switches for one light, one at each end. The light is on when <em>exactly one</em> switch is up. It sounds simple, but a single neuron cannot do it, whatever its weights. (Try: each switch must push the answer up on its own, yet both together must bring it back down.)</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Neurons side by side make a layer. The next layer works on what the first one found, so simple clues become bigger ones.</dd></div>
+<div><dt>In one technical line</dt><dd>A feed-forward network composes parameterized nonlinear layers; its depth lets it build hierarchical features, and at least one hidden layer is needed for functions such as XOR.</dd></div>
+<div><dt>In real life</dt><dd>When your phone recognizes a face, early layers react to edges, later ones to eyes and noses, and the last ones to a whole face. Nobody told them to. It is what turned out to work.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="stairs"><p>This network can. Flip the switches and follow the numbers from left to right.</p></div>
+<h2>The idea</h2>
+<p>The middle neurons each notice something different. Neuron 1 notices “at least one switch is up”. Neuron 2 notices “both are up”. The last neuron combines the two clues: <em>at least one, but not both</em>.</p>
+<p>That is what layers are for. <strong>Early layers spot simple things. Later layers combine them into bigger ones.</strong> A layer between the input and the output is called a <strong>hidden layer</strong>. Use many of them and you are doing <button class="term" data-t="Deep learning">deep learning</button>.</p>
+<h2>Counting the parameters</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Weights</th><th>Biases</th><th>Total</th></tr>
+<tr><td>Hidden layer (2 neurons, 2 inputs each)</td><td>4</td><td>2</td><td>6</td></tr>
+<tr><td>Output (1 neuron, 2 inputs)</td><td>2</td><td>1</td><td>3</td></tr>
+<tr><td><b>Whole network</b></td><td>6</td><td>3</td><td class="wt"><b>9</b></td></tr></table></div>
+<p>When someone says a model has 7 billion parameters, they have done this same count.</p>
+<h2>The math</h2>
+<p class="math"><b>h</b> = ReLU(<span class="wt"><var>W</var><sub>1</sub></span> <b class="in">x</b> + <b class="wt">b</b><sub class="wt">1</sub>)<br><b class="out">y</b> = <span class="wt"><var>W</var><sub>2</sub></span> <b>h</b> + <b class="wt">b</b><sub class="wt">2</sub></p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the inputs (the two switches)</dd><dt><var>W</var><sub>1</sub>, <var>W</var><sub>2</sub></dt><dd>the weight matrix of each layer, one row per neuron</dd><dt><b>h</b></dt><dd>what the hidden layer gives</dd><dt><b>y</b></dt><dd>the final output (the light)</dd></dl>
+<p>Going from input to output like this is called a <strong>forward pass</strong>.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+W1 = np.array([[1, 1], [1, 1]]);  b1 = np.array([0, -1])
+W2 = np.array([1, -2]);           b2 = 0
+
+for x in ([0,0], [0,1], [1,0], [1,1]):
+    h = np.maximum(0, W1 @ np.array(x) + b1)
+    y = W2 @ h + b2
+    print(x, "light:", y)     # 0, 1, 1, 0</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Each layer works on the results of the one before it."><p>What does the second layer of a network receive as input?</p><button>The original input again</button><button>The results of the first layer</button><button>The correct answer</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The complete application | LLM From Zero</title>
+<meta name="description" content="Prompts, limits, RAG, tools and agents.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-56">
+<h1>The complete application</h1>
+<p class="lead">The chat box you use every day is a model with a lot of ordinary software around it.</p>
+<h2>The problem</h2>
+<p>A bare LLM can’t remember you, look anything up, press a button or tell a harmless request from a dangerous one. The products built on it can. So where does all of that live?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>In the software around the model. It collects what the model needs, asks the model, carries out what it requests, checks the result and shows it to you.</dd></div>
+<div><dt>In one technical line</dt><dd>A production LLM application is an orchestration layer that assembles context (instructions, memory, retrieved documents), calls the model, dispatches tools, applies guardrails and logs the outcome.</dd></div>
+<div><dt>In real life</dt><dd>A restaurant. The cook (model) is the star, but a cook alone isn’t a restaurant. Someone takes the order (the app), the pantry has fresh food (RAG), there are ovens and mixers (tools), someone knows what regular guests like (memory), and someone checks each plate before it goes out (safety checks).</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="fullApp"><p>Choose a request and see which parts wake up.</p></div>
+<h2>The parts</h2>
+<div class="scroll"><table><tr><th>Part</th><th>What it does</th><th>Lesson</th></tr><tr><td>Instructions</td><td>The hidden text that sets the role and the rules</td><td>51</td></tr><tr><td>Memory</td><td>Notes from earlier chats, added to the prompt</td><td>43</td></tr><tr><td>RAG</td><td>Finds the right documents</td><td>53</td></tr><tr><td>The LLM</td><td>Reads everything and writes the next step</td><td>39 to 44</td></tr><tr><td>Tools</td><td>Calculate, search, send, book</td><td>54</td></tr><tr><td>Checks</td><td>Stop harmful requests and catch bad output</td><td>49</td></tr><tr><td>Records</td><td>Show what happened, so people can improve it</td><td>50</td></tr></table></div>
+<p>“Memory” is simpler than it sounds. The app saves a few notes and pastes them into the next prompt. The weights never change.</p>
+<h2>Following one message</h2>
+<p>You ask: “Is my order late?”</p>
+<ol><li>The app adds its instructions and your notes from memory.</li><li>The model asks for a tool: <em>look up the latest order</em>.</li><li>The app runs it: “due yesterday, still on the truck”.</li><li>RAG finds the rule for late deliveries.</li><li>The model writes a friendly answer with both facts.</li><li>A check makes sure no private data is in it. Then you see it.</li></ol>
+<p>That took two or three calls to the model, for one short answer.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def app(question, memory, search, tools, llm):
+    context = memory + search(question)               # notes and documents
+    reply = llm(question, context)
+    while reply.startswith("CALL "):                  # the model asks for a tool
+        name = reply.split()[1]
+        context = context + [f"{name}: {tools[name]()}"]
+        reply = llm(question, context)
+    return reply
+
+def fake_llm(question, context):                      # stands in for a real model
+    if not any("order_status" in c for c in context):
+        return "CALL order_status"
+    return "Sorry, it is one day late, so you get a 5 euro voucher."
+
+print(app("Is my order late?", ["name: Maya"],
+          lambda q: ["rule: late orders get a 5 euro voucher"],
+          {"order_status": lambda: "one day late"}, fake_llm))</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. To the model, memory is just more text."><p>A chatbot greets you by name in a new chat. How does it know?</p><button>It learned your name into its weights</button><button>It guessed</button><button>The app saved it earlier and added it to the prompt</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-9.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

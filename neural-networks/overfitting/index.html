@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The training loop and overfitting | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-17">
+<h1>The training loop and overfitting</h1>
+<p class="lead">You now have every piece of training. The last danger is a model that memorizes and doesn’t learn.</p>
+<h2>The whole loop</h2>
+<ol>
+<li><b>Forward pass.</b> Make guesses for a few examples. <span class="dim">Lesson 13</span></li>
+<li><b>Loss.</b> Measure how wrong they are. <span class="dim">Lesson 14</span></li>
+<li><b>Backward pass.</b> Find the slope for every weight. <span class="dim">Lesson 16</span></li>
+<li><b>Update.</b> Move each weight a small step downhill. <span class="dim">Lesson 15</span></li>
+<li>Go back to step 1.</li></ol>
+<p>That’s it. LLMs are trained with this same loop, on vastly more data. Two words you will hear: a <button class="term" data-t="Batch">batch</button> is the handful of examples used for one update, and an <button class="term" data-t="Epoch">epoch</button> is one full pass through all the examples.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Guess, measure, trace back, adjust, and repeat many times. Then test on examples the model has never seen, to be sure it learned and didn’t just memorize.</dd></div>
+<div><dt>In one technical line</dt><dd>Training runs mini-batch gradient descent over many epochs while a held-out validation set is monitored for overfitting.</dd></div>
+<div><dt>In real life</dt><dd>Someone practicing for the driving test on one route knows every sign on it. On the day, the examiner turns left and they are lost. Practicing on many different routes is what makes a driver.</dd></div>
+</dl>
+<h2>The problem</h2>
+<p>Suppose a student memorizes every answer from past exams. They score 100% on those papers and fail the real one. Models can do this too. It is called <strong>overfitting</strong>.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="overfit"><p>The model trains only on the blue dots. The green rings are new examples it never sees. Give it more weights and watch both numbers.</p></div>
+<h2>The idea</h2>
+<div class="scroll"><table><tr><th></th><th>Loss on training examples</th><th>Loss on new examples</th></tr>
+<tr><td>Too simple (underfitting)</td><td class="bad">High</td><td class="bad">High</td></tr>
+<tr><td>About right</td><td class="out">Low</td><td class="out">Low</td></tr>
+<tr><td>Memorized (overfitting)</td><td class="out">Very low</td><td class="bad">High again</td></tr></table></div>
+<p>So we always hold some examples back and test on those. If the loss on new examples starts to rise while the training loss keeps falling, the model has begun to memorize.</p>
+<p>The best cure is usually more examples, because a pattern is easier to learn than millions of separate answers. That is one reason LLMs are trained on so much text.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>km, price = [1, 2, 3, 4], [5, 7, 9, 11]
+w, b = 0.0, 0.0
+
+for epoch in range(2000):
+    guesses = [w*x + b for x in km]                       # 1. forward
+    errors  = [g - y for g, y in zip(guesses, price)]     # 2. mistakes
+    dw = sum(2*e*x for e, x in zip(errors, km)) / 4       # 3. slopes
+    db = sum(2*e for e in errors) / 4
+    w -= 0.05 * dw                                        # 4. update
+    b -= 0.05 * db
+
+print(round(w, 2), round(b, 2))    # 2.0 3.0
+print(round(w*10 + b, 2))          # 23.0, a trip it never saw</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Great on what it has seen, poor on what it hasn’t: that is memorizing."><p>Training loss is 0.01. Loss on new examples is 9. What happened?</p><button>The model is too simple</button><button>The model overfitted</button><button>Training went perfectly</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

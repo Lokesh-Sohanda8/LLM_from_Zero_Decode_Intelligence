@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dot product: how well two lists match | LLM From Zero</title>
+<meta name="description" content="Four small ideas: reading symbols, vectors, dot products and matrices.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-9">
+<h1>Dot product: how well two lists match</h1>
+<p class="lead">Multiply two lists item by item, then add up. That one number tells you how well they match.</p>
+<h2>The problem</h2>
+<p>On a map, you can <em>see</em> that the cat is near the dog. A computer can’t look. It needs a calculation that turns two vectors into one score.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Multiply the two lists number by number and add it all up. If they agree in the same places, the total is large.</dd></div>
+<div><dt>In one technical line</dt><dd>The dot product a·b = Σ aᵢbᵢ equals the product of their lengths times cos θ, so it measures how far two vectors point the same way, scaled by their lengths.</dd></div>
+<div><dt>In real life</dt><dd>Netflix-style recommendations can work like this. You are [comedy 5, horror −4]. A film is [comedy 4, horror 0]. The score is 5 × 4 + (−4) × 0 = 20, so it is shown to you. A horror film [0, 5] scores −20 and isn’t.</dd></div>
+</dl>
+<h2>With small numbers</h2>
+<p>Cat is [2, 3] and dog is [3, 2]. Multiply the first numbers, multiply the second numbers, then add:</p>
+<p class="math"><span class="in">2</span> × <span class="wt">3</span> + <span class="in">3</span> × <span class="wt">2</span> = 6 + 6 = <b class="out">12</b></p>
+<p>Now cat with car, [−2, 1]:</p>
+<p class="math"><span class="in">2</span> × <span class="wt">(−2)</span> + <span class="in">3</span> × <span class="wt">1</span> = −4 + 3 = <b class="out">−1</b></p>
+<p>Cat and dog score 12. Cat and car score −1. The number agrees with the map.</p>
+<h2>Try it</h2>
+<div class="try" data-widget="dot"><p>Drag either arrow. Can you make the answer exactly 0?</p></div>
+<h2>Why it works</h2>
+<p>When both lists have a big positive number in the same place, that place adds a lot. When one is positive and the other negative, that place takes away. So agreement pushes the score up, and disagreement pushes it down.</p>
+<p class="like">Two friends rate the same films from −5 to 5. If they love and hate the same ones, the total is large. If one loves what the other hates, it goes below zero.</p>
+<p><strong>One catch:</strong> longer arrows also give bigger scores, even in the same direction. Later, in the attention formula, you will see a step that keeps scores from growing too big.</p>
+<h2>The math</h2>
+<p class="math"><b>a</b> · <b>b</b> = Σ <var>a</var><sub><var>i</var></sub> <var>b</var><sub><var>i</var></sub></p>
+<dl class="symbols"><dt><b>a</b> · <b>b</b></dt><dd>“a dot b”, the dot product</dd><dt><var>a</var><sub><var>i</var></sub> <var>b</var><sub><var>i</var></sub></dt><dd>multiply the numbers in the same position</dd><dt>Σ</dt><dd>then add them all up</dd></dl>
+<p class="remember">Remember this one. Neurons use it in Part 3, and attention, the heart of an LLM, uses it in Part 5.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+cat, dog, car = [2, 3], [3, 2], [-2, 1]
+print(dot(cat, dog))   # 12
+print(dot(cat, car))   # -1</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes: 1 × 4 + 2 × 5 = 4 + 10 = 14."><p>What is [1, 2] · [4, 5]?</p><button>14</button><button>[4, 10]</button><button>12</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-2.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

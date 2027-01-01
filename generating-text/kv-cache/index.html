@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KV cache | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-44">
+<h1>KV cache</h1>
+<p class="lead">Don’t do the same sums twice. That one idea makes chatbots fast enough to use.</p>
+<h2>The problem</h2>
+<p>Look at the loop in Lesson 41. To write word 500, the model reads words 1 to 499. To write word 501, it reads 1 to 500, and 499 of those are the same as before. Done the simple way, almost all the work is repeated.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The first time the model works through a word, save its Key and Value. For each new word, calculate only the new parts and look up the rest.</dd></div>
+<div><dt>In one technical line</dt><dd>The KV cache stores each layer’s past keys and values, so each decoding step computes attention only for the newest token, which cuts repeated computation from quadratic to linear in sequence length.</dd></div>
+<div><dt>In real life</dt><dd>A cashier with a long shopping list. After each new item, they don’t add up the entire basket from the start. They keep the running total and add one price.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="kvCache"><p>Make the answer longer and compare the work.</p></div>
+<h2>Why it is allowed</h2>
+<p>Because of the causal mask from Lesson 31. Earlier words can’t see later ones, so adding a new word at the end changes <em>nothing</em> for the words before it. Their keys and values stay exactly the same. If words could look ahead, the trick wouldn’t work.</p>
+<h2>With small numbers</h2>
+<p>The question has 100 tokens and the answer has 200.</p>
+<div class="scroll"><table><tr><th></th><th>Tokens processed</th></tr><tr><td>Without a cache: 100 + 101 + 102 + ... + 299</td><td><b class="bad">39,900</b></td></tr><tr><td>With a cache: 100 once, then 1 at a time</td><td><b class="out">299</b></td></tr></table></div>
+<p>That is about 133 times less work.</p>
+<h2>What you may have noticed</h2>
+<ul><li><strong>The first word takes longest.</strong> The model has to read your whole question first. Then the words flow quickly.</li><li><strong>It costs memory.</strong> For each token, a model saves two vectors per block. For the smallest GPT-2 that is 2 × 12 × 768 numbers, or about 37 KB per token at 2 bytes each. For large models with long chats, the cache can take up many gigabytes.</li><li><strong>Repeated prompts can be cheaper.</strong> Some AI services charge less when many requests start with the same long text, because they can reuse the saved part.</li></ul>
+<h2>The math</h2>
+<p class="math">without: Σ<sub><var>t</var>=0</sub><sup><var>n</var>−1</sup> (<var>p</var> + <var>t</var>)    with: <var>p</var> + <var>n</var> − 1</p>
+<dl class="symbols"><dt><var>p</var></dt><dd>tokens in the question</dd><dt><var>n</var></dt><dd>tokens in the answer</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>def without_cache(prompt, answer):
+    return sum(prompt + t for t in range(answer))
+
+def with_cache(prompt, answer):
+    return prompt + answer - 1
+
+print(without_cache(100, 200))    # 39900
+print(with_cache(100, 200))       # 299</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. They never change once calculated, so there is no need to do it again."><p>What does the KV cache save?</p><button>The final answers to common questions</button><button>The model’s weights</button><button>Keys and Values of words that were already processed</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

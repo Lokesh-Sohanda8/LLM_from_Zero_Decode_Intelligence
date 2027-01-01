@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability and softmax | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-25">
+<h1>Probability and softmax</h1>
+<p class="lead">A model gives every word a score. Softmax turns those scores into percentages that add up to 100.</p>
+<h2>The problem</h2>
+<p>Suppose a model scores three possible next words: mat 2, sofa 1, moon 0. How likely is each one? The scores aren’t percentages. They can be negative, and they don’t add up to anything special. We need a fair way to share out 100%.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>First make every score positive, in a way that lets higher scores pull ahead. Then divide each one by the total. Now each word has its share.</dd></div>
+<div><dt>In one technical line</dt><dd>Softmax exponentiates a vector of real numbers and normalizes it, giving a probability distribution whose entries are positive and sum to 1.</dd></div>
+<div><dt>In real life</dt><dd>Your email app isn’t simply told “spam” or “not spam”. A model may score a message 3.2 for spam and 0.7 for normal, and softmax turns that into 92% and 8%. The app can then decide that anything above 90% goes to the spam folder.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="softmax"><p>Move the scores. Watch the shares, which always add up to 100%.</p></div>
+<h2>First, what is a probability?</h2>
+<p>A probability is a number from 0 to 1. Zero means never, 1 means always, and 0.25 is one time in four, or 25%. If you list <em>everything</em> that could happen, the probabilities add up to 1.</p>
+<h2>With small numbers</h2>
+<p>Softmax uses a special number, <var>e</var> ≈ 2.718. “<var>e</var> to the power of 2” means 2.718 × 2.718.</p>
+<div class="scroll"><table><tr><th>Word</th><th>Score</th><th><var>e</var> to that power</th><th>Divide by the total, 11.11</th></tr><tr><td>mat</td><td><b class="in">2</b></td><td>7.39</td><td><b class="out">67%</b></td></tr><tr><td>sofa</td><td><b class="in">1</b></td><td>2.72</td><td><b class="out">24%</b></td></tr><tr><td>moon</td><td><b class="in">0</b></td><td>1</td><td><b class="out">9%</b></td></tr></table></div>
+<p>Why not simply divide the scores by their total? Because −3 or a total of 0 would break it. Powers of <var>e</var> are always positive, and each extra point multiplies a word’s share by the same factor.</p>
+<h2>The math</h2>
+<p class="math">softmax(<span class="in"><var>z</var></span>)<sub><var>i</var></sub> = <span class="frac"><span><var>e</var><sup><span class="in"><var>z</var></span><sub><var>i</var></sub></sup></span><span>Σ <var>e</var><sup><span class="in"><var>z</var></span><sub><var>j</var></sub></sup></span></span></p>
+<dl class="symbols"><dt><var>z</var><sub><var>i</var></sub></dt><dd>the score of item <em>i</em>. Before softmax, scores like these are called <strong>logits</strong></dd><dt><var>e</var><sup><var>z</var><sub><var>i</var></sub></sup></dt><dd>2.718 to the power of that score</dd><dt>Σ <var>e</var><sup><var>z</var><sub><var>j</var></sub></sup></dt><dd>the same thing for every item, added up</dd></dl>
+<p class="like">It is like sharing a prize. Everyone gets something, but the best score takes much more than its fair portion.</p>
+<p>You will meet softmax twice: inside attention, to decide which words to look at, and at the very end, to choose the next word.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import exp
+
+def softmax(scores):
+    powers = [exp(s) for s in scores]
+    return [p / sum(powers) for p in powers]
+
+print([round(p, 2) for p in softmax([2, 1, 0])])      # [0.67, 0.24, 0.09]
+print([round(p, 2) for p in softmax([102, 101, 100])])  # the same: only the gaps matter</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. They must add up to 1, so 1 − 0.95 = 0.05."><p>Softmax gives four numbers: 0.5, 0.3, 0.15 and one more. What is it?</p><button>0.5</button><button>It could be anything</button><button>0.05</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

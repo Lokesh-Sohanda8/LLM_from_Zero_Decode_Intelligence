@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One complete block | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-36">
+<h1>One complete block</h1>
+<p class="lead">You now have every part. Put them together and you get the unit that LLMs repeat over and over.</p>
+<h2>The problem</h2>
+<p>We have attention, a feed-forward network, residual connections and normalization. In which order do they go? The order matters more than you would think: one arrangement trains smoothly at great depth, and another needs a lot of care.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A block does two things. First the words share information, then each word thinks. Before each of those, tidy the numbers. After each, add the result to what was already there.</dd></div>
+<div><dt>In one technical line</dt><dd>A pre-norm Transformer block computes x ← x + Attention(LayerNorm(x)), then x ← x + FFN(LayerNorm(x)).</dd></div>
+<div><dt>In real life</dt><dd>A restaurant kitchen during service. The team calls out the orders (attention), then each cook works at their own station (feed-forward). They wipe the counter before each round (normalization), and they add to the plate without starting it again (residual).</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="block"><p>Click a step to see what it does. Switch between the modern order and the 2017 one.</p></div>
+<h2>The order that won</h2>
+<p>The 2017 paper normalized <strong>after</strong> each step (“Add & Norm”). Most modern LLMs normalize <strong>before</strong> each step. The reason is the road from Lesson 34: with normalization out of the way, the shortcut runs clean from the bottom of the model to the top, and deep stacks train far more easily.</p>
+<h2>The math</h2>
+<p class="math"><b>x</b> ← <b>x</b> + Attention(Norm(<b>x</b>))</p>
+<dl class="symbols"><dt><b>x</b></dt><dd>the vectors of all the words</dd><dt>←</dt><dd>“becomes”</dd></dl>
+<p class="math"><b>x</b> ← <b>x</b> + FFN(Norm(<b>x</b>))</p>
+<p>Two lines. That is a Transformer block.</p>
+<h2>Counting its weights</h2>
+<p>For the smallest GPT-2, with vectors of 768 numbers:</p>
+<div class="scroll"><table><tr><th>Part</th><th>How to count</th><th>Weights</th></tr><tr><td>Attention</td><td>4 matrices of 768 × 768, plus biases</td><td><b class="wt">2.36 million</b></td></tr><tr><td>Feed-forward</td><td>768 × 3,072, twice, plus biases</td><td><b class="wt">4.72 million</b></td></tr><tr><td>Two normalizations</td><td>768 × 2, twice</td><td>0.003 million</td></tr><tr><td><strong>One block</strong></td><td></td><td><strong><b class="wt">7.09 million</b></strong></td></tr></table></div>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class Block(nn.Module):
+    def __init__(self, d=768, heads=12):
+        super().__init__()
+        self.norm1, self.norm2 = nn.LayerNorm(d), nn.LayerNorm(d)
+        self.attn = nn.MultiheadAttention(d, heads, batch_first=True)
+        self.up, self.down = nn.Linear(d, 4 * d), nn.Linear(4 * d, d)
+
+    def forward(self, x):
+        n = x.shape[1]
+        future = torch.triu(torch.ones(n, n, dtype=torch.bool), diagonal=1)
+        h = self.norm1(x)
+        x = x + self.attn(h, h, h, attn_mask=future)[0]        # share
+        x = x + self.down(F.gelu(self.up(self.norm2(x))))      # think
+        return x
+
+block = Block()
+print(block(torch.randn(1, 5, 768)).shape)               # torch.Size([1, 5, 768])
+print(sum(p.numel() for p in block.parameters()))        # 7087872</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. The shape never changes, and that is why blocks can be stacked."><p>Vectors for 5 words go into a block. What comes out?</p><button>One vector for the whole sentence</button><button>5 vectors of the same size, each updated</button><button>A probability for each word</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

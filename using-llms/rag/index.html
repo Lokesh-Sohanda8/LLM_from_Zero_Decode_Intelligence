@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG | LLM From Zero</title>
+<meta name="description" content="Prompts, limits, RAG, tools and agents.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-53">
+<h1>RAG</h1>
+<p class="lead">Don’t ask the model to remember. Find the right page, put it in front of the model, and let it read.</p>
+<h2>The problem</h2>
+<p>Your company has 4,000 pages of manuals. The model has never seen them. They don’t fit in a normal prompt, training on them is expensive, and next month half of them will have changed.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>When a question comes in, first search your documents for the few passages that fit best. Paste those into the prompt with the question. The model answers from them.</dd></div>
+<div><dt>In one technical line</dt><dd>Retrieval-augmented generation embeds the query, retrieves the most similar document chunks from an index, and adds them to the prompt so the output is grounded in them.</dd></div>
+<div><dt>In real life</dt><dd>An open-book exam. You don’t learn the book by heart. You find the right page and answer from it. When a bank’s or airline’s chat assistant tells you the exact luggage rule, this is usually what happens behind the scenes.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="rag"><p>Ask about this small hotel. The search below is real: it compares your words with each document.</p></div>
+<h2>The steps</h2>
+<ol><li><strong>Before</strong>: cut the documents into short pieces. Turn each into an <button class="term" data-t="Embedding">embedding</button> and store them. The store is called a <em>vector database</em>.</li><li><strong>Search</strong>: turn the question into a vector too. Find the pieces with the highest <button class="term" data-t="Cosine similarity">cosine similarity</button>.</li><li><strong>Add</strong>: put the best pieces into the prompt.</li><li><strong>Answer</strong>: the model writes, ideally naming the piece it used.</li></ol>
+<p>You already know every part of this. It is Lesson 23 followed by Lesson 40.</p>
+<h2>With small numbers</h2>
+<p>“When is breakfast?” against three pieces:</p>
+<div class="scroll"><table><tr><th>Piece</th><th>Similarity (for example)</th></tr><tr><td>Breakfast is served from 7 to 10</td><td><b class="out">0.81</b></td></tr><tr><td>Check-out is at 11</td><td>0.42</td></tr><tr><td>The pool is on the roof</td><td>0.12</td></tr></table></div>
+<p>Take the best one or two and leave the rest out.</p>
+<h2>When it goes wrong</h2>
+<p>Usually the <em>search</em> is to blame. If the right passage isn’t found, even the best model can’t answer from it. So check first what was found, and only then blame the model. And a source with a mistake gives an answer with a mistake.</p>
+<div class="scroll"><table><tr><th></th><th>RAG</th><th>Fine-tuning</th></tr><tr><td>Good for</td><td>Facts that change, private documents</td><td>Style, format, a special skill</td></tr><tr><td>To update it</td><td>Replace a document</td><td>Train again</td></tr><tr><td>Can show its source</td><td>Yes</td><td>No</td></tr></table></div>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import sqrt
+from collections import Counter
+
+docs = ["breakfast is served from 7 to 10 in the garden room",
+        "check out is at 11 and late check out costs 20 euros",
+        "the pool is on the roof and is open until 9"]
+
+def cosine(a, b):
+    a, b = Counter(a.split()), Counter(b.split())
+    dot = sum(a[w] * b[w] for w in a)
+    return dot / sqrt(sum(v*v for v in a.values()) * sum(v*v for v in b.values()))
+
+question = "when is breakfast served"
+best = max(docs, key=lambda d: cosine(question, d))      # search
+print(f"Answer using only this text:\n{best}\n\nQuestion: {question}")   # add</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. If the right text never reached the model, nothing else matters."><p>A RAG assistant gives a wrong answer. What should you check first?</p><button>Which passages the search found</button><button>The temperature</button><button>The number of attention heads</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-9.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

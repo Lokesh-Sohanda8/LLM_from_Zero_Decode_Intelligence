@@ -6,14 +6,11 @@
   const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const mem = { get(k, d) { try { return JSON.parse(localStorage.getItem("lfz2-" + k)) ?? d } catch { return d } }, set(k, v) { try { localStorage.setItem("lfz2-" + k, JSON.stringify(v)) } catch { } } };
   const done = new Set(mem.get("done", []));
-  /* Web addresses use names, for example attention/#self-attention */
-  const FILE=location.protocol==="file:"?"index.html":"";
-  const firstId=(document.querySelector("main > section")||{}).id||"";
-  const here=firstId.startsWith("lesson")?LESSONS[firstId.split("-")[1]-1].part:0;
-  const partUrl=(p,name)=>(p===here?"":BASE+COURSE[p-1].url+"/"+FILE)+"#"+name;
-  const lessonUrl=n=>partUrl(LESSONS[n-1].part,LESSONS[n-1].slug), reviewUrl=p=>partUrl(p,"quiz");
-  const HOME=(BASE||"./")+FILE, GLOSS=BASE+"glossary/"+FILE, SHEET=BASE+"math-sheet/"+FILE;
-  const idFor=hash=>{const h=hash.slice(1);if(!here)return h;if(h==="quiz")return "review-"+here;const x=COURSE[here-1].lessons.find(l=>l.slug===h);return x?"lesson-"+x.n:h};
+  /* Every lesson is its own page: attention/self-attention/ */
+  const FILE = location.protocol === "file:" ? "index.html" : "";
+  const partUrl = (p, name) => BASE + COURSE[p - 1].url + "/" + name + "/" + FILE;
+  const lessonUrl = n => partUrl(LESSONS[n - 1].part, LESSONS[n - 1].slug), reviewUrl = p => partUrl(p, "quiz");
+  const HOME = (BASE || "./") + FILE, GLOSS = BASE + "glossary/" + FILE, SHEET = BASE + "math-sheet/" + FILE;
 
   /* ---- one small picture for each part ---- */
   const c = (x, y, r, o = 1) => `<circle cx="${x}" cy="${y}" r="${r}" fill="currentColor" opacity="${o}"/>`;
@@ -34,11 +31,22 @@
     r(46, 22, 148, 98, .1, 10) + l(46, 42, 194, 42, 1.5, .5) + c(58, 32, 3) + c(68, 32, 3, .6) + c(78, 32, 3, .3) + l(62, 60, 110, 60, 4, .9) + l(76, 76, 160, 76, 4, .55) + l(76, 92, 136, 92, 4, .75) + l(62, 108, 92, 108, 4, .4)
   ].map(x => `<svg viewBox="0 0 240 140" aria-hidden="true">${x}</svg>`);
 
+    /* ---- links in the Connect menu: name, small text, address, color, icon ---- */
+  const LINKS = [
+    ["GitHub", "See the code", "https://github.com/Lokesh-Sohanda8/LLM_from_Zero_Decode_Intelligence", "vi", `<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>`],
+    ["LinkedIn", "Connect with me", "https://www.linkedin.com/in/lokesh-sohanda/", "in", `<path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>`],
+    ["Instagram", "@think.with.tech", "https://www.instagram.com/think.with.tech/", "wt", `<g fill="none" stroke="currentColor" stroke-width="2.2"><rect x="2" y="2" width="20" height="20" rx="6"/><circle cx="12" cy="12" r="4.6"/></g><circle cx="17.6" cy="6.4" r="1.4"/>`],
+    ["X (Twitter)", "@think_with_tech", "https://x.com/think_with_tech", "out", `<path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>`]
+  ];
+  const CONNECT = `<details class="connect"><summary>Connect</summary><div class="menu"><b>Let’s connect</b><p>Found a mistake, have an idea, or want to build something together? Say hello.</p>${LINKS.map(([name, text, url, color, icon]) => `<a href="${url}" target="_blank" rel="noopener" style="--c:var(--${color})"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">${icon}</svg></i><span>${name}<small>${text}</small></span></a>`).join("")}</div></details>`;
+  addEventListener("click", e => { const box = $(".connect"); if (!e.target.closest(".connect")) box.open = false });
+  addEventListener("keydown", e => { if (e.key === "Escape") $(".connect").open = false });
+
   /* ---- sidebar ---- */
   const LOGO = `<svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="9" fill="var(--in)"/><g stroke="var(--btn-text)" stroke-width="2"><path d="M9 10L17 17M9 24L17 17M17 17H26"/></g><g fill="var(--btn-text)"><circle cx="9" cy="10" r="3"/><circle cx="9" cy="24" r="3"/><circle cx="17" cy="17" r="3"/><circle cx="26" cy="17" r="3"/></g></svg>`;
   document.body.insertAdjacentHTML("afterbegin", `<div id="flow"></div><aside class="rail"><header><a class="brand" href="${HOME}">${LOGO}LLM From Zero</a><div class="got"><i></i><span></span></div></header>
 <nav aria-label="Lessons">${COURSE.map((p, i) => `<details data-p="${p.n}" style="--c:${C[i]}"><summary><span class="badge">${p.n}</span>${p.title}</summary><ol>${p.lessons.map(x => `<li><a data-l="${x.n}" href="${lessonUrl(x.n)}"><b>${x.n}</b>${x.title}</a></li>`).join("")}<li><a data-rv="${p.n}" href="${reviewUrl(p.n)}"><b>?</b>Part review</a></li></ol></details>`).join("")}</nav>
-<footer><a data-go="glossary" href="${GLOSS}">Glossary</a><a data-go="math" href="${SHEET}">Math sheet</a></footer></aside><button class="hide" type="button"></button>`);
+<footer><a data-go="glossary" href="${GLOSS}">Glossary</a><a data-go="math" href="${SHEET}">Math sheet</a></footer></aside><div class="topnav"><button class="hide" type="button"></button>${CONNECT}</div>`);
   const small = () => innerWidth <= 900, hide = $(".hide"), label = () => hide.textContent = small() ? "Lessons" : document.body.classList.contains("focus") ? "Show lessons" : "Hide lessons";
   if (mem.get("focus", false) && !small()) document.body.classList.add("focus");
   hide.onclick = () => { const on = document.body.classList.toggle(small() ? "open" : "focus"); if (!small()) mem.set("focus", on); label() }; addEventListener("resize", label); label();
@@ -88,7 +96,7 @@
     if (view?.classList.contains("lesson")) { let at = 0; $$(".read h2", view).forEach((h, i) => { if (h.getBoundingClientRect().top < innerHeight * .35) at = i }); $$(".toc a", view).forEach((a, i) => a.classList.toggle("at", i === at)) }
   };
   const show = first => {
-    view = views.find(v => v.id === idFor(location.hash)) || views[0]; views.forEach(v => v.classList.toggle("show", v === view));
+    view = views[0]; views.forEach(v => v.classList.toggle("show", v === view));
     const [kind, k] = view.id.split("-"), n = kind === "lesson" ? +k : 0, part = +view.dataset.part || 1;
     $$(".rail a").forEach(a => { const on = n ? +a.dataset.l === n : kind === "review" ? a.dataset.rv === k : a.dataset.go === kind; on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current") });
     $$(".rail details").forEach(d => d.open = +d.dataset.p === part); $('.rail nav [aria-current]')?.scrollIntoView({ block: "nearest" });

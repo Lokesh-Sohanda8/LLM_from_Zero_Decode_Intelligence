@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A next-word counter | LLM From Zero</title>
+<meta name="description" content="Write a tiny GPT and understand every line.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-57">
+<h1>A next-word counter</h1>
+<p class="lead">Let’s build a working next-word predictor. No neural network, no training loop, only counting.</p>
+<h2>The problem</h2>
+<p>Reading about language models is one thing. Building one, even a very simple one, makes it click. And this simple one is worth having for another reason: it shows exactly <em>why</em> neural networks are needed.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Read a text. For each word or pair of words, write down what came next and how often. To write, look up the last words and draw one of the options.</dd></div>
+<div><dt>In one technical line</dt><dd>A bigram or trigram model estimates next-token probabilities from relative frequencies in a corpus, backs off to shorter contexts when a phrase is unseen, and generates by sampling.</dd></div>
+<div><dt>In real life</dt><dd>Early phone keyboards worked much like this. They learned from your own messages, which is why your phone might suggest “love” after “lots of” and your boss’s phone might suggest “meetings”.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="wordCounter"><p>Paste your own text, choose how far back it looks, and let it write.</p></div>
+<h2>The whole program</h2>
+<p>Three steps: split into words, count, draw.</p>
+<details class="code"><summary>The code, in Python (about 20 lines)</summary><pre><code>import random
+from collections import defaultdict
+
+text = """the cat sat on the mat . the dog sat on the sofa .
+the cat slept on the sofa . the dog ran to the door ."""
+
+words = text.split()
+
+# 1. Count: which words follow each pair?
+after = defaultdict(list)
+for a, b, c in zip(words, words[1:], words[2:]):
+    after[(a, b)].append(c)              # repeats keep the right chances
+
+# 2. Write: look up the last two words and draw one
+random.seed(3)
+out = ["the", "cat"]
+while out[-1] != "." and len(out) &lt; 20:
+    out.append(random.choice(after[(out[-2], out[-1])]))
+
+print(" ".join(out))</code></pre></details>
+<h2>With small numbers</h2>
+<p>In this text, “on the” appears three times, followed by mat, sofa and sofa.</p>
+<p class="math"><var>P</var>(<span class="out">sofa</span> | on the) = <span class="frac"><span>2</span><span>3</span></span> ≈ <span class="out">67%</span>    <var>P</var>(<span class="out">mat</span> | on the) = <span class="frac"><span>1</span><span>3</span></span> ≈ <span class="out">33%</span></p>
+<h2>The math</h2>
+<p class="math"><var>P</var>(<var>c</var> | <var>a</var>, <var>b</var>) = <span class="frac"><span>count(<var>a</var>, <var>b</var>, <var>c</var>)</span><span>count(<var>a</var>, <var>b</var>)</span></span></p>
+<dl class="symbols"><dt><var>a</var>, <var>b</var></dt><dd>the last two words</dd><dt><var>c</var></dt><dd>the possible next word</dd><dt>count</dt><dd>how often it appears in the text</dd></dl>
+<h2>Where it breaks</h2>
+<p>Try 1, 2 and 3 words of memory and compare:</p>
+<ul><li><strong>1 word</strong>: creative and confused. Sentences wander.</li><li><strong>3 words</strong>: smooth, but it mostly copies your text word for word.</li></ul>
+<p>There is no good middle, because it only knows <em>exact</em> phrases. Having seen “the cat slept on the sofa” tells it nothing about “the kitten slept on the couch”. For that, similar words must <em>be</em> similar to the model, and that takes embeddings and a network. On to the next lesson.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. To it, “cat” and “kitten” are as different as “cat” and “bridge”."><p>Why does the counting model fail on phrases it has never seen?</p><button>It is too slow</button><button>It has no idea that some words are alike</button><button>It has too many weights</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/tiny-gpt.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-10.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

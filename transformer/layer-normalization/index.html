@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Layer normalization | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-35">
+<h1>Layer normalization</h1>
+<p class="lead">Before each step, bring the numbers back to a sensible size.</p>
+<h2>The problem</h2>
+<p>With every block adding its notes, the numbers in a vector drift. Some grow huge, others tiny. Then softmax goes to extremes, steps that suited one layer are far too big for another, and training can blow up.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Take one word’s list of numbers. Shift it so the average is 0, and stretch or shrink it so the typical size is 1. The pattern stays the same and only the scale changes.</dd></div>
+<div><dt>In one technical line</dt><dd>Layer normalization standardizes each token’s activation vector to zero mean and unit variance, then applies a learned scale and shift.</dd></div>
+<div><dt>In real life</dt><dd>Two teachers mark the same class. One gives marks between 70 and 90, the other between 20 and 95. To compare a student fairly, you ask “how far above that teacher’s average, and by how many typical steps?” That is normalization. It is also why your phone’s camera brightens a dark photo before it looks for faces.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="layerNorm"><p>Move the four numbers, or multiply them all by 10. What happens to the result?</p></div>
+<h2>With small numbers</h2>
+<p>Start with <b class="in">[1, 2, 3, 6]</b>.</p>
+<ol><li><strong>Average</strong>: 12 ÷ 4 = 3. Subtract it: [−2, −1, 0, 3].</li><li><strong>Typical distance</strong> from the average: square them (4, 1, 0, 9), take the mean (3.5), then the square root: 1.87.</li><li><strong>Divide</strong>: <b class="out">[−1.07, −0.53, 0, 1.60]</b>.</li></ol>
+<p>The biggest is still the biggest and the order hasn’t changed. Now the average is 0 and the typical size is 1.</p>
+<h2>The math</h2>
+<p class="math">LayerNorm(<span class="in"><b>x</b></span>) = <span class="wt">γ</span> <span class="frac"><span><span class="in"><b>x</b></span> − μ</span><span>σ</span></span> + <span class="wt">β</span></p>
+<dl class="symbols"><dt>μ</dt><dd>“mu”, the average of the numbers</dd><dt>σ</dt><dd>“sigma”, the typical distance from the average (the standard deviation)</dd><dt>γ, β</dt><dd>“gamma” and “beta”, learned numbers that let the model undo some of this if it helps</dd></dl>
+<p>Many recent models, such as Llama, use a simpler version called <strong>RMSNorm</strong>. It skips the subtracting and only fixes the size.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+def layer_norm(x):
+    return (x - x.mean()) / x.std()
+
+x = np.array([1.0, 2, 3, 6])
+print(np.round(layer_norm(x), 2))         # [-1.07 -0.53  0.    1.6 ]
+print(np.round(layer_norm(x * 10), 2))    # exactly the same</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The scale is exactly what normalization removes."><p>You multiply all the numbers in a vector by 100 and then apply layer normalization. What changes in the result?</p><button>Nothing</button><button>Everything is 100 times larger</button><button>The order of the numbers</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How LLMs are evaluated | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-50">
+<h1>How LLMs are evaluated</h1>
+<p class="lead">“It feels smarter” isn’t a measurement. Here is how people test LLMs, and how those tests can fool you.</p>
+<h2>The problem</h2>
+<p>For the taxi model, checking was easy: compare the price. But how do you grade a summary, or a conversation? And when a company says “our model scores 84%”, what does that really tell you?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Give every model the same exam and count the right answers. For things without one right answer, let people, or another model, choose the better reply. Then ask whether the difference is real or luck.</dd></div>
+<div><dt>In one technical line</dt><dd>Evaluation combines held-out loss, benchmark accuracy, human or model-judged pairwise preference and task-specific tests, each of which has sampling error and can be contaminated by the training data.</dd></div>
+<div><dt>In real life</dt><dd>Two phones have 4.3 and 4.4 stars. The first has 20,000 reviews and the second has 9. Which rating do you trust? Model scores need the same care: ask how many questions were behind them.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="evalError"><p>Two models took the same kind of test. Can you say which is better?</p></div>
+<h2>Four ways to measure</h2>
+<div class="scroll"><table><tr><th>Method</th><th>How</th><th>Weak spot</th></tr><tr><td>Loss on new text</td><td>How well does it predict text it never saw?</td><td>Says little about being helpful</td></tr><tr><td>Benchmarks</td><td>Fixed exams: general knowledge, math, coding</td><td>The questions may have been in the training text</td></tr><tr><td>Side by side</td><td>People see two anonymous answers and vote</td><td>Long, confident answers tend to win</td></tr><tr><td>Your own test</td><td>50 to 200 examples of <em>your</em> task</td><td>Takes a few hours, and is worth it</td></tr></table></div>
+<h2>When the exam leaks</h2>
+<p>If the test questions were in the training text, the model may simply remember the answers. This is called <strong>contamination</strong>. It is overfitting from Lesson 17 in a new form: great marks on what it has seen, worse marks on what it hasn’t. That is why new benchmarks keep appearing, and some keep their questions secret.</p>
+<h2>With small numbers</h2>
+<p>A model gets 80 of 100 questions right. How sure can we be?</p>
+<p class="math">margin ≈ 1.96 × √<span class="root"><span class="frac"><span><span class="out"><var>p</var></span>(1 − <span class="out"><var>p</var></span>)</span><span><var>n</var></span></span></span> = 1.96 × √<span class="root"><span class="frac"><span>0.8 × 0.2</span><span>100</span></span></span> ≈ <span class="out">0.08</span></p>
+<dl class="symbols"><dt><var>p</var></dt><dd>the share it got right</dd><dt><var>n</var></dt><dd>the number of questions</dd><dt>1.96</dt><dd>the factor for “95 times out of 100”</dd></dl>
+<p>So the true level is probably between 72% and 88%. A rival with 84% on another 100 questions might be no better at all.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import sqrt
+
+def margin(p, n):
+    return 1.96 * sqrt(p * (1 - p) / n)
+
+for n in (100, 1000, 10000):
+    print(n, f"80% plus or minus {100 * margin(0.8, n):.1f}")   # 7.8, 2.5, 0.8</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. The best exam is the job itself."><p>You want to choose a model to sort your company’s support emails. What helps most?</p><button>The model with the best score on a math exam</button><button>The newest model</button><button>A test with your own emails and the correct categories</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

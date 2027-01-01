@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hallucinations and limits | LLM From Zero</title>
+<meta name="description" content="Prompts, limits, RAG, tools and agents.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-52">
+<h1>Hallucinations and limits</h1>
+<p class="lead">An LLM can write a false sentence as smoothly as a true one. Knowing why is your best protection.</p>
+<h2>The problem</h2>
+<p>In 2023, a lawyer in New York handed a court a document written with ChatGPT’s help. It cited several earlier court cases. The judge looked for them. They didn’t exist: names, dates and quotes were all made up, in perfect legal language. The lawyers were fined.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>The model writes what <em>sounds</em> likely. Usually that is also true, because it read a lot of true text. When it doesn’t know, it still writes something that sounds right, because sounding right is what it was trained for.</dd></div>
+<div><dt>In one technical line</dt><dd>Hallucination is fluent output that isn’t supported by the training data or the given context; it follows from optimizing likelihood, and from training and evaluation that reward guessing over admitting uncertainty.</dd></div>
+<div><dt>In real life</dt><dd>A student in an oral exam who never says “I don’t know”. Most of the time he is right. When he isn’t, he uses the same confident voice. You can’t hear the difference, so you have to check.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="hallucination"><p>Set how sure the model must be before it answers. Can you get rid of every wrong answer?</p></div>
+<h2>Where the risk is highest</h2>
+<ul><li>Exact details: dates, numbers, quotes, links, book titles</li><li>Rare topics that few people write about</li><li>Recent events, after its training ended</li><li>Questions with a false idea inside, such as “Why did Einstein win <em>two</em> Nobel Prizes?” (He won one.)</li></ul>
+<h2>Other limits worth knowing</h2>
+<div class="scroll"><table><tr><th>Limit</th><th>Why</th></tr><tr><td>Its knowledge has an end date</td><td>The weights stopped changing when training ended (Lesson 5)</td></tr><tr><td>Exact arithmetic can fail</td><td>It predicts digits; it doesn’t run a calculator (Lesson 54)</td></tr><tr><td>It can’t always say how it got there</td><td>Its explanation is also predicted text</td></tr><tr><td>It can be unfair</td><td>It learned from human text, with human prejudices</td></tr><tr><td>It can agree too easily</td><td>People liked being agreed with (Lesson 49)</td></tr></table></div>
+<h2>What helps</h2>
+<ol><li><strong>Give it the source.</strong> Paste the document and ask it to answer from that (Lesson 53).</li><li><strong>Ask for quotes</strong> from that source, and look them up.</li><li><strong>Allow “I don’t know”.</strong></li><li><strong>Check</strong> anything that matters: health, law, money, names.</li></ol>
+<h2>With small numbers</h2>
+<p>Suppose each fact in a text is right 95% of the time. That sounds great. But for a text with 20 facts, the chance that <em>all</em> are right is only</p>
+<p class="math">0.95<sup>20</sup> ≈ <span class="bad">0.36</span></p>
+<p>So about two such texts in three contain at least one mistake.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>for facts in (1, 5, 20, 50):
+    print(facts, f"facts all correct: {0.95 ** facts:.0%}")   # 95%, 77%, 36%, 8%</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Right. Being specific isn’t the same as being correct."><p>A model gives you a very detailed source with author, title and page number. What does that prove?</p><button>That it looked the source up</button><button>That it is certain</button><button>Nothing. Details like that are easy to invent, so check it</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-9.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Residual connections | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-34">
+<h1>Residual connections</h1>
+<p class="lead">Don’t replace what you have. Add to it. That small idea makes very deep networks possible.</p>
+<h2>The problem</h2>
+<p>A big LLM has around 100 blocks. If each one rewrites the vectors completely, the original word is soon lost. Training suffers too: in <button class="term" data-t="Backpropagation">backpropagation</button> we multiply effects along the chain. Multiply many numbers smaller than 1 and almost nothing is left for the first layers to learn from.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Let each layer only suggest a change. Keep the original and add the suggestion to it. If a layer has nothing useful to say, it can add almost nothing.</dd></div>
+<div><dt>In one technical line</dt><dd>A residual connection computes x + f(x), giving gradients an identity path through the network and letting each layer learn a correction and not a full transformation.</dd></div>
+<div><dt>In real life</dt><dd>Editing a shared Google Doc in “Suggesting” mode. Your text stays, and each reader adds small changes on top. Compare that with asking 100 people in a row to retype the document from memory.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="residual"><p>Send a signal through more and more layers, with and without the shortcut.</p></div>
+<h2>With small numbers</h2>
+<p>A word comes in as <b class="in">[2, 3]</b>. The layer suggests the change <b class="wt">[0.1, −0.5]</b>.</p>
+<p class="math"><span class="in">[2, 3]</span> + <span class="wt">[0.1, −0.5]</span> = <span class="out">[2.1, 2.5]</span></p>
+<p>You can still recognize the original, now slightly adjusted.</p>
+<p>Now the training signal. If each layer passes back 0.8 of it, then after 20 layers 0.8 × 0.8 × ... leaves about <b class="bad">0.01</b>, which is 1%. With a shortcut, there is always a path where the signal is multiplied by exactly 1.</p>
+<h2>The math</h2>
+<p class="math"><span class="out"><b>y</b></span> = <span class="in"><b>x</b></span> + <var>f</var>(<span class="in"><b>x</b></span>)</p>
+<dl class="symbols"><dt><b>x</b></dt><dd>what came in</dd><dt><var>f</var>(<b>x</b>)</dt><dd>what the layer worked out: attention or feed-forward</dd><dt><b>y</b></dt><dd>what goes on to the next step</dd></dl>
+<p class="like">Picture a road running straight through the model, from the first block to the last. Each layer stands beside it, reads what passes, and drops a small note on it. Researchers call this road the <em>residual stream</em>.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+x = np.array([2.0, 3.0])
+change = np.array([0.1, -0.5])        # what the layer suggests
+print(x + change)                     # [2.1 2.5]
+
+print(round(0.8 ** 20, 3))            # 0.012, the signal left with no shortcut</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes: x + 0 = x. A layer that can’t help does no harm."><p>A layer with a residual connection outputs all zeros from its own calculation. What is passed on?</p><button>Nothing</button><button>Zeros</button><button>The input, unchanged</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

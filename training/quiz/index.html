@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 8 review | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-8">
+<h1>Part 8 review</h1>
+<p class="lead">From raw text to a helpful assistant: you now know how the models you use every day are made.</p>
+<div class="check" data-a="1" data-why="Right. That is why it can use so much text."><p>1. Who writes the correct answers for pretraining?</p><button>Teachers</button><button>Nobody. The next word in the text is the answer</button><button>Another model</button></div>
+<div class="check" data-a="2" data-why="Yes: −ln(1) = 0."><p>2. The model gave the right word a chance of 100%. What is the loss?</p><button>100</button><button>1</button><button>0</button></div>
+<div class="check" data-a="0" data-why="Yes. That was the Chinchilla finding."><p>3. What happens if a model is far too big for its training text?</p><button>Much of its size is wasted</button><button>It trains faster</button><button>It forgets its vocabulary</button></div>
+<div class="check" data-a="1" data-why="Yes. Fine-tuning is for behavior. Changing facts belong in the prompt, which is Lesson 53."><p>4. Your shop’s prices change every week. How should an assistant know them?</p><button>Fine-tune it weekly</button><button>Give it the current price list when it answers</button><button>Train it from scratch</button></div>
+<div class="check" data-a="2" data-why="Exactly."><p>5. What does a reward model learn?</p><button>Grammar</button><button>Which facts are true</button><button>Which of two answers people will prefer</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2><ul class="can"><li>Why any text can be training data</li><li>What cross-entropy punishes</li><li>How big models are, and why that costs so much</li><li>The difference between pretraining, fine-tuning and alignment</li><li>What RLHF and DPO do</li><li>Why a benchmark score needs a second look</li></ul>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

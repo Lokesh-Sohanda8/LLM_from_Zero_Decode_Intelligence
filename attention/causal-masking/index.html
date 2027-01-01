@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Causal masking | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-31">
+<h1>Causal masking</h1>
+<p class="lead">When a model writes, the future doesn’t exist yet. So in training we cover it up.</p>
+<h2>The problem</h2>
+<p>We train a model by asking “what comes next?” for every place in a text. But in Lesson 27, every word could look at every other word, including the <em>later</em> ones. Then the task is a joke: to predict the word after “sat on the”, it could simply look at “mat”.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Cover every word that comes later. Each word may look at itself and at what came before it, and nothing else.</dd></div>
+<div><dt>In one technical line</dt><dd>A causal mask sets the attention scores for all later positions to minus infinity before the softmax, so their weights become exactly zero.</dd></div>
+<div><dt>In real life</dt><dd>Live subtitles on TV work under this rule. The captioner has to write the words as they are spoken and can’t wait for the end of the sentence. A film translator, who has the full script, can look ahead. An LLM is always the live captioner.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="causal"><p>Turn the mask off and on. Rows are the word that is looking. Columns are the word being looked at.</p></div>
+<h2>With small numbers</h2>
+<p>The word “sat” has scores 1, 2 and 3 for “cat”, “sat” and “on”. But “on” comes later.</p>
+<div class="scroll"><table><tr><th></th><th>cat</th><th>sat</th><th>on (later)</th></tr><tr><td>Score</td><td>1</td><td>2</td><td>3</td></tr><tr><td>After the mask</td><td>1</td><td>2</td><td>−∞</td></tr><tr><td>After softmax</td><td><b class="out">27%</b></td><td><b class="out">73%</b></td><td>0%</td></tr></table></div>
+<p>Why −∞ and not 0? Because softmax gives even a score of 0 a share. Minus infinity is the only score that gives exactly nothing.</p>
+<h2>The math</h2>
+<p class="math">softmax(<span class="frac"><span>QK<sup><var>T</var></sup></span><span>√<span class="root"><var>d</var><sub><var>k</var></sub></span></span></span> + <span class="wt"><var>M</var></span>) <var>V</var></p>
+<dl class="symbols"><dt><var>M</var></dt><dd>the mask: 0 where looking is allowed, −∞ where it isn’t</dd></dl>
+<p>It is the formula from Lesson 29 with one extra grid added. The allowed cells form a triangle.</p>
+<h2>A useful side effect</h2>
+<p>With the mask, one sentence gives many exercises at once. From “the cat sat on” the model practices: the → cat, the cat → sat, the cat sat → on. All of them run in one pass, and none can cheat. That is a big reason why training on huge amounts of text is possible.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+scores = np.array([[1., 2., 3.]] * 3)
+mask = np.triu(np.ones((3, 3)), k=1) == 1     # True above the diagonal
+scores[mask] = -np.inf
+
+w = np.exp(scores) / np.exp(scores).sum(axis=1, keepdims=True)
+print(np.round(w, 2))
+# [[1.   0.   0.  ]
+#  [0.27 0.73 0.  ]
+#  [0.09 0.24 0.67]]</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. Itself and everything before it."><p>In a masked model, which words can the third word of a sentence look at?</p><button>All of them</button><button>Words 1, 2 and 3</button><button>Only word 2</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

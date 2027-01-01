@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logarithms and cross-entropy | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-46">
+<h1>Logarithms and cross-entropy</h1>
+<p class="lead">The model’s grade for each guess depends on one thing: how much chance did it give to the word that really came next?</p>
+<h2>The problem</h2>
+<p>In Lesson 14, a mistake was a distance: you guessed 9 and the answer was 11. But words aren’t distances. “Sofa” isn’t 2 away from “mat”. We need a loss for <em>choices</em>.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Look only at the chance the model gave to the right word. If it was high, the penalty is small. If it was close to zero, the penalty is huge.</dd></div>
+<div><dt>In one technical line</dt><dd>Cross-entropy loss is the negative logarithm of the probability assigned to the correct token, averaged over all positions.</dd></div>
+<div><dt>In real life</dt><dd>A weather forecaster is judged after the fact. If it rains and she had said 90%, fine. If she had said 1%, people come home soaked and furious. Being wrong <em>and sure</em> costs the most, and this loss works the same way.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="crossEntropy"><p>Move the chance the model gave to the right word.</p></div>
+<h2>What is a logarithm?</h2>
+<p>It is the question “what power do I need?” Earlier we took <var>e</var> ≈ 2.718 to a power. The <strong>natural logarithm</strong>, written ln, goes backward: ln(7.39) = 2, because <var>e</var><sup>2</sup> ≈ 7.39.</p>
+<p>For our loss, only three things matter:</p>
+<ul><li>ln(1) = 0. Certain and right means no penalty.</li><li>For chances below 1 it is negative, so we put a minus sign in front.</li><li>Close to 0 it plunges, so the penalty shoots up.</li></ul>
+<h2>With small numbers</h2>
+<div class="scroll"><table><tr><th>Chance given to the right word</th><th>Loss</th></tr><tr><td>90%</td><td><b class="out">0.11</b></td></tr><tr><td>50%</td><td>0.69</td></tr><tr><td>10%</td><td>2.30</td></tr><tr><td>1%</td><td><b class="bad">4.61</b></td></tr></table></div>
+<p>A model that knows nothing gives every token the same chance. With 50,257 tokens the loss is ln(50,257) ≈ 10.8. So if you see a new model start near 10.8, that is exactly right.</p>
+<h2>The math</h2>
+<p class="math"><var>L</var> = −<span class="frac"><span>1</span><span><var>n</var></span></span> Σ ln(<span class="out"><var>p</var></span><sub><var>i</var></sub>)</p>
+<dl class="symbols"><dt><var>p</var><sub><var>i</var></sub></dt><dd>the chance the model gave to the real token at place <em>i</em></dd><dt><var>n</var></dt><dd>how many places we checked</dd><dt><var>L</var></dt><dd>the loss. Lower is better</dd></dl>
+<p>Why a logarithm and not just “1 minus the chance”? The chance of a whole text is all the single chances <em>multiplied</em>, which gives a hopelessly tiny number. Logarithms turn that multiplication into simple adding.</p>
+<h2>Perplexity</h2>
+<p>You will also hear about <strong>perplexity</strong>, which is <var>e</var><sup><var>L</var></sup>. Read it as “how many equally likely words was the model hesitating between?” A loss of 2.30 is a perplexity of about 10, like guessing between 10 words.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import log, exp
+
+for p in (0.9, 0.5, 0.1, 0.01):
+    print(p, round(-log(p), 2))          # 0.11, 0.69, 2.3, 4.61
+
+given = [0.5, 0.25, 0.8]                  # chance given to each correct word
+loss = -sum(log(p) for p in given) / len(given)
+print(round(loss, 2), "perplexity", round(exp(loss), 2))    # 0.77, 2.15</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. Little chance on the truth means a large loss."><p>Which guess gets the biggest penalty?</p><button>60% on the right word</button><button>30% on the right word</button><button>2% on the right word</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

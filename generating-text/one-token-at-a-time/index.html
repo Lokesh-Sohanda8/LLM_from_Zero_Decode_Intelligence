@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One token at a time | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-41">
+<h1>One token at a time</h1>
+<p class="lead">Predict a token. Add it to the text. Do it again with the longer text. That is all writing is, for an LLM.</p>
+<h2>The problem</h2>
+<p>The machine from Lesson 39 gives you <em>one</em> token. You asked for a poem, an email or 200 lines of code. How do you get from one token to a whole answer?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Take the token you just picked and glue it to the end of the text. Now run the model on this longer text to get the next one. Stop when the model picks the special “end” token.</dd></div>
+<div><dt>In one technical line</dt><dd>Autoregressive decoding feeds each sampled token back as input and repeats until an end-of-sequence token or a length limit is reached.</dd></div>
+<div><dt>In real life</dt><dd>Watch ChatGPT or Claude answer: the text appears bit by bit. That isn’t an effect to make it look lively. You are watching the loop run. The end of the sentence doesn’t exist yet while you read the start.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="autoregress"><p>Run the loop one step at a time, or let it go.</p></div>
+<h2>With small numbers</h2>
+<div class="scroll"><table><tr><th>Step</th><th>The model reads</th><th>It adds</th></tr><tr><td>1</td><td>The cat</td><td>sat</td></tr><tr><td>2</td><td>The cat sat</td><td>on</td></tr><tr><td>3</td><td>The cat sat on</td><td>the</td></tr><tr><td>4</td><td>The cat sat on the</td><td>mat</td></tr><tr><td>5</td><td>The cat sat on the mat</td><td>(end)</td></tr></table></div>
+<p>Five tokens, five runs of the whole model. For a 500-word answer that is about 700 runs.</p>
+<h2>What this explains</h2>
+<ul><li><strong>It can’t go back.</strong> Once a token is out, it stays. A bad start pulls the rest along with it.</li><li><strong>It has no hidden draft.</strong> Whatever planning there is happens inside the calculation, or in the text itself. That is why “think step by step” can help: working written down becomes input for the next step. Many newer models do this by themselves, writing out their thinking before the answer.</li><li><strong>You can steer it.</strong> Write the first words of the answer yourself and the model continues in that style.</li></ul>
+<h2>The math</h2>
+<p class="math"><span class="in">text</span><sub><var>t</var>+1</sub> = <span class="in">text</span><sub><var>t</var></sub> + <span class="out">pick</span>(<var>P</var>(next | <span class="in">text</span><sub><var>t</var></sub>))</p>
+<dl class="symbols"><dt><var>t</var></dt><dd>the step number</dd><dt>pick</dt><dd>the rule for choosing, which is the next lesson</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>next_word = {"the": "cat", "cat": "sat", "sat": "on", "on": "a", "a": "mat", "mat": "&lt;end&gt;"}
+
+text = ["the"]
+while True:
+    token = next_word[text[-1]]       # a real model would predict this
+    if token == "&lt;end&gt;":
+        break
+    text.append(token)                # its own output becomes its input
+    print(" ".join(text))</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. “Stop here” is simply one more thing it can predict. (There is usually a length limit too.)"><p>How does the model know when to stop?</p><button>It counts to 100 words</button><button>A person presses a button</button><button>It picks a special token that means “end”</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

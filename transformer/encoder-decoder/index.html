@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encoder and decoder | LLM From Zero</title>
+<meta name="description" content="All the pieces, assembled into one machine.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-38">
+<h1>Encoder and decoder</h1>
+<p class="lead">Some Transformers read, some write, and some do both. The difference is mostly who may look at whom.</p>
+<h2>The problem</h2>
+<p>Sorting emails and writing emails are different jobs. To sort one, you can read all of it, forward and backward. To write one, you go word by word with nothing ahead of you. Should the same machine do both?</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>A reader (<strong>encoder</strong>) lets every word look at every other word. A writer (<strong>decoder</strong>) hides the later words. Chatbots are writers.</dd></div>
+<div><dt>In one technical line</dt><dd>Encoders use bidirectional self-attention to produce contextual representations; decoders use causally masked self-attention to generate autoregressively; encoder–decoder models link the two with cross-attention.</dd></div>
+<div><dt>In real life</dt><dd>Google Search has used an encoder called BERT since 2019 to understand what you typed. It reads your whole question at once and writes nothing. ChatGPT is a decoder. It writes to you one piece at a time.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="encDec"><p>Choose a type and see which words can look at which.</p></div>
+<h2>The three families</h2>
+<div class="scroll"><table><tr><th>Type</th><th>Who sees what</th><th>Good at</th><th>Example</th></tr><tr><td>Encoder</td><td>Everyone sees everyone</td><td>Search, sorting, finding names in text</td><td>BERT</td></tr><tr><td>Decoder</td><td>Only backward</td><td>Writing, chatting, coding</td><td>GPT, Claude, Llama</td></tr><tr><td>Encoder and decoder</td><td>The writer also looks at everything the reader read</td><td>Translation</td><td>The original Transformer, T5</td></tr></table></div>
+<p>In the third type, the writer takes its <strong>queries</strong> from its own words, and its <strong>keys</strong> and <strong>values</strong> from the reader. This is called <em>cross-attention</em>, and the formula is the same as before.</p>
+<h2>Why did decoders win?</h2>
+<p>A decoder can do the other jobs too. Ask it “Is this email spam? Answer yes or no” and it sorts emails by <em>writing</em> the answer. One model with one simple goal, predict the next token, turned out to cover almost everything.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+n = 4
+encoder = np.ones((n, n), dtype=int)                 # everyone sees everyone
+decoder = np.tril(np.ones((n, n), dtype=int))        # only backward
+
+print(encoder)
+print(decoder)</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. It can read the whole review in both directions. A decoder could do it too, but it is built for writing."><p>You want to sort reviews into “happy” and “unhappy” as cheaply as possible, with no text to write. Which type fits best?</p><button>Encoder</button><button>Decoder</button><button>Neither can do it</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-6.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

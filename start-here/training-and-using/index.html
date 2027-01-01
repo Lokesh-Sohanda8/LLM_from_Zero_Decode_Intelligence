@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training and using | LLM From Zero</title>
+<meta name="description" content="What a chatbot does, and the few ideas everything else rests on. No math, no code.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-5">
+<h1>Training and using</h1>
+<p class="lead">While a model is training, its dials move. When you use it, they stay still.</p>
+<h2>The problem</h2>
+<p>Turning two dials by hand is fine. Turning billions is not. So the computer turns them itself: make a guess, check the mistake, adjust every dial slightly, repeat.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Training is when the model learns and its numbers change. Using it is when it answers and its numbers stay fixed.</dd></div>
+<div><dt>In one technical line</dt><dd>Training optimizes parameters by minimizing a loss over data; inference evaluates the trained function with its parameters frozen.</dd></div>
+<div><dt>In real life</dt><dd>The face unlock on your phone was trained once by its maker, on a very large number of faces. When you look at your phone in the morning, it only uses what it learned, in a split second.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="trainUse"><p>Move the trip slider first and see how bad the untrained model is. Then train it.</p></div>
+<h2>The idea</h2>
+<div class="scroll"><table>
+<tr><th></th><th>Training</th><th>Using (inference)</th></tr>
+<tr><td>What happens</td><td>Guess, check, adjust</td><td>Guess only</td></tr>
+<tr><td>Parameters</td><td class="wt">Change</td><td>Stay fixed</td></tr>
+<tr><td>For a large LLM</td><td>Weeks or months on thousands of chips</td><td>Seconds</td></tr>
+</table></div>
+<p class="like">Training is studying for the exam. Inference is sitting it.</p>
+<h2>A common surprise</h2>
+<p>When you chat with an LLM, its parameters do not change. It can use what you said earlier because that text is sent along with your new message, not because it has learned it. A company may use saved chats to train a <em>later</em> version, but that is a separate step.</p>
+<p>How does the computer know which way to turn each dial? That is the best trick in the whole field, and Part 3 shows it in full.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Right. Using a model only runs the calculation. The parameters stay exactly as training left them.">
+<p>You correct a chatbot’s mistake. What happens to its parameters right then?</p>
+<button>They are fixed straight away</button><button>They change a little</button><button>Nothing. They stay the same</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-1.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

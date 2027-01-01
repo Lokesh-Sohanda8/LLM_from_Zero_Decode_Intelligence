@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3 review | LLM From Zero</title>
+<meta name="description" content="Build one from a single neuron, then watch it learn from its mistakes.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="review-3">
+<h1>Part 3 review</h1>
+<p class="lead">You started with multiplication. You now know how a neural network learns.</p>
+<div class="check" data-a="0" data-why="Yes: 2 × 3 + 1 × (−4) + 5 = 6 − 4 + 5 = 7."><p>1. A neuron has inputs [2, 1], weights [3, −4] and bias 5. What is its sum?</p><button>7</button><button>2</button><button>15</button></div>
+<div class="check" data-a="2" data-why="Right. ReLU turns negatives into 0."><p>2. What is ReLU(−6)?</p><button>6</button><button>−6</button><button>0</button></div>
+<div class="check" data-a="1" data-why="Yes. Bends between the layers are what make depth useful."><p>3. Why do we put activation functions between layers?</p><button>To make training cheaper</button><button>So the network can learn more than straight lines</button><button>To turn words into numbers</button></div>
+<div class="check" data-a="1" data-why="Yes. The steps are so big that it leaps over the bottom."><p>4. The loss keeps getting bigger with every step. What is the likely cause?</p><button>The learning rate is too low</button><button>The learning rate is too high</button><button>There are too many examples</button></div>
+<div class="check" data-a="0" data-why="Exactly. Forward, loss, backward, update."><p>5. What is the right order for one round of training?</p><button>Forward pass, loss, backpropagation, update</button><button>Loss, update, forward pass, backpropagation</button><button>Backpropagation, forward pass, update, loss</button></div>
+<p class="score remember" aria-live="polite">Answer all five to see your score.</p>
+<h2>You can now explain</h2>
+<ul class="can"><li>What weights, biases and activation functions do</li><li>Why networks have layers</li><li>What a loss is and why lower is better</li><li>How gradient descent and backpropagation work together</li><li>What overfitting is and how to spot it</li></ul>
+<h2>Next</h2>
+<p>Everything so far used numbers we already had. Part 4 answers the next question: how do you turn a sentence into numbers a network can learn from?</p>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-3.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

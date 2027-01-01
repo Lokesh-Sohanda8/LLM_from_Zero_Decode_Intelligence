@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Embeddings | LLM From Zero</title>
+<meta name="description" content="Tokens, embeddings and word order.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-22">
+<h1>Embeddings</h1>
+<p class="lead">An embedding swaps a token’s number for a list of numbers that says something about its meaning. The model learns those lists by itself.</p>
+<h2>The problem</h2>
+<p>A token ID is an empty label. In Lesson 8 we described words with vectors and got something useful: cat landed near dog. But we made those scores up by hand. Nobody can do that for 100,000 tokens and thousands of numbers each.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Give every token a row of random numbers. During training, nudge the numbers whenever they lead to a bad guess. Words used in similar ways get similar nudges, so they drift together.</dd></div>
+<div><dt>In one technical line</dt><dd>The embedding layer is a learnable matrix with one row per vocabulary entry; a token ID selects its row, and the rows are updated by gradient descent like any other weights.</dd></div>
+<div><dt>In real life</dt><dd>Music apps do something close to this with songs. People who play one song often play certain others, so those songs end up with similar lists of numbers. Nobody typed in “sad, slow, piano”. The app can still suggest a sad, slow piano song right after another one.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="embedding"><p>Click a token. Its ID picks a row, and that row is its embedding.</p></div>
+<h2>How words end up in the right place</h2>
+<p>Look at these sentences: “I fed the ___”, “The ___ slept on the sofa”, “My ___ needs a vet”. Both “cat” and “dog” fit all of them. So during training both rows get pushed the same way, again and again. “Car” fits none of them, and its row goes somewhere else.</p>
+<p>There is an old saying in this field: <em>you shall know a word by the company it keeps.</em> An embedding is that idea, in numbers.</p>
+<h2>The math</h2>
+<p class="math"><span class="in"><b>x</b></span> = <span class="wt"><var>E</var></span>[id]</p>
+<dl class="symbols"><dt><var>E</var></dt><dd>the embedding matrix, one row for each token</dd><dt>id</dt><dd>the token ID from Lesson 21</dd><dt><b>x</b></dt><dd>the row we picked: the token’s vector</dd></dl>
+<p>The size of the table is (vocabulary) × (dimension). For the smallest GPT-2 that is 50,257 × 768, which is about <strong>38.6 million</strong> learned numbers, before the network has done any thinking.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import torch
+import torch.nn as nn
+
+embedding = nn.Embedding(num_embeddings=50257, embedding_dim=768)
+token_id = torch.tensor([42])
+
+print(embedding(token_id).shape)       # torch.Size([1, 768])
+print(embedding.weight.numel())        # 38597376</code></pre></details>
+<h2>One important limit</h2>
+<p>“Bank” has one row, whether it means money or a river. At this stage the model can’t tell the two apart. Part 5 fixes that.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="2" data-why="Yes. They are ordinary weights, learned the same way as every other weight in Part 3."><p>Where do the numbers in an embedding come from?</p><button>A dictionary</button><button>The spelling of the word</button><button>Training. They start random and are adjusted</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-4.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-head attention | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-32">
+<h1>Multi-head attention</h1>
+<p class="lead">One round of attention can only ask one kind of question. So we run several at once, each with its own.</p>
+<h2>The problem</h2>
+<p>Take “The tired <strong>cat</strong> that chased the mouse <strong>slept</strong>.” To understand “slept”, you want to know who slept (cat), and also in what state (tired). One set of weights has to split 100% between those. It would blur them together.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Run several attentions side by side. Each one, called a <strong>head</strong>, has its own queries, keys and values, so each can look for something different. Then put their results together.</dd></div>
+<div><dt>In one technical line</dt><dd>Multi-head attention runs h attention functions in parallel on lower-dimensional projections of the input, concatenates the outputs and applies a final linear projection.</dd></div>
+<div><dt>In real life</dt><dd>A hospital doesn’t ask one doctor to check everything about you. One looks at your blood test, one at the X-ray, one listens to your heart, all on the same day. Then someone puts the findings into a single report.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="heads"><p>Switch between the heads. Each one reads the same sentence in its own way.</p></div>
+<h2>How it works</h2>
+<ol><li>Split the work. With vectors of 768 numbers and 12 heads, each head works with 768 ÷ 12 = <b class="wt">64</b> numbers.</li><li>Each head runs the full formula from Lesson 29 on its own share.</li><li>Join the 12 results of 64 numbers back into one list of 768.</li><li>Multiply by one more learned matrix, so the findings get mixed.</li></ol>
+<p>Because each head is smaller, 12 heads cost about the same as one big one.</p>
+<h2>The math</h2>
+<p class="math">MultiHead = [head<sub>1</sub>, head<sub>2</sub>, ..., head<sub><var>h</var></sub>] <span class="wt"><var>W</var><sub><var>O</var></sub></span>  with  head<sub><var>i</var></sub> = Attention(<span class="in"><var>Q</var></span><sub><var>i</var></sub>, <span class="in"><var>K</var></span><sub><var>i</var></sub>, <span class="in"><var>V</var></span><sub><var>i</var></sub>)</p>
+<dl class="symbols"><dt><var>h</var></dt><dd>the number of heads</dd><dt>[ ... ]</dt><dd>placed side by side</dd><dt><var>W</var><sub><var>O</var></sub></dt><dd>the learned matrix that mixes the results</dd></dl>
+<h2>Do heads really specialize?</h2>
+<p>Partly. Researchers have found heads that look at the previous word, heads that link a pronoun to its noun, and heads that spot a repeated pattern and copy what came after it. But many heads do something mixed, or something nobody has explained. Nobody gives the heads their jobs. Whatever they do comes from training.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>import numpy as np
+
+x = np.arange(12.0).reshape(2, 6)      # 2 words, 6 numbers each
+heads = 3
+split = x.reshape(2, heads, 6 // heads)
+
+print(split.shape)                     # (2, 3, 2): each head gets 2 numbers per word
+print(split.reshape(2, 6).shape)       # (2, 6): joined again</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes: 1,024 ÷ 16 = 64."><p>A model has vectors of 1,024 numbers and 16 heads. How many numbers does each head work with?</p><button>64</button><button>1,024</button><button>16,384</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

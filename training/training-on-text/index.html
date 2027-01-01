@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Training on text | LLM From Zero</title>
+<meta name="description" content="From raw text to a helpful assistant.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-45">
+<h1>Training on text</h1>
+<p class="lead">Take any text, hide the next word, and ask the model to guess it. Do that trillions of times.</p>
+<h2>The problem</h2>
+<p>In Part 3, someone had to supply the right answers: the real taxi prices. For language, who could write billions of questions with correct answers? No one. The big idea is that nobody has to.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Every text already contains its own answers. Cover the next word, let the model guess, then uncover it. The word that was really there is the correct answer.</dd></div>
+<div><dt>In one technical line</dt><dd>Pretraining is self-supervised: the targets are the input tokens shifted by one position, and the model minimizes next-token cross-entropy over a large corpus.</dd></div>
+<div><dt>In real life</dt><dd>Flash cards made from a newspaper. You don’t need a teacher. Cover the end of a sentence, guess, and slide the card away. Every sentence ever printed becomes a free exercise.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="trainText"><p>Type a sentence and see how many exercises it contains.</p></div>
+<h2>The loop is the one you know</h2>
+<p>It is Lesson 17 again, on a gigantic scale:</p>
+<ol><li>Take a batch of text pieces.</li><li><strong>Forward</strong>: the model gives chances for every next token, at every position at once.</li><li><strong>Loss</strong>: how little chance did it give to the real words?</li><li><strong>Backward</strong>: find the slope for every weight.</li><li><strong>Update</strong> all the weights by a tiny step.</li></ol>
+<h2>What it learns, and when</h2>
+<p>This is real output from the tiny GPT you will meet in Lesson 58. It learns letter by letter from a simple children’s-story text:</p>
+<div class="scroll"><table><tr><th>After training on</th><th>It writes</th></tr><tr><td>0 batches</td><td>bdyfrigtyruznpnbh.wurkxxgmtrngk</td></tr><tr><td>100 batches</td><td>the bit the rlg doo re he ked. tha the</td></tr><tr><td>300 batches</td><td>the cand walked to the sofa. the cat</td></tr><tr><td>3,000 batches</td><td>the dog was cold so it sat by the fire.</td></tr></table></div>
+<p>First letters, then words, then grammar, then sentences that make sense. Large models go through similar stages, and then keep going to facts, languages and code.</p>
+<h2>With small numbers</h2>
+<p>“The cat sat on the mat” has 6 words, so it gives 5 exercises: The → cat, The cat → sat, and so on. Thanks to the causal mask, all five run in a single pass.</p>
+<p class="math"><span class="in">input</span> = <var>t</var><sub>1</sub>, <var>t</var><sub>2</sub>, ..., <var>t</var><sub><var>n</var>−1</sub>    <span class="out">target</span> = <var>t</var><sub>2</sub>, <var>t</var><sub>3</sub>, ..., <var>t</var><sub><var>n</var></sub></p>
+<dl class="symbols"><dt><var>t</var><sub>1</sub>, <var>t</var><sub>2</sub></dt><dd>the tokens of the text</dd><dt>target</dt><dd>the same text, moved one place to the left</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>tokens = "the cat sat on the mat".split()
+
+inputs, targets = tokens[:-1], tokens[1:]
+for i in range(len(inputs)):
+    print(" ".join(inputs[:i + 1]), "-&gt;", targets[i])</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. That is why almost any text can be used."><p>Where do the correct answers come from in this kind of training?</p><button>Paid experts write them</button><button>From the text itself: the next word is the answer</button><button>The model makes them up</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-8.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

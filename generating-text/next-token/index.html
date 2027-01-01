@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Predicting the next token | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-40">
+<h1>Predicting the next token</h1>
+<p class="lead">The model never says “the next word is mat”. It says how likely every possible word is, and something else makes the choice.</p>
+<h2>The problem</h2>
+<p>“The cat sat on the ...” could end with mat, sofa, floor, roof or a hundred other words. All of them are fine English. If a model could only give one answer, it would have to pretend the others are wrong. That isn’t how language works.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>For every word it knows, the model gives a percentage: how likely is it that this comes next? Then a separate step picks one.</dd></div>
+<div><dt>In one technical line</dt><dd>A language model outputs a categorical probability distribution over the whole vocabulary, conditioned on all previous tokens: P(xₜ₊₁ | x₁ … xₜ).</dd></div>
+<div><dt>In real life</dt><dd>A weather app doesn’t say “it will rain”. It says 70%. What you do with that is your decision: at 70% you take an umbrella, at 5% you don’t. The forecast and the decision are two separate steps, just as they are here.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="nextToken"><p>Type the start of a sentence. This model has read a short story of about 300 words, and every percentage is a real count from it.</p></div>
+<h2>Knowing without knowing</h2>
+<p>Nobody gave the model facts. But to predict well, it has to pick them up. To continue “The capital of France is”, it helps to have learned about Paris. To continue “She dropped the glass and it”, it helps to know what glass does. Grammar, facts and a good deal of common sense are all <em>useful for guessing the next word</em>, so training pushes them in.</p>
+<p>It also means the model is telling you what is <strong>likely in text</strong>, which isn’t always what is <strong>true</strong>. Remember that for Lesson 52.</p>
+<h2>With small numbers</h2>
+<p>Suppose the scores (logits) for the four best words are 3, 2, 1 and 0. Softmax gives:</p>
+<div class="scroll"><table><tr><th>Word</th><th>Score</th><th>Chance</th></tr><tr><td>mat</td><td>3</td><td><b class="out">64%</b></td></tr><tr><td>sofa</td><td>2</td><td><b class="out">24%</b></td></tr><tr><td>floor</td><td>1</td><td><b class="out">9%</b></td></tr><tr><td>moon</td><td>0</td><td><b class="out">3%</b></td></tr></table></div>
+<h2>The math</h2>
+<p class="math"><var>P</var>(<span class="out">next</span> | <span class="in">text so far</span>) = softmax(<span class="wt">model</span>(<span class="in">text so far</span>))</p>
+<dl class="symbols"><dt><var>P</var>(<var>A</var> | <var>B</var>)</dt><dd>“the probability of A, given B”</dd></dl>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>text = "the cat sat on the mat the cat sat on the sofa the dog sat on the mat".split()
+
+after = {}
+for a, b, c in zip(text, text[1:], text[2:]):
+    after.setdefault((a, b), []).append(c)
+
+options = after[("on", "the")]
+for word in sorted(set(options)):
+    print(word, f"{options.count(word) / len(options):.0%}")    # mat 67%, sofa 33%</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="1" data-why="Yes. It is a forecast and not a verdict."><p>A model gives “mat” 64%. What does that mean?</p><button>The model is 64% finished</button><button>It thinks “mat” would follow in about 64 of 100 such cases</button><button>“Mat” is the correct answer</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

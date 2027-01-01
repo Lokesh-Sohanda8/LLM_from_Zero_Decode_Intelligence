@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Temperature, top-k and top-p | LLM From Zero</title>
+<meta name="description" content="How a model writes, one token at a time.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-42">
+<h1>Temperature, top-k and top-p</h1>
+<p class="lead">The model gives you the chances. Three simple settings decide how adventurous the choice will be.</p>
+<h2>The problem</h2>
+<p>Always taking the most likely word sounds sensible. But the text turns dull and often gets stuck in loops: “I am very very very very”. Picking completely by the chances has the opposite problem: once in a while it takes a very unlikely word and the sentence falls apart. We want something in between, and we want to be able to adjust it.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd><strong>Temperature</strong> decides how bold the choice is. Low is safe and predictable, high is surprising. <strong>Top-k</strong> and <strong>top-p</strong> throw out the unlikely words before choosing.</dd></div>
+<div><dt>In one technical line</dt><dd>Temperature divides the logits before the softmax; top-k keeps the k most probable tokens; top-p (nucleus sampling) keeps the smallest set whose cumulative probability reaches p; the rest are renormalized and sampled.</dd></div>
+<div><dt>In real life</dt><dd>Ordering at your favorite restaurant. Low temperature: the usual, every time. Higher temperature: sometimes you try something new. Top-k is “only from the five best dishes”. Top-p is “only from the dishes that make up 90% of what people order”.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="sampling"><p>Change the settings, then pick 100 words and see what you get.</p></div>
+<h2>With small numbers</h2>
+<p>The scores are mat 3, sofa 2, floor 1 and moon 0. Divide them by the temperature, then apply softmax:</p>
+<div class="scroll"><table><tr><th>Temperature</th><th>mat</th><th>sofa</th><th>floor</th><th>moon</th></tr><tr><td>0.5 (safe)</td><td><b class="out">86%</b></td><td>12%</td><td>2%</td><td>0.2%</td></tr><tr><td>1 (as trained)</td><td><b class="out">64%</b></td><td>24%</td><td>9%</td><td>3%</td></tr><tr><td>2 (bold)</td><td><b class="out">46%</b></td><td>28%</td><td>17%</td><td>10%</td></tr></table></div>
+<p>Low temperature stretches the gaps, and high temperature flattens them. A temperature of 0 is treated as “always take the top word”.</p>
+<h2>The math</h2>
+<p class="math"><var>P</var><sub><var>i</var></sub> = <span class="frac"><span><var>e</var><sup><var>z</var><sub><var>i</var></sub> / <span class="wt"><var>T</var></span></sup></span><span>Σ <var>e</var><sup><var>z</var><sub><var>j</var></sub> / <span class="wt"><var>T</var></span></sup></span></span></p>
+<dl class="symbols"><dt><var>z</var><sub><var>i</var></sub></dt><dd>the score of word <em>i</em></dd><dt><var>T</var></dt><dd>the temperature</dd></dl>
+<p>It is the softmax you know, with one extra division.</p>
+<h2>Which setting should you use?</h2>
+<div class="scroll"><table><tr><th>Task</th><th>Good starting point</th></tr><tr><td>Code, facts, pulling data from a text</td><td>Low, 0 to 0.3</td></tr><tr><td>Everyday chat</td><td>Medium, around 0.7 to 1</td></tr><tr><td>Brainstorming, stories</td><td>Higher, around 1</td></tr></table></div>
+<p>These are starting points and not laws. Some newer models set this for you and don’t let you change it. And low temperature makes answers <em>consistent</em>, not <em>correct</em>. A model can be wrong the same way every time.</p>
+<details class="code"><summary>See it in Python (optional)</summary><pre><code>from math import exp
+
+def softmax(z):
+    e = [exp(x) for x in z]
+    return [x / sum(e) for x in e]
+
+scores = {"mat": 3, "sofa": 2, "floor": 1, "moon": 0}
+for T in (0.5, 1, 2):
+    p = softmax([z / T for z in scores.values()])
+    print(T, [round(x, 2) for x in p])
+
+# top-p = 0.9: keep the best words until they add up to 90%
+kept, total = [], 0
+for word, prob in zip(scores, softmax(scores.values())):
+    kept.append(word); total += prob
+    if total &gt;= 0.9: break
+print(kept)          # ['mat', 'sofa', 'floor']</code></pre></details>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. Low temperature sticks to the most likely choice."><p>You want the same careful answer every time from a tool that reads invoices. What do you do?</p><button>Set the temperature low</button><button>Set the temperature high</button><button>Turn off softmax</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/data/corpus.js"></script>
+<script src="../../js/widgets/part-7.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>

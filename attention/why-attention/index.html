@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why attention is needed | LLM From Zero</title>
+<meta name="description" content="How words in a sentence share information.">
+<meta name="theme-color" content="#070a13">
+<link rel="icon" href="../../assets/favicon.ico">
+<link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png">
+<link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body data-root="../../">
+<main>
+<section class="lesson" id="lesson-26">
+<h1>Why attention is needed</h1>
+<p class="lead">A word on its own is only half a clue. Attention lets each word look at the others to find out what it means here.</p>
+<h2>The problem</h2>
+<p>Read these two sentences:</p>
+<ul><li>The animal didn’t cross the road because <strong>it</strong> was too <strong>tired</strong>.</li><li>The animal didn’t cross the road because <strong>it</strong> was too <strong>wide</strong>.</li></ul>
+<p>In the first, “it” is the animal. In the second, it is the road. You changed your mind because of one word at the very end. But in Lesson 22, “it” had one fixed vector. Something has to update that vector using the rest of the sentence.</p>
+<h2>Explained three ways</h2>
+<dl class="three">
+<div><dt>In plain words</dt><dd>Let each word ask, “Which of the other words matter to me?” Then let it take in a bit of meaning from those words, and more from the ones that matter most.</dd></div>
+<div><dt>In one technical line</dt><dd>Attention computes a context-dependent representation of each token as a weighted average over other tokens, with the weights calculated from the tokens themselves.</dd></div>
+<div><dt>In real life</dt><dd>Google Translate has to do this whenever it turns “it” into French, because French needs <em>il</em> or <em>elle</em> depending on what “it” is. Translate the sentence above and the right choice depends on whether the last word was “tired” or “wide”.</dd></div>
+</dl>
+<h2>Try it</h2>
+<div class="try" data-widget="whyAttention"><p>Change the last word and see where “it” should look.</p></div>
+<h2>How it works</h2>
+<p>Attention gives every pair of words a <strong>weight</strong>, which is a share of attention. The weights for one word add up to 100%.</p>
+<ul><li>Weights near 0: ignore that word.</li><li>Weights near 100%: this word is what I was looking for.</li></ul>
+<p>The important part is that nobody writes the weights down. They are worked out fresh for every sentence, from the words themselves. The next four lessons show exactly how.</p>
+<p class="like">You are at a noisy party. Many people are talking, but when someone says your name, you tune in to that voice and the others fade. You didn’t switch them off. You turned some up and some down.</p>
+<h2>Why it changed everything</h2>
+<p>Attention was first used as a helper for RNNs that translated text. In 2017, a paper called “Attention Is All You Need” removed the RNN and kept the attention. That design is the Transformer, and nearly every well-known LLM uses it or a close relative.</p>
+<h2>Quick check</h2>
+<div class="check" data-a="0" data-why="Yes. The thing that is too big to fit is the trophy. With “too small” it would be the suitcase."><p>In “The trophy didn’t fit in the suitcase because it was too big”, what should “it” attend to most?</p><button>trophy</button><button>suitcase</button><button>fit</button></div>
+</section>
+</main>
+<script src="../../js/course.js"></script>
+<script src="../../js/glossary.js"></script>
+<script src="../../js/lib.js"></script>
+<script src="../../js/widgets/part-5.js"></script>
+<script src="../../js/app.js"></script>
+</body>
+</html>
