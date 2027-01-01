@@ -1,20 +1,20 @@
 <p align="center">
-  <a href="https://YOUR-LINK-HERE"><img src="readme-files/assets/readme/banner.svg" width="100%" alt="LLM, From Zero. An animated network reads 'the cat' and predicts the next word."></a>
+  <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/"><img src="readme-files/assets/readme/banner.svg" width="100%" alt="LLM, From Zero. An animated network reads 'the cat' and predicts the next word."></a>
 </p>
 
 <p align="center">
-  <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/><img src="readme-files/assets/readme/open-the-course.svg" width="260" alt="Open the course"></a>
+  <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/"><img src="readme-files/assets/readme/open-the-course.svg" width="260" alt="Open the course"></a>
 </p>
 
 <p align="center">
-  <b>Live site:</b> <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/>LLM-FROM-ZERO-V2</a>
+  <b>Live site:</b> <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/">LLM-FROM-ZERO-V2</a>
 </p>
 
 <p align="center">
-  <a href="#what-is-this">What is this?</a> &nbsp;&bull;&nbsp;
-  <a href="#see-it-move">See it move</a> &nbsp;&bull;&nbsp;
-  <a href="#the-course">The course</a> &nbsp;&bull;&nbsp;
-  <a href="#test-yourself">Test yourself</a> &nbsp;&bull;&nbsp;
+  <a href="#what-is-this">What is this?</a>  &bull; 
+  <a href="#see-it-move">See it move</a>  &bull; 
+  <a href="#the-course">The course</a>  &bull; 
+  <a href="#test-yourself">Test yourself</a>  &bull; 
   <a href="#run-it-yourself">Run it yourself</a>
 </p>
 
@@ -45,9 +45,9 @@ These are recordings of the real lessons.
 
 <table>
 <tr>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-2.html#lesson-9"><img src="readme-files/assets/readme/dot-product.gif" alt="Dragging an arrow changes the dot product"></a></td>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-3.html#lesson-15"><img src="readme-files/assets/readme/gradient-descent.gif" alt="A ball steps down a curve to the lowest loss"></a></td>
-<td width="33%" valign="top"><a href="https://YOUR-LINK-HERE/parts/part-10.html#lesson-58"><img src="readme-files/assets/readme/tiny-gpt.gif" alt="A tiny GPT writes a story letter by letter"></a></td>
+<td width="33%" valign="top"><a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/math-basics/#dot-product"><img src="readme-files/assets/readme/dot-product.gif" alt="Dragging an arrow changes the dot product"></a></td>
+<td width="33%" valign="top"><a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/neural-networks/#gradient-descent"><img src="readme-files/assets/readme/gradient-descent.gif" alt="A ball steps down a curve to the lowest loss"></a></td>
+<td width="33%" valign="top"><a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/build-one/#tiny-gpt"><img src="readme-files/assets/readme/tiny-gpt.gif" alt="A tiny GPT writes a story letter by letter"></a></td>
 </tr>
 <tr>
 <td valign="top"><b>Lesson 9.</b> Drag two arrows and watch their match score change.</td>
@@ -64,10 +64,10 @@ Click a card to open that part.
 No math or coding needed at the start.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-1.html"><img src="readme-files/assets/readme/part-1.svg" width="24%" alt="Part 1: Start here"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-2.html"><img src="readme-files/assets/readme/part-2.svg" width="24%" alt="Part 2: The math you need first"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-3.html"><img src="readme-files/assets/readme/part-3.svg" width="24%" alt="Part 3: Neural networks"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-4.html"><img src="readme-files/assets/readme/part-4.svg" width="24%" alt="Part 4: Turning language into numbers"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/start-here/"><img src="readme-files/assets/readme/part-1.svg" width="24%" alt="Part 1: Start here"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/math-basics/"><img src="readme-files/assets/readme/part-2.svg" width="24%" alt="Part 2: The math you need first"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/neural-networks/"><img src="readme-files/assets/readme/part-3.svg" width="24%" alt="Part 3: Neural networks"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/language-to-numbers/"><img src="readme-files/assets/readme/part-4.svg" width="24%" alt="Part 4: Turning language into numbers"></a>
 </p>
 
 <details>
@@ -119,9 +119,9 @@ Tokens, embeddings and word order.
 How an LLM really works.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-5.html"><img src="readme-files/assets/readme/part-5.svg" width="32%" alt="Part 5: Attention"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-6.html"><img src="readme-files/assets/readme/part-6.svg" width="32%" alt="Part 6: The Transformer"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-7.html"><img src="readme-files/assets/readme/part-7.svg" width="32%" alt="Part 7: Generating text"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/attention/"><img src="readme-files/assets/readme/part-5.svg" width="32%" alt="Part 5: Attention"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/transformer/"><img src="readme-files/assets/readme/part-6.svg" width="32%" alt="Part 6: The Transformer"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/generating-text/"><img src="readme-files/assets/readme/part-7.svg" width="32%" alt="Part 7: Generating text"></a>
 </p>
 
 <details>
@@ -165,9 +165,9 @@ How a model writes, one token at a time.
 Train, use and build one.
 
 <p align="center">
-<a href="https://YOUR-LINK-HERE/parts/part-8.html"><img src="readme-files/assets/readme/part-8.svg" width="32%" alt="Part 8: Training an LLM"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-9.html"><img src="readme-files/assets/readme/part-9.svg" width="32%" alt="Part 9: Using LLMs"></a>
-<a href="https://YOUR-LINK-HERE/parts/part-10.html"><img src="readme-files/assets/readme/part-10.svg" width="32%" alt="Part 10: Build one"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/training/"><img src="readme-files/assets/readme/part-8.svg" width="32%" alt="Part 8: Training an LLM"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/using-llms/"><img src="readme-files/assets/readme/part-9.svg" width="32%" alt="Part 9: Using LLMs"></a>
+<a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/build-one/"><img src="readme-files/assets/readme/part-10.svg" width="32%" alt="Part 10: Build one"></a>
 </p>
 
 <details>
@@ -209,26 +209,26 @@ Click an answer to check it.
 **1. How does an LLM write a long answer?**
 
 <details><summary>It finds a finished answer in a database</summary><blockquote>❌ No. By itself, a model has no database of answers to look in.</blockquote></details>
-<details><summary>It picks the next piece of text, adds it, and repeats</summary><blockquote>✅ Yes! That one small step, repeated hundreds of times, is the whole trick. <a href="https://YOUR-LINK-HERE/parts/part-1.html#lesson-1">Lesson 1</a></blockquote></details>
+<details><summary>It picks the next piece of text, adds it, and repeats</summary><blockquote>✅ Yes! That one small step, repeated hundreds of times, is the whole trick. <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/start-here/#how-chatbots-work">Lesson 1</a></blockquote></details>
 <details><summary>It writes all the words at the same moment</summary><blockquote>❌ No. That is why you see the answer appear bit by bit.</blockquote></details>
 
 **2. You correct a chatbot. What happens to its parameters right then?**
 
 <details><summary>They are fixed straight away</summary><blockquote>❌ No. It can use your correction only because your message is part of the text it reads.</blockquote></details>
 <details><summary>They change a little</summary><blockquote>❌ No. Parameters change during training, not while you chat.</blockquote></details>
-<details><summary>Nothing. They stay the same</summary><blockquote>✅ Yes! Using a model is not training it. <a href="https://YOUR-LINK-HERE/parts/part-1.html#lesson-5">Lesson 5</a></blockquote></details>
+<details><summary>Nothing. They stay the same</summary><blockquote>✅ Yes! Using a model is not training it. <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/start-here/#training-and-using">Lesson 5</a></blockquote></details>
 
 **3. The model writes send_email(to="Sam"). Has the email been sent?**
 
 <details><summary>Yes</summary><blockquote>❌ No. The model can only write text.</blockquote></details>
-<details><summary>Not until the app around it carries it out</summary><blockquote>✅ Yes! The app has the last word, and it can also say no. <a href="https://YOUR-LINK-HERE/parts/part-9.html#lesson-54">Lesson 54</a></blockquote></details>
+<details><summary>Not until the app around it carries it out</summary><blockquote>✅ Yes! The app has the last word, and it can also say no. <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/using-llms/#tool-calling">Lesson 54</a></blockquote></details>
 
 ## What you will find inside
 
 - **Colors that mean something.** 🟦 goes in, 🟧 is learned, 🟩 comes out, 🟥 is a mistake. They mean the same thing all the way through.
 - **Math with nothing skipped.** Formulas come with small worked numbers and an explanation of their symbols.
 - **Optional Python.** Short examples you can copy and run, hidden until you want them.
-- **A glossary and a math sheet** for looking things up.
+- **A [glossary](https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/glossary/) and a [math sheet](https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/math-sheet/)** for looking things up.
 - **Your progress is saved** in your own browser. There is no account.
 
 ## Run it yourself
@@ -250,8 +250,9 @@ Nothing to install and nothing to build. Download this repository and open `inde
 | File | What it does |
 |---|---|
 | `index.html` | Home page with the course map |
-| `parts/part-N.html` | The lessons, one file per part |
-| `glossary.html`, `math.html` | Reference pages |
+| `start-here/`, `attention/` and so on | The lessons, one folder per part |
+| `parts/` | Old page addresses, kept so that earlier links still work |
+| `glossary/`, `math-sheet/` | Reference pages |
 | `css/styles.css` | All styling, with the colors at the top |
 | `js/course.js` | The course outline that builds the sidebar and the Next buttons |
 | `js/app.js` | Sidebar, lesson layout, progress and questions |
@@ -259,14 +260,15 @@ Nothing to install and nothing to build. Download this repository and open `inde
 | `js/lib.js` | Sliders, charts and other shared helpers |
 | `js/widgets/` | The interactive pieces, one file per part |
 | `js/data/` | The practice story and the tiny GPT's trained weights |
-| `assets/readme/` | The pictures on this page |
+| `assets/` | Fonts and icons |
+| `readme-files/` | The pictures on this page |
 
 </details>
 
 <details>
 <summary><b>Change or add a lesson</b></summary>
 
-Open `parts/part-N.html` and find `<section class="lesson" id="lesson-NN">`. You only write the content. The header, icons, "On this page" list and Next button are added by `js/app.js`.
+Open the `index.html` in that part's folder, for example `attention/index.html`, and find `<section class="lesson" id="lesson-NN">`. You only write the content. The header, icons, "On this page" list and Next button are added by `js/app.js`.
 
 Please keep the colors: blue goes in, amber is learned, green comes out, red is a mistake.
 
@@ -280,7 +282,7 @@ Please keep the colors: blue goes in, amber is learned, green comes out, red is 
 </p>
 
 <p align="center">
-  <a href=https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/><img src="readme-files/assets/readme/open-the-course.svg" width="220" alt="Open the course"></a>
+  <a href="https://lokesh-sohanda8.github.io/LLM_from_Zero_Decode_Intelligence/"><img src="readme-files/assets/readme/open-the-course.svg" width="220" alt="Open the course"></a>
 </p>
 
 <p align="center"><sub>Made With ❤️ & Purpose</sub></p>

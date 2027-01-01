@@ -12,7 +12,7 @@
   const here=firstId.startsWith("lesson")?LESSONS[firstId.split("-")[1]-1].part:0;
   const partUrl=(p,name)=>(p===here?"":BASE+COURSE[p-1].url+"/"+FILE)+"#"+name;
   const lessonUrl=n=>partUrl(LESSONS[n-1].part,LESSONS[n-1].slug), reviewUrl=p=>partUrl(p,"quiz");
-  const HOME=(BASE||"./")+FILE, GLOSS=BASE+"glossary.html", SHEET=BASE+"math.html";
+  const HOME=(BASE||"./")+FILE, GLOSS=BASE+"glossary/"+FILE, SHEET=BASE+"math-sheet/"+FILE;
   const idFor=hash=>{const h=hash.slice(1);if(!here)return h;if(h==="quiz")return "review-"+here;const x=COURSE[here-1].lessons.find(l=>l.slug===h);return x?"lesson-"+x.n:h};
 
   /* ---- one small picture for each part ---- */
